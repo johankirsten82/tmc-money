@@ -23,7 +23,7 @@
  "APP_ID": "tmcmoney",
  "NAME": "TMC Money",
  "SHORT": "TMC Money",
- "VER": 17,
+ "VER": 18,
  "REPORT_COLOR": "#1B7F3B",
  "COLOR": "#15803d",
  "COLOR_DARK": "#14532d",
@@ -194,10 +194,10 @@ nav.tabs button .ticon{font-size:28px}nav.tabs button.on{color:var(--c);backgrou
 .tile.sec{background:#fff;color:#0f172a}.tile:active{background:#f0fdf4}.tile b{font-size:38px}.v2P{font-size:18px;font-weight:800;color:#15803d}#v2Box .mBal{font-size:22px}.v2TRow{text-align:start;min-height:64px;line-height:1.4}
 .phPick{display:flex;gap:8px}.phPick label{flex:1;min-height:64px;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--c);color:#fff;border-radius:10px;font-weight:700;font-size:17px;padding:6px;margin:6px 0;cursor:pointer}.phPick label.alt{background:#fff;color:var(--c);border:2px solid var(--c)}.phPick input{display:none}.phPrev{max-width:100%;border-radius:10px;margin-top:6px}
 .rep{width:100%;border-collapse:collapse;font-size:17px;margin:6px 0}.rep th{background:var(--rc);color:#fff;text-align:left;padding:12px 10px}.rep td{padding:12px 10px;border-bottom:1px solid #d1e7d8}.rep tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--rc) 10%,#fff)}.rep tfoot td{background:color-mix(in srgb,var(--rc) 22%,#fff);color:var(--rc);font-weight:800;border-top:3px solid var(--rc)}.repH{background:var(--rc);color:#fff;border-radius:10px;padding:12px;font-weight:800;font-size:19px;margin:6px 0}
-nav.tabs .tlab{font-size:13px;line-height:1.1;text-align:center;overflow-wrap:anywhere;max-width:100%}
+nav.tabs .tlab{display:block;width:100%;font-size:12px;line-height:1.2;text-align:center;white-space:nowrap;overflow:hidden;max-width:100%}
 .rpBar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.rpBar button{margin:0;padding:6px 4px;font-size:16px}.rpBar button.on{background:var(--rc);color:#fff}
 .rpDates{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}.rpDates>div{min-width:0}.rpDates input{width:100%;min-width:0;max-width:100%;box-sizing:border-box}.rpDates label{margin:4px 0 0}
-.tiles.one{grid-template-columns:1fr}.tiles.one .tile{min-height:110px}.bSigns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bSigns button{margin:0;min-height:64px;font-size:20px}.bSign.on{background:var(--c);color:#fff}#wBox .urow button{min-height:56px;min-width:56px}
+.tiles.one{grid-template-columns:1fr}.tiles.one .tile{min-height:110px}.bSigns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bSigns button{margin:0;min-height:64px;font-size:20px}.bSign.on{background:var(--c);color:#fff}#v2CurB .v2Cur.on{background:var(--c)!important;color:#fff!important;box-shadow:inset 0 0 0 3px #14532d;font-weight:800}#wBox .urow button{min-height:56px;min-width:56px}
 .rpAct{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rpAct button{margin:0}.rpAct .rpBk{grid-column:1/-1}
 .rpXls{background:var(--rc)}.rpList button{text-align:start}
 /* v11c: report buttons = Fuel v33 button text (20px bold, 14px corners) */
@@ -346,7 +346,7 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const $=id=>document.getElementById(id);
 /* VER 8 (Johan 31 Oct 2026): every time is 24-hour HH:MM (18:05), never AM/PM or seconds, in every language and whatever the phone is set to */
 const p2=n=>(n<10?"0":"")+n,hm=d=>p2(d.getHours())+":"+p2(d.getMinutes());
-const dLoc=()=>lang==="ar"?"ar-TD":lang==="fr"?"fr-FR":"en-GB";
+const dLoc=()=>lang==="ar"?"ar-TD-u-nu-latn":lang==="fr"?"fr-FR":"en-GB";
 window.TMC.hm=hm;
 function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.title=C.NAME}
 window.TMC.T=T;window.TMC.t=t;
@@ -371,8 +371,8 @@ function permLab(p){return p[lang]||p.en}
 /* VER 9 = base VER 6 ADMIN FIX RULE (phone): role + token decide, never the team code alone. Admin with a token = fix, even if a team code is saved.
    A team-code phone with no token counts as staff (the server refuses its fixes). See tmc-base tests/admin_fix_test_spec.md. */
 function canFix(){const m=me();if(!(m&&m.admin))return false;return !!(sTok()||!sCode())}
-function put(kind,id,data){if(updLock){toast(t("updGo"));return false}const k=kind+":"+id;if(kind==="u"&&R[k]&&!R[k].del&&isMain(R[k].data)&&!mainKept(data)){toast(t("dscMain"));return false}if(kind!=="u"&&R[k]&&!R[k].del&&!canFix()){alert(t("fixOnly"));return false}if(kind!=="u"&&!R[k]&&!canKind(kind,"add")){alert(t("noAccess"));return false}const u=Math.max(Date.now(),R[k]?R[k].u+1:0);R[k]={kind:kind,id:String(id),u:u,del:0,data:data};dirty[k]=1;saveR();syncSoon();}
-function remove(kind,id){if(updLock){toast(t("updGo"));return false}const k=kind+":"+id;if(kind==="u")return false;if(kind!=="u"&&!canFix()){alert(t("fixOnly"));return false}const u=Math.max(Date.now(),R[k]?R[k].u+1:0);R[k]={kind:kind,id:String(id),u:u,del:1,data:null};dirty[k]=1;saveR();syncSoon();}
+function put(kind,id,data){if(updLock){toast(t("updGo"));return false}const k=kind+":"+id;if(kind==="u"&&R[k]&&!R[k].del&&isMain(R[k].data)&&!mainKept(data)){toast(t("dscMain"));return false}if(kind!=="u"&&R[k]&&!R[k].del&&!canFix()){alert(t("fixOnly"));return false}if(kind!=="u"&&!R[k]&&!canKind(kind,"add")){alert(t("noAccess"));return false}const u=Math.max(Date.now(),R[k]?R[k].u+1:0);R[k]={kind:kind,id:String(id),u:u,del:0,data:data};dirty[k]=1;saveR();syncSoon();return true}
+function remove(kind,id){if(updLock){toast(t("updGo"));return false}const k=kind+":"+id;if(kind==="u")return false;if(kind!=="u"&&!canFix()){alert(t("fixOnly"));return false}const u=Math.max(Date.now(),R[k]?R[k].u+1:0);R[k]={kind:kind,id:String(id),u:u,del:1,data:null};dirty[k]=1;saveR();syncSoon();return true}
 /* fix(): Admin changes one field; old value, Admin name and time are kept in data._fix (audit column) and the server "Fix log" tab. */
 function fix(kind,id,field,val){if(!canFix())return false;const k=kind+":"+id,r=R[k];if(!r||r.del)return false;const d=Object.assign({},r.data),old=d[field];if(String(old)===String(val))return true;
   d._fix=(Array.isArray(d._fix)?d._fix:[]).concat([{f:field,old:old,by:me().name,at:new Date().toISOString()}]);d[field]=val;return put(kind,id,d)!==false}
@@ -469,7 +469,7 @@ function render(){
   A.innerHTML=`<header id="hBand"><img src="icons/icon-192.png" alt=""><div class="t">${esc(C.SHORT)}</div><span class="hS" id="hS"><span id="sDot" class="dot"></span><span id="sTime" class="sTime"></span></span><select id="hLang" class="hLang" aria-label="Language">${["en","fr","ar"].map(l=>`<option value="${l}"${l===lang?" selected":""}>${l.toUpperCase()}</option>`).join("")}</select></header>
   <main><div id="ncW" class="bar ncW"></div><div id="updW" class="bar updW"></div><div id="pendW" class="bar pendW"></div><div id="view">${viewHTML(u)}</div></main>
   <nav class="tabs">${tabsOf(u).map(x=>navBtn(...x)).join("")}</nav>`;
-  bindMain(u);paintSync();paintUpd();
+  bindMain(u);paintSync();paintUpd();fitTabs();
 }
 /* v9: bottom bar = at most 5 tabs (Home, Money, Reports, Users, Settings). Home tiles = every screen; where a tile is also a tab it has the same screen, icon, name and order. */
 function tabsOf(u){return [["home","🏠"],...(workOk(u)?[["work","💰"]]:[]),...(repOk(u)&&REPORTS.length?[["reports","📊"]]:[]),["can","✅"],...(u.admin?[["users","👥",users().filter(x=>x.status==="pending").length]]:[]),["settings","⚙️"]]}
@@ -478,6 +478,8 @@ function shopOk(u){return workOk(u)&&canKind("b","add",u)}
 function repOk(u){u=u||me();return !!u&&(!!u.admin||can("reports",u))}
 function workOk(u){return (C.PERMS||[]).length===0||["view","add","reports","export"].some(p=>can(p,u))}
 function navBtn(k,ic,n){return `<button type="button" data-tab="${k}" class="${tab===k?"on":""}"><span class="ticon">${ic}</span><span class="tlab">${esc(t(k))}</span>${n?`<span class="badge">${n}</span>`:""}</button>`}
+function fitTabs(){document.querySelectorAll("nav.tabs .tlab").forEach(el=>{el.style.fontSize="";let fs=parseFloat(getComputedStyle(el).fontSize)||12;while(el.scrollWidth>el.clientWidth+0.5&&fs>7){fs=Math.round((fs-0.5)*10)/10;el.style.fontSize=fs+"px"}})}
+addEventListener("resize",fitTabs);
 window.TMC.render=render;
 
 function signinHTML(){
@@ -592,7 +594,7 @@ function viewHTML(u){
   if(tab==="can")return canHTML(u);
   if(tab==="reports")return repScreenHTML(u);
   const np=users().filter(x=>x.status==="pending").length;
-  return `<div class="box hhero" id="hHero"><img src="icons/icon-192.png" alt="" width="64" height="64"><div><h2>${esc(C.NAME)}</h2><div id="hDate">${esc(new Date().toLocaleDateString(lang==="ar"?"ar-TD":lang==="fr"?"fr-FR":"en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"}))}</div><div class="hhi" id="hHello">👋 ${esc(t("hello"))}, ${esc(u.name)}</div></div></div><button type="button" class="sec loBand" id="hOut">${esc(t("logout"))}</button>
+  return `<div class="box hhero" id="hHero"><img src="icons/icon-192.png" alt="" width="64" height="64"><div><h2>${esc(C.NAME)}</h2><div id="hDate">${esc(new Date().toLocaleDateString(dLoc(),{weekday:"long",day:"numeric",month:"long",year:"numeric"}))}</div><div class="hhi" id="hHello">👋 ${esc(t("hello"))}, ${esc(u.name)}</div></div></div><button type="button" class="sec loBand" id="hOut">${esc(t("logout"))}</button>
   <div id="hGrid">${(()=>{const tb=tabsOf(u).map(x=>x[0]),tl=([k,ic,n])=>`<button type="button" class="tile" data-tab="${k}"${k==="can"?' id="hCan"':""}><b>${ic}</b>${esc(t(k))}${n?` (${n})`:""}</button>`;return homeTiles(u).map(x=>tb.includes(x[0])?`<div class="tiles">${tl(x)}</div>`:tl(x)).join("")})()}</div>${homeMoney(u)}`;
 }
 /* ---- PHOTO: every photo field = 2 big buttons (camera OR phone gallery), same handler ----
@@ -694,7 +696,7 @@ const MT2={
  fr:{dscMain:"L'Admin principal ne peut jamais être retiré, bloqué, rétrogradé ni renommé.",sfund:"Fonds spécialiste",shop:"Courses",sfIn:"Entrée",sfOut:"Sortie",sfInH:"Clôture du mois : placer l'argent restant dans les livres dans le Fonds spécialiste.",sfOutH:"Remettre de l'argent du Fonds spécialiste dans le livre de caisse.",sfNote:"Note (obligatoire)",sfNoteBad:"Veuillez écrire une note.",sfTooMuch:"C'est plus que ce qu'il y a.",sfBooks:"Reste dans les livres",sfMoves:"Mouvements",sfToF:"vers le fonds",sfFromF:"retour à la caisse",inHow:"Comment l'argent est-il arrivé ?",inCash:"💵 Espèces",inTr:"🏦 Transfert",inWho:"Apporté de N'Djamena par",feeL:"Frais de transfert",feeH:"Frais de transfert 10 % (payés en plus, notés comme dépense)",loanDue:"à rembourser le",loanDueH:"Prêt d'un mois : à rembourser le %d",repCash:"Remboursé en espèces à l'Admin principal sur le site minier.",v2Drv:"Chauffeur",v2DrvB:"Chauffeur habituel",v2DrvSave:"⭐ Enregistrer comme chauffeur habituel",v2DrvSaved:"Chauffeur habituel enregistré",salAdd:"➕ Ajouter un employé",salSet:"⚙️ Groupes et réglages",salPay:"Payer",salEd:"✏️ Modifier les détails",salRem:"🗑️ Retirer",salRemQ:"Retirer {n} ? Les paiements passés restent dans les totaux et rapports.",salRemY:"Oui, retirer",salRemD:"Retiré. Les paiements passés sont gardés.",salMon:"Salaire mensuel",salAmt:"Salaire mensuel ou taux journalier (CFA)",salFix:"🧱 Salaires mensuels fixes",salHau:"🗓️ Salaires Haoussa (jours × taux)",salPerM:"/ mois",shopSend:"Envoyer aux Achats",shopRet:"Retour (monnaie rendue)",shopOut:"Argent encore dehors",shopOutOne:"Encore dehors",shopDone:"Course clôturée",dinar:"Dinar libyen",dinarS:"Dinar",amtCfa:"Montant (CFA)",amtLyd:"Montant (LYD)",rateL:"1 LYD = %s CFA",rateOff:"Taux hors ligne (dernier connu)",ldOut:"Sortir du Dinar",ldOutH:"Retirer du Dinar de la caisse (dépensé, ou changé en CFA).",ldSpent:"💸 Dépensé",ldCfa:"💱 Changé en CFA",ldCfaAmt:"CFA reçu",ldOk:"Dinar sorti",ldNeed:"Tapez un montant en Dinar",ldToo:"C'est plus que le Dinar en caisse.",ldBal:"Dinar en caisse"},
  ar:{dscMain:"لا يمكن أبداً حذف المسؤول الرئيسي أو حظره أو تخفيض صلاحياته أو تغيير اسمه.",sfund:"الصندوق الخاص",shop:"التسوق",sfIn:"إيداع",sfOut:"سحب",sfInH:"إقفال الشهر: نقل المال المتبقي في الدفاتر إلى الصندوق الخاص.",sfOutH:"إعادة مال من الصندوق الخاص إلى دفتر النقد.",sfNote:"ملاحظة (إلزامية)",sfNoteBad:"يرجى كتابة ملاحظة.",sfTooMuch:"هذا أكثر من المتوفر.",sfBooks:"المتبقي في الدفاتر الآن",sfMoves:"الحركات",sfToF:"إلى الصندوق",sfFromF:"عودة إلى دفتر النقد",inHow:"كيف وصل المال؟",inCash:"💵 نقداً",inTr:"🏦 تحويل",inWho:"أحضره من انجامينا",feeL:"رسوم التحويل",feeH:"رسوم التحويل 10٪ (تُدفع إضافةً وتُسجَّل كمصروف)",loanDue:"السداد قبل",loanDueH:"قرض لمدة شهر: السداد قبل %d",repCash:"سُدِّد نقداً للمسؤول الرئيسي في موقع المنجم.",v2Drv:"السائق",v2DrvB:"السائق المعتاد",v2DrvSave:"⭐ حفظ كسائق معتاد",v2DrvSaved:"تم حفظ السائق المعتاد",salAdd:"➕ إضافة موظف",salSet:"⚙️ المجموعات والإعدادات",salPay:"دفع",salEd:"✏️ تعديل التفاصيل",salRem:"🗑️ إزالة",salRemQ:"إزالة {n}؟ تبقى المدفوعات السابقة في المجاميع والتقارير.",salRemY:"نعم، إزالة",salRemD:"تمت الإزالة. المدفوعات السابقة محفوظة.",salMon:"راتب شهري",salAmt:"الراتب الشهري أو أجر اليوم (CFA)",salFix:"🧱 الرواتب الشهرية الثابتة",salHau:"🗓️ أجور الهوسا (الأيام × أجر اليوم)",salPerM:"/ شهر",shopSend:"إرسال إلى المشتريات",shopRet:"إرجاع (الباقي)",shopOut:"مال ما زال في الخارج",shopOutOne:"ما زال في الخارج",shopDone:"أُغلقت الرحلة",dinar:"دينار ليبي",dinarS:"دينار",amtCfa:"المبلغ (CFA)",amtLyd:"المبلغ (LYD)",rateL:"1 LYD = %s CFA",rateOff:"سعر غير متصل (آخر معروف)",ldOut:"إخراج الدينار",ldOutH:"إخراج دينار من الصندوق (مصروف، أو مغيّر إلى CFA).",ldSpent:"💸 مصروف",ldCfa:"💱 مغيّر إلى CFA",ldCfaAmt:"CFA المستلم",ldOk:"تم إخراج الدينار",ldNeed:"اكتب مبلغ الدينار",ldToo:"هذا أكثر من الدينار المتوفر.",ldBal:"الدينار المتوفر"}};
 Object.keys(MT2).forEach(l=>Object.assign(T[l],MT2[l]));
-Object.assign(T.en,{v2Day:"Amount paid to the driver today",v2DayL:"Day",v2Saved:"Saved ✅",v2DescL:"Trip description"});Object.assign(T.fr,{v2Day:"Montant payé au chauffeur aujourd'hui",v2DayL:"Jour",v2Saved:"Enregistré ✅",v2DescL:"Description du trajet"});Object.assign(T.ar,{v2Day:"المبلغ المدفوع للسائق اليوم",v2DayL:"يوم",v2Saved:"تم الحفظ ✅",v2DescL:"وصف الرحلة"});
+Object.assign(T.en,{v2Day:"Amount paid to the driver today",v2DayL:"Day",v2Saved:"Saved ✅",v2DescL:"Trip description",v2Pull:"🔄 Pull trips",v2None:"No trips yet",v2DoneB:"✅ Done",v2Cancel:"Cancelled",v2CancelB:"⛔ Cancelled",v2CurNeed:"Tap CFA or LYD",v2Past:"Earlier",v2OpenL:"Trips"});Object.assign(T.fr,{v2Day:"Montant payé au chauffeur aujourd'hui",v2DayL:"Jour",v2Saved:"Enregistré ✅",v2DescL:"Description du trajet",v2Pull:"🔄 Importer",v2None:"Aucun trajet",v2DoneB:"✅ Terminé",v2Cancel:"Annulé",v2CancelB:"⛔ Annulé",v2CurNeed:"Touchez CFA ou LYD",v2Past:"Plus tôt",v2OpenL:"Trajets"});Object.assign(T.ar,{v2Day:"المبلغ المدفوع للسائق اليوم",v2DayL:"يوم",v2Saved:"تم الحفظ ✅",v2DescL:"وصف الرحلة",v2Pull:"🔄 جلب الرحلات",v2None:"لا رحلات بعد",v2DoneB:"✅ تم",v2Cancel:"ملغى",v2CancelB:"⛔ ملغى",v2CurNeed:"اضغط CFA أو LYD",v2Past:"سابق",v2OpenL:"الرحلات"});
 Object.assign(T.en,{hoDone:"🤝 %n closed: change back from Purchases"});Object.assign(T.en,{bcTitle:"Change came back – count it",bcConfirm:"✅ Confirm",bcNeed:"📶 Needs signal, try again",bcMM:"Change mismatch",bcSent:"Returned",bcCounted:"Counted",bcCfa:"CFA counted",bcLyd:"Dinar (LYD) counted",bcOk:"✅ Count is right"});Object.assign(T.fr,{bcTitle:"La monnaie est revenue – comptez-la",bcConfirm:"✅ Confirmer",bcNeed:"📶 Pas de réseau, réessayez",bcMM:"Écart sur la monnaie",bcSent:"Rendu",bcCounted:"Compté",bcCfa:"CFA comptés",bcLyd:"Dinar (LYD) comptés",bcOk:"✅ Le compte est bon"});Object.assign(T.ar,{bcTitle:"عاد الباقي – قم بعدّه",bcConfirm:"✅ تأكيد",bcNeed:"📶 يحتاج إلى شبكة، حاول مرة أخرى",bcMM:"اختلاف في الباقي",bcSent:"المرتجع",bcCounted:"المعدود",bcCfa:"CFA المعدود",bcLyd:"الدينار (LYD) المعدود",bcOk:"✅ العد صحيح"});Object.assign(T.fr,{hoDone:"🤝 %n clôturée : monnaie rendue par Achats"});Object.assign(T.ar,{hoDone:"🤝 تم إغلاق %n: الباقي من المشتريات"});
 
 Object.assign(T.en,{ldout:"🪙 Dinar"});Object.assign(T.fr,{ldout:"🪙 Dinar"});Object.assign(T.ar,{ldout:"🪙 دينار"});/* SPEED: one cache per task. Every list (records, profiles, balances) is built once per redraw, not once per row.
@@ -834,31 +836,66 @@ function workHTML(u){fresh();
   return h}
 /* v9: 💵 Salaries and 🤝 Loans are their own screens (big Home tiles = bottom tabs). */
 function payOk(u){u=u||me();return !!u&&workOk(u)&&(canKind("m","view",u)||canKind("m","add",u)||canKind("d","add",u))}
-/* v9: 🚐 2ND VEHICLE — paying a second vehicle for rotation transport (outgoing staff to Bardai airport, incoming staff back to HQ).
-   Pick a route → a TRIP record b{type:"v2t", vno "V-001", route, price (route price at that time), date, who, det, note} (no cash).
-   Payments are their own records b{type:"v2", vt:<trip id>, part:"first"|"bal", amt} = cash out; own line in the cash box + reports.
-   Settings = kind "r" (ids short, long, first): Money's own data, seeded once on the server from the private SeedData.gs; Admin edits. */
+/* HELD SAMPLE (not published): 2nd vehicle trips are entered only in TMC Rotation.
+   Money pulls a copy (Admin action vehiclePull) into its own data: b{type:"v2t", tid, src:"rotation"} (no cash).
+   Admin taps a trip, types the amount (CFA or LYD), presses Done → b{type:"v2", vt, tid, part:"day", amt, cur} cash out.
+   If Rotation later marks the row deleted and the trip is not yet paid, it shows as cancelled.
+   Past manual v15 records (type v2, no imported vt) stay viewable. Kind "r" route settings kept as seeded data. */
 function extraTabs(u){u=u||me();return u&&workOk(u)&&(canKind("b","add",u)||canKind("b","view",u))?[["veh2","🚐"]]:[]}
-const V2R=["short","long"],V2S=["short","long","first"];let v2Route="",v2Ed=false,v2Open="";
+const V2R=["short","long"],V2S=["short","long","first"];let v2Route="",v2Ed=false,v2Open="",v2Cur="",v2PullMsg="";
 const v2Set=id=>{const r=allM("r").find(x=>x&&x.id===id);return r?num(r.amt)||0:0},v2Price=v2Set;
 const regDrv=()=>{const r=allM("r").find(x=>x&&x.id==="driver");return r&&r.name?String(r.name):""};window.TMC.money.regDrv=regDrv;
 const v2RL=r=>t(r==="long"?"v2Long":"v2Short");
 const v2Recs=()=>book().filter(r=>r.type==="v2").slice().sort((x,y)=>String(y.date||y.at).localeCompare(String(x.date||x.at))||String(y.at).localeCompare(String(x.at)));
 function v2Trips(){return memo("v2t",()=>{const P={},F={};book().forEach(r=>{if(r.type==="v2"&&r.vt){P[r.vt]=(P[r.vt]||0)+(num(r.amt)||0);if(r.part==="first")F[r.vt]=1}});
   return book().filter(r=>r.type==="v2t").map(r=>{const price=num(r.price)||0,paid=P[r.id]||0;return Object.assign({},r,{price:price,paid:paid,bal:Math.max(0,price-paid),first:!!F[r.id]})})
-    .sort((x,y)=>String(y.date||y.at).localeCompare(String(x.date||x.at))||String(y.vno).localeCompare(String(x.vno)))})}
+    .sort((x,y)=>String(y.date||y.at).localeCompare(String(x.date||x.at))||String(y.vno||y.tid||"").localeCompare(String(x.vno||x.tid||"")))})}
 const v2Owing=()=>v2Trips().filter(x=>x.bal>0);
 function nextV2(){const n=allM("b").filter(r=>r.type==="v2t").map(r=>parseInt(String(r.vno).replace(/\D/g,""),10)||0);return "V-"+String((n.length?Math.max.apply(null,n):0)+1).padStart(3,"0")}
 const v2FirstAmt=x=>Math.min(v2Set("first"),x.bal);
-function v2Row(x,cls){const c=v=>esc(cmoney(v,x.cur||"XAF"));return `<button type="button" class="sec v2TRow ${cls}" data-id="${esc(x.id)}"><b>🚐 ${esc(x.vno)}</b> · ${esc(v2RL(x.route))} · ${esc(String(x.date||"").slice(0,10))} · ${esc(x.who||"")}<br><span class="hint">${esc(t("v2Paid"))}: ${c(x.paid)} · ${esc(t("v2Bal"))}: <b class="v2B">${c(x.bal)}</b></span></button>`}
-function v2HTML(u){fresh();const add=canKind("b","add");
+const v2Imported=()=>book().filter(r=>r.type==="v2t"&&r.src==="rotation"&&r.tid).slice().sort((x,y)=>String(y.date||y.at).localeCompare(String(x.date||x.at))||String(y.tid).localeCompare(String(x.tid)));
+const v2PayOf=id=>book().filter(r=>r.type==="v2"&&r.vt===id);
+const v2IsDone=x=>v2PayOf(x.id).length>0;
+const v2OpenList=()=>v2Imported().filter(x=>!x.cancelled&&!v2IsDone(x));
+const v2CancelList=()=>v2Imported().filter(x=>x.cancelled&&!v2IsDone(x));
+const v2DoneList=()=>v2Imported().filter(x=>v2IsDone(x));
+const v2Manual=()=>v2Recs().filter(r=>!r.vt||!v2Imported().some(x=>x.id===r.vt));
+function v2RouteLab(x){return (x.from||"")+" → "+(x.to||"")}
+function v2Row(x,cls){const c=v=>esc(cmoney(v,x.cur||"XAF"));return `<button type="button" class="sec v2TRow ${cls}" data-id="${esc(x.id)}"><b>🚐 ${esc(x.vno||x.tid||"")}</b> · ${esc(v2RL(x.route))} · ${esc(String(x.date||"").slice(0,10))} · ${esc(x.who||"")}<br><span class="hint">${esc(t("v2Paid"))}: ${c(x.paid)} · ${esc(t("v2Bal"))}: <b class="v2B">${c(x.bal)}</b></span></button>`}
+function v2ImpRow(x,can){const k=can?"button":"div",typ=can?' type="button" class="sec v2TRow" data-id="'+esc(x.id)+'"':' class="urow v2TRow"';
+  return `<${k}${typ}><b>${esc(String(x.date||"").slice(0,10))}</b> · ${esc(v2RouteLab(x))}<br><span class="hint">${esc(x.veh||"—")}${x.who?" · "+esc(x.who):""}</span></${k}>`}
+function v2FormHTML(u,x){const add=canKind("b","add");
+  return `<div class="box" id="v2Form" data-id="${esc(x.id)}"><h2>🚐 ${esc(v2RouteLab(x))}</h2>
+    <p class="hint">${esc(String(x.date||"").slice(0,10))}${x.veh?" · "+esc(x.veh):""}${x.who?" · "+esc(x.who):""}</p>
+    ${add?`<label>${esc(t("mAmt").replace(" (CFA)",""))}</label><input id="v2Amt" inputmode="numeric" autocomplete="off">
+    <label>${esc(t("mCurr"))}</label><div class="bSigns" id="v2CurB">${CC().map(c=>`<button type="button" class="sec v2Cur${v2Cur===c.id?" on":""}" data-c="${esc(c.id)}" style="min-height:56px">${esc(c.label)}</button>`).join("")}</div>
+    <p class="err" id="v2Err"></p><div class="bSigns" id="v2Act"><button type="button" id="v2Done" style="min-height:64px;font-size:20px">${esc(t("v2DoneB"))}</button><button type="button" class="red" id="v2CancelB" style="min-height:64px;font-size:20px">${esc(t("v2CancelB"))}</button></div>`:""}</div>`}
+function v2HTML(u){fresh();const add=canKind("b","add"),adm=!!u.admin,open=v2OpenList(),canL=v2CancelList(),done=v2DoneList(),past=v2Manual();
+  const x=v2Open&&v2Imported().find(z=>z.id===v2Open);
   let h=`<div class="box" id="v2Box"><h2>🚐 ${esc(t("veh2"))}</h2>`;
-  if(add)h+=`<p class="hint" id="v2Why">${esc(t("v2Day"))}</p><label>${esc(t("mDate"))}</label><input id="v2Date" type="date" value="${today()}"><label>${esc(t("v2DescL"))}</label><input id="v2Desc" autocomplete="off" spellcheck="true"><label>${esc(t("mAmt"))}</label><input id="v2Amt" inputmode="numeric" autocomplete="off"><p class="err" id="v2Err"></p><button type="button" id="v2Save" style="min-height:64px;font-size:20px">${esc(t("mSave"))}</button>`;
+  if(adm)h+=`<button type="button" id="v2Pull" style="min-height:64px;font-size:20px">${esc(t("v2Pull"))}</button><p class="hint" id="v2PullOut">${esc(v2PullMsg)}</p>`;
+  h+=`<h3>${esc(t("v2OpenL"))} (${open.length})</h3><div id="v2OpenList">${open.length?open.map(z=>v2ImpRow(z,add)).join(""):`<p class="hint">${esc(t("v2None"))}</p>`}</div>`;
+  if(done.length)h+=`<h3>✅ ${esc(t("v2Paid"))} (${done.length})</h3><div id="v2DoneList">${done.map(z=>{const p=v2PayOf(z.id)[0];return `<div class="urow"><span class="n">${esc(String(z.date||"").slice(0,10))} · ${esc(v2RouteLab(z))}</span><b>${p?esc(cmoney(p.amt,p.cur||"XAF")):""}</b></div>`}).join("")}</div>`;
+  if(past.length||canL.length){const pr=past.map(r=>({d:String(r.date||"").slice(0,10),h:`<div class="urow"><span class="n">${esc(String(r.date||"").slice(0,10))} · ${esc(r.note||r.det||t("v2DayL"))}</span><b>${esc(cmoney(r.amt,r.cur||"XAF"))}</b></div>`})).concat(canL.map(z=>({d:String(z.date||"").slice(0,10),h:`<div class="urow v2CanRow"><span class="n">${esc(String(z.date||"").slice(0,10))} · ${esc(v2RouteLab(z))}</span><b>${esc(t("v2Cancel"))}</b></div>`})));pr.sort((a,b)=>b.d.localeCompare(a.d));
+    h+=`<h3>${esc(t("v2Past"))} (${pr.length})</h3><div id="v2PastList">${pr.map(x=>x.h).join("")}</div>`}
   h+=`</div>`;
+  if(x)h+=v2FormHTML(u,x);
   return h}
 function bindV2(u){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};const ai=$("v2Amt"),ve=$("v2Err");if(ai&&ve)ai.oninput=()=>{ve.style.display="none"};
-  on("v2Save",()=>{if(!canKind("b","add"))return;const e=$("v2Err"),a=num($("v2Amt").value);if(!(a>0)){e.textContent=t("mBad");e.style.display="block";return}
-    const id="b"+Date.now()+Math.random().toString(36).slice(2,5);if(put("b",id,{id:id,type:"v2",part:"day",amt:a,cur:CC()[0].id,date:$("v2Date").value||today(),who:u.name,note:String(($("v2Desc")||{}).value||"").trim(),by:u.name,at:new Date().toISOString()})===false)return;toast(t("v2Saved"));render()})}
+  on("v2Pull",()=>{if(!u.admin)return;const o=$("v2PullOut");if(!sUrl()){v2PullMsg=t("ncT");if(o)o.textContent=v2PullMsg;return}v2PullMsg="…";if(o)o.textContent=v2PullMsg;
+    api({action:"vehiclePull",token:sTok()||undefined,since:0,changes:[]}).then(j=>{const r=j&&j.v2||{};v2PullMsg=j&&j.ok?"✅ "+(r.added||0)+" / "+(r.cancelled||0):(j&&j.error==="rotation_read"?"⚠️ Rotation: "+(j.msg||""):t("noAccess"));syncNow().then(()=>render())}).catch(()=>{v2PullMsg=t("ncT");render()})});
+  document.querySelectorAll("#v2OpenList .v2TRow[data-id]").forEach(b=>b.onclick=()=>{v2Open=b.dataset.id;v2Cur="";render()});
+  document.querySelectorAll(".v2Cur").forEach(b=>b.onclick=()=>{v2Cur=b.dataset.c||"";document.querySelectorAll(".v2Cur").forEach(x=>x.classList.toggle("on",x===b));const e=$("v2Err");if(e)e.style.display="none"});
+  on("v2Done",()=>{if(!canKind("b","add")||!v2Open)return;const e=$("v2Err"),a=num(($("v2Amt")||{}).value);if(!(a>0)){if(e){e.textContent=t("mBad");e.style.display="block"}return}
+    if(v2Cur!=="XAF"&&v2Cur!=="LYD"){if(e){e.textContent=t("v2CurNeed");e.style.display="block"}return}
+    const x=v2Imported().find(z=>z.id===v2Open);if(!x||x.cancelled||v2IsDone(x))return;
+    const id="b"+Date.now()+Math.random().toString(36).slice(2,5),note=v2RouteLab(x)+(x.veh?" · "+x.veh:"");
+    if(put("b",id,{id:id,type:"v2",vt:x.id,tid:x.tid,part:"day",amt:a,cur:v2Cur,date:today(),who:x.who||u.name,note:note,det:x.det||"",by:u.name,at:new Date().toISOString()})===false)return;
+    v2Open="";v2Cur="";toast(t("v2Saved"));render()});
+  on("v2CancelB",()=>{if(!canKind("b","add")||!v2Open)return;const x=v2Imported().find(z=>z.id===v2Open);if(!x||x.cancelled||v2IsDone(x))return;
+    const d={id:x.id,type:"v2t",tid:x.tid,src:"rotation",date:x.date,from:x.from,to:x.to,veh:x.veh,who:x.who,det:x.det,cancelled:1,by:u.name,at:new Date().toISOString()};
+    if(put("b",x.id,d)===false)return;v2Open="";v2Cur="";toast(t("v2Cancel"));render()})}
+window.TMC.money.v2Imported=v2Imported;window.TMC.money.v2Manual=v2Manual;window.TMC.money.v2OpenList=v2OpenList;
 function recBox(u,types){if(!canKind("m","view"))return "";const L_=visRecs().filter(r=>types.indexOf(r.type)>=0),S=mAllRec?L_:L_.slice(0,30);
   return `<div class="box" id="mListBox"><h3>${esc(t(u.admin?"mList":"mMine"))} (${L_.length})</h3>${S.length?S.map(recRow).join(""):`<p class="hint">${esc(t("mNone"))}</p>`}${S.length<L_.length?`<button type="button" class="sec sm" id="mAllRec">${esc(t("mShowAll"))}</button>`:""}</div>`}
 /* v11: the month's pay list. Fixed monthly salaries (Excavator driver, Chefs, Military, … = whoever has a fixed amount) and Hausa wages
@@ -931,9 +968,12 @@ function trips0(){const o={};book().filter(r=>r.type==="trip").forEach(r=>o[r.tr
   book().filter(r=>r.type==="ret").forEach(r=>{const x=o[r.trip];if(x){x.ret+=xafOf(r);x.retL+=lydOf(r);if(r.close)x.closed=true;if(r.ho)x.ho=1}});
   return Object.keys(o).map(k=>Object.assign(o[k],{spent:o[k].given-o[k].ret,spentL:o[k].givenL-o[k].retL})).sort((a,b)=>String(b.trip).localeCompare(String(a.trip)))}
 const openTrips=()=>trips().filter(x=>!x.closed);
-/* v16 rate: public LYD→XAF into localStorage key tm_rate = {v,at}. Reference only. Never pa_*. */
-function rateGet(){try{const x=JSON.parse(localStorage.getItem("tm_rate")||"null");return x&&+x.v>0?x:null}catch(e){return null}}
-function rateSet(v){if(!(+v>0))return;localStorage.setItem("tm_rate",JSON.stringify({v:+v,at:new Date().toISOString()}))}
+/* v16/v18 rate: public LYD→XAF into localStorage key tmc-money-rate = {v,at}. Reference only. Never pa_*. */
+const RATEK="tmc-money-rate";
+function rateMigrate(){try{const neu=localStorage.getItem(RATEK),old=localStorage.getItem("tm_rate");if(old&&!neu)localStorage.setItem(RATEK,old);if(!old||localStorage.getItem(RATEK))localStorage.removeItem("tm_rate")}catch(e){}}
+rateMigrate();
+function rateGet(){rateMigrate();try{const x=JSON.parse(localStorage.getItem(RATEK)||"null");return x&&+x.v>0?x:null}catch(e){return null}}
+function rateSet(v){if(!(+v>0))return;rateMigrate();localStorage.setItem(RATEK,JSON.stringify({v:+v,at:new Date().toISOString()}))}
 let rateBusy=0;
 function rateFetch(){if(rateBusy)return;rateBusy=1;fetch("https://open.er-api.com/v6/latest/LYD").then(r=>r.json()).then(j=>{const v=j&&j.rates&&+j.rates.XAF;if(v>0){rateSet(v);if(me()&&(tab==="home"||tab==="work"||tab==="ldout"||tab==="shop"))try{const el=document.getElementById("mRateL");if(el)el.textContent=rateLine()}catch(e){}}}).catch(()=>{}).finally(()=>{rateBusy=0})}
 function rateLine(){const r=rateGet();return r?t("rateL").replace("%s",money(+r.v).replace(/ CFA$/,"").trim()):t("rateOff")}
@@ -1452,7 +1492,6 @@ const NAV={st:[],last:"",up:0,skip:0,pass:0,sticky:0,saved:0,keys:[],sets:[],ups
 const SUBS=[
  {on:()=>wOpen,sel:"#wBox",close:()=>{wOpen=false}},
  {on:()=>!!mForm,sel:"#mForm",close:()=>{mForm=null;mSel=null}},
- {on:()=>bForm==="v2",sel:"#v2Form",close:()=>{bForm=null;v2Route=""}},
  {on:()=>!!bForm,sel:"#bForm",close:()=>{bForm=null;bPhoto=""}},
  {on:()=>!!sfDir,sel:"#sfForm",close:()=>{sfDir=""}},
  {on:()=>!!mAddP,sel:"#mNewP",close:()=>{mAddP=false}},
@@ -1461,7 +1500,7 @@ const SUBS=[
  {on:()=>!!salP,sel:"#salPS",close:()=>{salP="";salRem=false}},
  {on:()=>salSet,sel:"#salSet",close:()=>{salSet=false}},
  {on:()=>!!v2Ed,sel:"#v2PrBox",close:()=>{v2Ed=false}},
- {on:()=>!!v2Open,sel:"#v2Trip",close:()=>{v2Open=""}}];
+ {on:()=>!!v2Open,sel:"#v2Form",close:()=>{v2Open=""}}];
 /* Users keeps the base's own list (a tapped person opens in the list, base check 12c) */
 function subOn(){if(tab==="home")return null;const V=$("view");if(!V)return null;for(const x of SUBS){let on=false;try{on=x.on()}catch(e){}if(!on)continue;const el=typeof x.sel==="function"?x.sel():V.querySelector(x.sel);if(el&&V.contains(el))return {x:x,el:el}}return null}
 function subStrip(){const s=subOn(),V=$("view");if(!s)return;const el=s.el;el.classList.add("subScr");V.textContent="";V.appendChild(el)}
@@ -1505,8 +1544,14 @@ function navAfter(){
 {const r0=render;render=function(){const was=formDirty,k0=NAV.last;r0.apply(this,arguments);subStrip();if(me()&&navKey()!==NAV.last)scrollTo(0,0);navAfter();if(NAV.last!==k0||NAV.saved)NAV.sticky=0;else if(was)NAV.sticky=1;NAV.saved=0};window.TMC.render=render}
 {const p0=put;put=function(){NAV.sticky=0;NAV.saved=1;return p0.apply(this,arguments)}}
 {const m0=remove;remove=function(){NAV.sticky=0;NAV.saved=1;return m0.apply(this,arguments)}}
-window.TMC.nav=NAV;window.TMC.navBack=navGoBack;window.TMC.navDirty=navDirty;
-/* VER 10 BACK END */
+/* VER 12 SAVE-CLOSE (Johan, 5 Nov 2026): after a SUCCESSFUL Save, close the form and
+   return to the previous screen (same as the grey ← Back). Failures stay on the form with
+   what was typed. Offline saves that are queued on the phone (put wrote + dirty) count as
+   success. Apps: after put(...)!==false call TMC.afterSave(true) instead of render(); on
+   validation fail just return (stay). Do not auto-go-back from put itself — only form Saves. */
+function afterSave(ok){if(ok===false)return false;navClear();NAV.saved=1;navGoBack();return true}
+window.TMC.nav=NAV;window.TMC.navBack=navGoBack;window.TMC.navDirty=navDirty;window.TMC.afterSave=afterSave;
+/* VER 10 BACK END + VER 12 SAVE-CLOSE */
 render();
 if(syncOn())syncNow();else if(sUrl())api({action:"status",name:"-"}).catch(()=>{});  // probe so "Not connected" shows on a fresh phone too
 })();
