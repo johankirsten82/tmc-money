@@ -23,7 +23,7 @@
  "APP_ID": "tmcmoney",
  "NAME": "TMC Money",
  "SHORT": "TMC Money",
- "VER": 19,
+ "VER": 20,
  "REPORT_COLOR": "#1B7F3B",
  "COLOR": "#15803d",
  "COLOR_DARK": "#14532d",
@@ -782,6 +782,10 @@ Object.keys(MT2).forEach(l=>Object.assign(T[l],MT2[l]));
 Object.assign(T.en,{v2Day:"Amount paid to the driver today",v2DayL:"Day",v2Saved:"Saved ✅",v2DescL:"Trip description",v2Pull:"🔄 Pull trips",v2None:"No trips yet",v2DoneB:"✅ Done",v2Cancel:"Cancelled",v2CancelB:"⛔ Cancelled",v2CurNeed:"Tap CFA or LYD",v2Past:"Earlier",v2OpenL:"Trips"});Object.assign(T.fr,{v2Day:"Montant payé au chauffeur aujourd'hui",v2DayL:"Jour",v2Saved:"Enregistré ✅",v2DescL:"Description du trajet",v2Pull:"🔄 Importer",v2None:"Aucun trajet",v2DoneB:"✅ Terminé",v2Cancel:"Annulé",v2CancelB:"⛔ Annulé",v2CurNeed:"Touchez CFA ou LYD",v2Past:"Plus tôt",v2OpenL:"Trajets"});Object.assign(T.ar,{v2Day:"المبلغ المدفوع للسائق اليوم",v2DayL:"يوم",v2Saved:"تم الحفظ ✅",v2DescL:"وصف الرحلة",v2Pull:"🔄 جلب الرحلات",v2None:"لا رحلات بعد",v2DoneB:"✅ تم",v2Cancel:"ملغى",v2CancelB:"⛔ ملغى",v2CurNeed:"اضغط CFA أو LYD",v2Past:"سابق",v2OpenL:"الرحلات"});
 Object.assign(T.en,{hoDone:"🤝 %n closed: change back from Purchases"});Object.assign(T.en,{bcTitle:"Change came back – count it",bcConfirm:"✅ Confirm",bcNeed:"📶 Needs signal, try again",bcMM:"Change mismatch",bcSent:"Returned",bcCounted:"Counted",bcCfa:"CFA counted",bcLyd:"Dinar (LYD) counted",bcOk:"✅ Count is right"});Object.assign(T.fr,{bcTitle:"La monnaie est revenue – comptez-la",bcConfirm:"✅ Confirmer",bcNeed:"📶 Pas de réseau, réessayez",bcMM:"Écart sur la monnaie",bcSent:"Rendu",bcCounted:"Compté",bcCfa:"CFA comptés",bcLyd:"Dinar (LYD) comptés",bcOk:"✅ Le compte est bon"});Object.assign(T.ar,{bcTitle:"عاد الباقي – قم بعدّه",bcConfirm:"✅ تأكيد",bcNeed:"📶 يحتاج إلى شبكة، حاول مرة أخرى",bcMM:"اختلاف في الباقي",bcSent:"المرتجع",bcCounted:"المعدود",bcCfa:"CFA المعدود",bcLyd:"الدينار (LYD) المعدود",bcOk:"✅ العد صحيح"});Object.assign(T.fr,{hoDone:"🤝 %n clôturée : monnaie rendue par Achats"});Object.assign(T.ar,{hoDone:"🤝 تم إغلاق %n: الباقي من المشتريات"});
 
+Object.assign(T.en,{mmRight:"✅ Make right: book what was counted",mmRightAsk:"Book what Money counted: %c\n(Purchases said %s)\nThe trip closes and the difference stays written on it.",mmRightDone:"%n closed with the counted cash",mmRightN:"Made right: returned %s, counted %c",mmCloseRec:"✅ Close trip (keep the mismatch)",mmCloseAsk:"Close this trip?\nSent %s, Purchases counted %c.\nThe mismatch stays written on the trip.",hoPoolN:"with %t",hoPoolW:"Closed with %t (one return)"});
+Object.assign(T.fr,{mmRight:"✅ Régulariser : noter ce qui a été compté",mmRightAsk:"Noter ce que Money a compté : %c\n(Achats a dit %s)\nLe voyage est clôturé et l'écart reste écrit.",mmRightDone:"%n clôturé avec l'argent compté",mmRightN:"Régularisé : rendu %s, compté %c",mmCloseRec:"✅ Clôturer (garder l'écart)",mmCloseAsk:"Clôturer ce voyage ?\nEnvoyé %s, Achats a compté %c.\nL'écart reste écrit sur le voyage.",hoPoolN:"avec %t",hoPoolW:"Clôturé avec %t (un seul retour)"});
+Object.assign(T.ar,{mmRight:"✅ تسوية: تسجيل ما تم عدّه",mmRightAsk:"تسجيل ما عدّه Money: %c\n(قالت المشتريات %s)\nتُغلق الرحلة ويبقى الفرق مكتوبًا.",mmRightDone:"أُغلقت %n بالنقد المعدود",mmRightN:"تمت التسوية: المرتجع %s، المعدود %c",mmCloseRec:"✅ إغلاق الرحلة (مع حفظ الاختلاف)",mmCloseAsk:"إغلاق هذه الرحلة؟\nالمرسل %s، عدّت المشتريات %c.\nيبقى الاختلاف مكتوبًا على الرحلة.",hoPoolN:"مع %t",hoPoolW:"أُغلقت مع %t (إرجاع واحد)"});
+Object.assign(T.af,{mmRight:"✅ Maak reg: boek wat getel is",mmRightAsk:"Boek wat Money getel het: %c\n(Aankope het %s gesê)\nDie rit sluit en die verskil bly daarop geskryf.",mmRightDone:"%n gesluit met die getelde kontant",mmRightN:"Reggemaak: teruggegee %s, getel %c",mmCloseRec:"✅ Sluit rit (hou die verskil)",mmCloseAsk:"Sluit hierdie rit?\nGestuur %s, Aankope het %c getel.\nDie verskil bly op die rit geskryf.",hoPoolN:"saam met %t",hoPoolW:"Gesluit saam met %t (een terugbetaling)"});
 Object.assign(T.en,{ldout:"🪙 Dinar"});Object.assign(T.fr,{ldout:"🪙 Dinar"});Object.assign(T.ar,{ldout:"🪙 دينار"});/* SPEED: one cache per task. Every list (records, profiles, balances) is built once per redraw, not once per row.
    Cleared at the start of every screen build (homeMoney/workHTML) and after the current task. */
 let MC=null;const memo=(k,f)=>{if(!MC){MC={};Promise.resolve().then(()=>{MC=null})}return k in MC?MC[k]:(MC[k]=f())};const fresh=()=>{MC=null};
@@ -1068,14 +1072,24 @@ const BCK="tmc-money-bc";function bcAll(){try{return JSON.parse(localStorage.get
 function bcSave(m){try{localStorage.setItem(BCK,JSON.stringify(m))}catch(e){}}
 function bcDel(id){const m=bcAll();if(m[id]){delete m[id];bcSave(m)}}
 const bcVal={};let bcBusy="";
-function hoRet(id,cfa,lyd,up){const tr=R["b:"+id],rk="b:h"+id;if(!tr||tr.del||!tr.data||tr.data.type!=="trip"||R[rk]||!canKind("b","add"))return null;
+/* v20 TB-19: change back from Purchases = ONE cash-in row PER CURRENCY (CFA row "h"+id, Dinar row "hL"+id; Dinar only → "h"+id).
+   also = trips Purchases pooled into this return (one pot): each is closed with a 0 row "h"+its id. mm = Admin Make right (counted amounts). */
+function hoRet(id,cfa,lyd,up,mm,also){const tr=R["b:"+id],rk="b:h"+id;if(!tr||tr.del||!tr.data||tr.data.type!=="trip"||R[rk]||!canKind("b","add"))return null;
   if(trips().some(x=>x.id===String(id)&&x.closed))return null;up=String(up||"");const dt=/^\d{4}-\d{2}-\d{2}/.test(up)?up.slice(0,10):today();
-  const d={id:"h"+id,type:"ret",trip:tr.data.trip,amt:Math.max(0,num(cfa)||0),amtL:Math.max(0,num(lyd)||0),cur:"XAF",who:tr.data.who||"",date:dt,close:1,ho:String(id),note:"Handover",by:"Handover",at:up||dt};
-  if(put("b",d.id,d)===false)return null;fresh();return d}
+  const c=Math.max(0,Math.round(num(cfa)||0)),l=Math.max(0,Math.round((num(lyd)||0)*1000)/1000),A=(also||[]).map(a=>String(a&&a.id||a)).filter(x=>x&&x!==String(id));
+  const base={type:"ret",trip:tr.data.trip,who:tr.data.who||"",date:dt,close:1,ho:String(id),by:mm?me().name:"Handover",at:up||new Date().toISOString()};
+  const nt=mm?t("mmRightN").replace("%s",money(mm.sc)+(mm.sl?" + "+mm.sl+" LYD":"")).replace("%c",money(mm.cc)+(mm.cl?" + "+mm.cl+" LYD":"")):"Handover";
+  const pl=A.length?" · "+t("hoPoolN").replace("%t",A.map(x=>(R["b:"+x]&&R["b:"+x].data&&R["b:"+x].data.trip)||x).join(", ")):"";
+  const rows=[];if(c>0||!(l>0))rows.push(Object.assign({},base,{id:"h"+id,amt:c,cur:"XAF"}));if(l>0)rows.push(Object.assign({},base,{id:rows.length?"hL"+id:"h"+id,amt:l,cur:"LYD"}));
+  rows.forEach((r,i)=>{r.note=nt+(i===0?pl:"");if(mm)r.mm=mm;if(A.length)r.pool=A});
+  for(const r of rows)if(put("b",r.id,r)===false)return null;
+  A.forEach(x=>{const st=R["b:"+x];if(!st||st.del||!st.data||st.data.type!=="trip"||R["b:h"+x]||trips().some(z=>z.id===x&&z.closed))return;
+    put("b","h"+x,{id:"h"+x,type:"ret",trip:st.data.trip,who:st.data.who||"",date:dt,close:1,ho:x,amt:0,cur:"XAF",by:base.by,at:base.at,note:t("hoPoolW").replace("%t",tr.data.trip),pool:[String(id)]})});
+  fresh();return rows[0]}
 function hoApply(L_){fresh();const m=bcAll();let ch=0;
   L_.forEach(h=>{if(!h||!h.id)return;const id=String(h.id),st=String(h.status||"").toLowerCase();
     if(st==="mismatch"){mmSet(h);return}
-    if(st==="change mismatch"){mmSet({id:id,kind:"c",amount_cfa:h.change_cfa,amount_lyd:h.change_lyd,counted_cfa:h.counted_change_cfa,counted_lyd:h.counted_change_lyd,updated:h.updated});if(m[id]){delete m[id];ch=1}return}
+    if(st==="change mismatch"){mmSet({id:id,kind:"c",amount_cfa:h.change_cfa,amount_lyd:h.change_lyd,counted_cfa:h.counted_change_cfa,counted_lyd:h.counted_change_lyd,updated:h.updated,also:h.also});if(m[id]){delete m[id];ch=1}return}
     const tr=R["b:"+id];if(!tr||tr.del||!tr.data||tr.data.type!=="trip"||R["b:h"+id]||trips().some(x=>x.id===id&&x.closed))return;
     /* blind path ALWAYS: amounts (if an old server still sends them) are never shown or applied without countChange */
     if(!m[id]){m[id]={trip:String(h.trip||tr.data.trip||""),up:String(h.updated||"")};ch=1}});
@@ -1093,17 +1107,24 @@ function bcConfirm(id){if(bcBusy)return;const v=bcVal[id]||{},c=String(v.c||"").
   if(!navigator.onLine||!syncOn()||!sTok()){toast(t("bcNeed"));return}
   bcBusy=id;api({action:"countChange",token:sTok(),id:id,counted_cfa:nc,counted_lyd:nl}).then(j=>{bcBusy="";
     if(!j||!j.ok||j.match==null){if(j&&(j.error==="closed"||j.error==="not_pending"||j.error==="not_found")){bcDel(id);syncSoon(100);render();return}toast(t("bcNeed"));return}
-    if(j.match){const d=hoRet(id,j.change_cfa,j.change_lyd,j.updated);bcDel(id);delete bcVal[id];toast(d?t("hoDone").replace("%n",d.trip):t("bcOk"));syncSoon(100);render();return}
+    if(j.match){const d=hoRet(id,j.change_cfa,j.change_lyd,j.updated,null,j.also);bcDel(id);delete bcVal[id];toast(d?t("hoDone").replace("%n",d.trip):t("bcOk"));syncSoon(100);render();return}
     delete bcVal[id];
-    if(j.status==="change mismatch"){mmSet({id:id,kind:"c",amount_cfa:j.change_cfa,amount_lyd:j.change_lyd,counted_cfa:j.counted_cfa,counted_lyd:j.counted_lyd,updated:j.updated});bcDel(id);toast("⚠️ "+t("bcMM"));render();return}
+    if(j.status==="change mismatch"){mmSet({id:id,kind:"c",amount_cfa:j.change_cfa,amount_lyd:j.change_lyd,counted_cfa:j.counted_cfa,counted_lyd:j.counted_lyd,updated:j.updated,also:j.also});bcDel(id);toast("⚠️ "+t("bcMM"));render();return}
     toast(t("bcNeed"))},()=>{bcBusy="";toast(t("bcNeed"))})}  /* offline / network: typed amounts stay in bcVal */
 function bcBind(){document.querySelectorAll(".mBCc,.mBCl").forEach(e=>e.oninput=()=>{const id=e.dataset.id,v=bcVal[id]=bcVal[id]||{};v[e.classList.contains("mBCc")?"c":"l"]=e.value});
   document.querySelectorAll(".mBCok").forEach(b=>b.onclick=()=>bcConfirm(b.dataset.id))}
 /* v16 blind count: Purchases counted a different amount. Stored ONLY in Money's own key tmc-money-mm. Trip stays open. */
 const MMK="tmc-money-mm";function mmAll(){try{return JSON.parse(localStorage.getItem(MMK)||"{}")||{}}catch(e){return {}}}
-function mmSet(h){const m=mmAll();m[String(h.id)]={kind:h.kind==="c"?"c":undefined,sc:num(h.amount_cfa)||0,sl:num(h.amount_lyd)||0,cc:num(h.counted_cfa)||0,cl:num(h.counted_lyd)||0,up:String(h.updated||"")};try{localStorage.setItem(MMK,JSON.stringify(m))}catch(e){}}
+function mmSet(h){const m=mmAll();m[String(h.id)]={kind:h.kind==="c"?"c":undefined,sc:num(h.amount_cfa)||0,sl:num(h.amount_lyd)||0,cc:num(h.counted_cfa)||0,cl:num(h.counted_lyd)||0,up:String(h.updated||""),also:Array.isArray(h.also)?h.also.map(a=>String(a&&a.id||a)):((m[String(h.id)]||{}).also||[])};try{localStorage.setItem(MMK,JSON.stringify(m))}catch(e){}}
 function mmHTML(x){if(x.closed)return "";const m=mmAll()[String(x.id)];if(!m)return "";const cm=m.kind==="c",T_=t(cm?"bcMM":"mmT");if(!canFix())return `<div class="mMM${cm?" mCMM":""}" style="color:#b00;font-weight:bold">⚠️ ${esc(T_)}</div>`;
   const f=(c,l)=>money(c)+(l?" + "+l+" LYD":"");return `<div class="mMM${cm?" mCMM":""}" style="background:#fde2e2;border:3px solid #c00;border-radius:10px;padding:10px;margin:6px 0;font-size:1.1em"><b style="color:#c00">⚠️ ${esc(T_)}</b><br>${esc(t(cm?"bcSent":"mmS"))}: <b>${esc(f(m.sc,m.sl))}</b><br>${esc(t(cm?"bcCounted":"mmC"))}: <b>${esc(f(m.cc,m.cl))}</b></div>`}
+/* v20 TB-19: Admin closes a trip that has a mismatch → never silent. Change mismatch: Make right books what Money COUNTED
+   (one row per currency, note "Returned X, counted Y", pooled trips closed too). Receive mismatch: the trip keeps mm = sent vs counted. */
+function mmClose(id){const m=mmAll()[String(id)];if(!m)return false;const f=(c,l)=>money(c)+(l?" + "+l+" LYD":"");
+  if(m.kind==="c"){if(!confirm(t("mmRightAsk").replace("%c",f(m.cc,m.cl)).replace("%s",f(m.sc,m.sl))))return true;
+    const d=hoRet(String(id),m.cc,m.cl,"",{sc:m.sc,sl:m.sl,cc:m.cc,cl:m.cl},m.also||[]);if(d){toast("✅ "+t("mmRightDone").replace("%n",d.trip));syncSoon(100)}return true}
+  if(!confirm(t("mmCloseAsk").replace("%c",f(m.cc,m.cl)).replace("%s",f(m.sc,m.sl))))return true;
+  fix("b",String(id),"mm",{sent_cfa:m.sc,sent_lyd:m.sl,counted_cfa:m.cc,counted_lyd:m.cl,at:new Date().toISOString(),by:me().name});return false}
 function nextTrip(){const n=allM("b").filter(r=>r.type==="trip").map(r=>parseInt(String(r.trip).replace(/\D/g,""),10)||0);return "T-"+String((n.length?Math.max.apply(null,n):0)+1).padStart(3,"0")}
 /* MONTHLY CASH BOOK per currency (never mixed). Month = YYYY-MM of the record date.
    received = cash in (+ loan repaid in cash, CFA);  spent = given to trips − change returned (+ salary and loans paid, CFA).
@@ -1129,7 +1150,7 @@ function cashOn(cu){return monthNow(cu).hand}
 const usedCC=()=>CC().map(c=>c.id);
 function tripAmtHint(x){const p=[];if(x.given||x.ret||!x.givenL)p.push(cmoney(x.given, "XAF"));if(x.givenL||x.retL)p.push(cmoney(x.givenL,"LYD"));return p.join(" · ")}
 function tripRetHint(x){const p=[];if(x.given||x.ret||!x.givenL)p.push(cmoney(x.ret,"XAF"));if(x.givenL||x.retL)p.push(cmoney(x.retL,"LYD"));return p.join(" · ")}
-function tripSpentHint(x){const p=[];if(x.given||x.ret||!x.givenL)p.push(cmoney(x.spent,"XAF"));if(x.givenL||x.retL)p.push(cmoney(x.spentL,"LYD"));return p.join(" · ")}
+function tripSpentHint(x){const p=[];if(x.given||x.ret||!x.givenL)p.push(cmoney(x.spent,"XAF"));if((x.givenL||x.retL)&&x.spentL>=0)p.push(cmoney(x.spentL,"LYD"))/* v20: Dinar market change shows under Returned, not as a minus spend */;return p.join(" · ")}
 function cashBox(id){if(!canKind("b","view"))return "";rateFetch();const r=rateGet();
   return `<div class="box" id="${id}"><h2>${esc(t("mCB"))} · ${esc(ym(today()))}</h2>${usedCC().map(cu=>{const m=monthNow(cu),c=x=>esc(cmoney(x,cu));
   return `<div class="mCur" data-cur="${esc(cu)}"><h3>${esc(t("mMonth"))} (${esc(cLab(cu))})</h3>
@@ -1150,7 +1171,7 @@ function namesHTML(){if(!canKind("w","add"))return "";const W=takers();let h=`<b
 function isMain(u){u=u||me();return !!u&&!!u.admin&&u.status==="active"&&NK(u.name)===ADMIN_KEY}
 function mainKept(d){return !!d&&!!d.admin&&d.status==="active"&&NK(d.name)===ADMIN_KEY}
 let bSign=1;
-function tripList(onlyOpen){const L_=onlyOpen?openTrips():trips();return `<h3>${esc(t(onlyOpen?"mOpenT":"mTripN"))}</h3><div class="mTrips">${L_.length?L_.map(x=>`<div class="urow mTrip1" data-trip="${esc(x.trip)}"><span class="n">${x.ho?"🤝":"🛒"} <b>${esc(x.trip)}</b>${x.closed?" ✅":""} · ${esc(x.who)} · ${esc(x.date)}${x.ref?" · "+esc(x.ref):""}</span>${mmHTML(x)}${bcHTML(x)}<span class="hint">${esc(t("mGiven"))}: <b class="tG">${esc(tripAmtHint(x))}</b>${bcPending(x)?"":` · ${esc(t("mBack"))}: <b class="tR">${esc(tripRetHint(x))}</b>`} · ${esc(t("mSpent"))}: <b class="tS">${esc(tripSpentHint(x))}</b></span>${!x.closed&&canFix()?`<button type="button" class="sec sm mTClose" data-id="${esc(x.id)}">${esc(t("mClose"))}</button>`:""}${fixBtn("b",x.id,"amt")}</div>`).join(""):`<p class="hint">${esc(t("mNoTrip"))}</p>`}</div>`}
+function tripList(onlyOpen){const L_=onlyOpen?openTrips():trips();return `<h3>${esc(t(onlyOpen?"mOpenT":"mTripN"))}</h3><div class="mTrips">${L_.length?L_.map(x=>`<div class="urow mTrip1" data-trip="${esc(x.trip)}"><span class="n">${x.ho?"🤝":"🛒"} <b>${esc(x.trip)}</b>${x.closed?" ✅":""} · ${esc(x.who)} · ${esc(x.date)}${x.ref?" · "+esc(x.ref):""}</span>${mmHTML(x)}${bcHTML(x)}<span class="hint">${esc(t("mGiven"))}: <b class="tG">${esc(tripAmtHint(x))}</b>${bcPending(x)?"":` · ${esc(t("mBack"))}: <b class="tR">${esc(tripRetHint(x))}</b>`} · ${esc(t("mSpent"))}: <b class="tS">${esc(tripSpentHint(x))}</b></span>${!x.closed&&canFix()?(()=>{const mm=mmAll()[String(x.id)];return `<button type="button" class="${mm?"red":"sec"} sm mTClose${mm?" mRight":""}" data-id="${esc(x.id)}">${esc(t(mm?(mm.kind==="c"?"mmRight":"mmCloseRec"):"mClose"))}</button>`})():""}${fixBtn("b",x.id,"amt")}</div>`).join(""):`<p class="hint">${esc(t("mNoTrip"))}</p>`}</div>`}
 let bForm=null,bPhoto="",bHow="cash",shopLast="",sfDir="",ldHow="spent";
 const FEE_PCT=10,feeOf=a=>Math.round((num(a)||0)*FEE_PCT/100);window.TMC.money.feeOf=feeOf;
 function cashRepHTML(){return usedCC().map(cu=>{const M=Object.values(months(cu)).sort((x,y)=>y.k.localeCompare(x.k));if(!M.length)return "";const c=x=>esc(cmoney(x,cu)),T=M.reduce((a,x)=>({rec:a.rec+x.rec,spent:a.spent+x.spent,adj:a.adj+(x.adj||0)+(x.sf||0)}),{rec:0,spent:0,adj:0});
@@ -1200,7 +1221,7 @@ function bindBook(u){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
     if(bForm==="ret"&&tab==="shop")d.close=1;
     if(bForm==="adj"){if(!isMain(u))return;if(!d.note){e.textContent=t("mWhyBad");e.style.display="block";return}d.amt=bSign*a}
     if(put("b",id,d)===false)return;if(fee)put("b",fee.id,fee);if(d.close)shopLast=d.trip;bForm=null;bPhoto="";render()});
-  document.querySelectorAll(".mTClose").forEach(b=>b.onclick=()=>{fix("b",b.dataset.id,"closed",1);render()});bcBind()}
+  document.querySelectorAll(".mTClose").forEach(b=>b.onclick=()=>{if(!mmClose(b.dataset.id))fix("b",b.dataset.id,"closed",1);render()});bcBind()}
 /* v11: 🛒 SHOPPING (Home tile). Same Money-only trip records as the Money tab (no link to the Purchases app's data):
    Send to Purchases = b{type:"trip"} cash out, open;  Return = b{type:"ret", close:1} change back → trip closed, spent shown. */
 function shopHTML(u){fresh();const O=openTrips();let h=`<div class="box" id="shopBox"><h2>🛒 ${esc(t("shop"))}</h2><div class="tiles one"><button type="button" class="tile" id="bTripB"><b>🛒</b>${esc(t("shopSend"))}</button><button type="button" class="tile" id="bRetB"><b>↩️</b>${esc(t("shopRet"))}</button></div></div>`;
