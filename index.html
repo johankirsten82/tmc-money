@@ -23,7 +23,7 @@
  "APP_ID": "tmcmoney",
  "NAME": "TMC Money",
  "SHORT": "TMC Money",
- "VER": 18,
+ "VER": 19,
  "REPORT_COLOR": "#1B7F3B",
  "COLOR": "#15803d",
  "COLOR_DARK": "#14532d",
@@ -44,28 +44,32 @@
    "icon": "👁️",
    "en": "View",
    "fr": "Voir",
-   "ar": "عرض"
+   "ar": "عرض",
+   "af": "Kyk"
   },
   {
    "id": "add",
    "icon": "➕",
    "en": "Add",
    "fr": "Ajouter",
-   "ar": "إضافة"
+   "ar": "إضافة",
+   "af": "Voeg by"
   },
   {
    "id": "reports",
    "icon": "📊",
    "en": "Reports",
    "fr": "Rapports",
-   "ar": "تقارير"
+   "ar": "تقارير",
+   "af": "Verslae"
   },
   {
    "id": "export",
    "icon": "📤",
    "en": "Export",
    "fr": "Exporter",
-   "ar": "تصدير"
+   "ar": "تصدير",
+   "af": "Stuur uit"
   }
  ],
  "PERM_DEFAULT": [
@@ -121,6 +125,7 @@
    "en": "Hausa",
    "fr": "Haoussa",
    "ar": "الهوسا",
+   "af": "Hausa",
    "per": "m"
   },
   {
@@ -128,6 +133,7 @@
    "en": "Chadian",
    "fr": "Tchadiens",
    "ar": "التشاديون",
+   "af": "Tsjadiërs",
    "per": "m"
   },
   {
@@ -135,6 +141,7 @@
    "en": "Military",
    "fr": "Militaires",
    "ar": "العسكريون",
+   "af": "Militêr",
    "per": "m"
   }
  ],
@@ -207,7 +214,7 @@ nav.tabs .tlab{display:block;width:100%;font-size:12px;line-height:1.2;text-alig
 .mPer{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mPer button{margin:0;min-height:64px;font-size:19px}.mPerB.on{background:var(--c);color:#fff}.mRepCur{margin-top:12px}
 .mBank{font-size:20px;margin:4px 0 10px}.mCur{border-bottom:1px solid #e2e8f0;padding:6px 0}.mKRes{padding:10px;border-radius:10px;margin:8px 0;font-size:19px}.mKRes.ok{background:#dcfce7}.mKRes.bad{background:#fee2e2}
 .mBal{font-size:40px;font-weight:800;color:#15803d}.mBal.neg{color:#b91c1c}.mRow{display:flex;justify-content:space-around;flex-wrap:wrap;gap:8px}.mPlus{color:#15803d}.mMinus{color:#b91c1c}.mTab{width:100%;border-collapse:collapse;margin-top:8px}.mTab td,.mTab th{border-bottom:1px solid #e2e8f0;padding:8px 4px;text-align:start}.tile.mOutT{border-color:#fecaca}
-#rpOut .rep{table-layout:fixed;font-size:15px}#rpOut .rep th,#rpOut .rep td{padding:10px 6px;overflow-wrap:anywhere}.rep th{text-align:start}.rep .nm{text-align:end}
+#rpOut .rep{table-layout:fixed;font-size:14px}#rpOut .rep th,#rpOut .rep td{padding:10px 6px;overflow-wrap:anywhere}.rep th{text-align:start}.rep .nm,.mCashRep td.nm,.mTab td.nm{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums} .mTab{font-size:13px}.repWrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}.mCashRep{font-size:13px;table-layout:auto}.mCashRep th,.mCashRep td{padding:8px 4px}
 /* held cash book ledger: wide table on tablet/PC/print, phone table puts each description on its own full line */
 #rpOut .rep.cb{table-layout:auto;font-size:18px;margin:6px 0 14px}#rpOut .rep.cb th,#rpOut .rep.cb td{padding:11px 7px;overflow-wrap:normal;vertical-align:top}.rep.cb .nm{white-space:nowrap;font-variant-numeric:tabular-nums}.rep.cb .cbD{white-space:nowrap}.rep.cb .cbDs{min-width:160px}.rep.cb .cbN{display:block;font-size:15px;color:#555;font-weight:400}
 .rep.cb tr.cbOpen td,.rep.cb tr.cbClose td{background:color-mix(in srgb,var(--rc) 22%,#fff)!important;color:var(--rc);font-weight:800;font-size:19px}.rep.cb tr.cbClose td{border-top:3px solid var(--rc)}.rep.cb tr.cbTot td{font-weight:700;border-top:2px solid var(--rc);background:#fff!important}.rep.cb .cbIn{color:#1B7F3B}.rep.cb .cbOut{color:#B3261E}
@@ -238,21 +245,22 @@ nav.tabs .tlab{display:block;width:100%;font-size:12px;line-height:1.2;text-alig
 #updGo{position:fixed;inset:0;z-index:99999;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:18px}#updGo img{width:96px;height:96px;border-radius:20px}#updGo b{font-size:30px;line-height:1.25;color:#0f172a}#updGo span{font-size:20px;color:#475569}#updGo i{width:64px;height:64px;border:7px solid #e2e8f0;border-top-color:#0f766e;border-radius:50%;animation:updSp 1s linear infinite}@keyframes updSp{to{transform:rotate(360deg)}}
 .modal{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
 .ncW{background:#fee2e2;border:1px solid #dc2626;color:#7f1d1d}
-.qr{width:240px;height:240px;max-width:80vw;max-height:80vw;background:#fff}
+.qr{width:240px;height:240px;max-width:80vw;max-height:80vw;background:#fff}.qrCv{display:block;width:min(280px,86vw);height:auto;aspect-ratio:1;margin:10px auto;background:#fff;padding:10px;border-radius:12px;direction:ltr}#shareQrCv,#shareQrUrl{direction:ltr}
 
-/*TMC-SIGNIN v1 — shared sign-in block. Copy as-is. Only --tmcS-c/--tmcS-cd (colour), the logo and the app name may differ.*/
+/*TMC-SIGNIN v2 (VER 17: Name + Surname) — shared sign-in block. Copy as-is. Only --tmcS-c/--tmcS-cd (colour), the logo and the app name may differ.*/
 .tmcS{position:fixed!important;inset:0!important;z-index:9000!important;overflow:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:16px!important;margin:0!important;min-height:0!important;background:linear-gradient(var(--tmcS-c,#0f766e),var(--tmcS-cd,#115e59))!important;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;box-sizing:border-box!important}
 .tmcS *{box-sizing:border-box!important;font-family:inherit!important;letter-spacing:normal!important}
 .tmcS .signin{position:relative!important;width:100%!important;max-width:380px!important;margin:0!important;padding:0!important}
 .tmcS .signin>.card{display:block!important;background:#fff!important;border-radius:14px!important;padding:16px!important;margin:0!important;width:100%!important;max-width:none!important;box-shadow:0 1px 3px #0002!important;text-align:center!important;border:0!important}
 .tmcS .tmcS-logo{display:block!important;width:84px!important;height:84px!important;margin:0 auto!important;border-radius:14px!important;padding:0!important}
 .tmcS .tmcS-t{display:block!important;margin:10px 0 12px!important;padding:0!important;font-size:22px!important;line-height:28px!important;height:28px!important;font-weight:700!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;color:#0f172a!important}
+.tmcS .tmcS-lab{display:block!important;width:100%!important;margin:0 0 4px!important;padding:0!important;height:auto!important;min-height:0!important;max-height:none!important;font-size:15px!important;line-height:20px!important;font-weight:700!important;color:#334155!important;text-align:start!important;border:0!important;background:transparent!important;box-shadow:none!important}
 .tmcS .tmcS-lang,.tmcS .tmcS-name{display:block!important;width:100%!important;height:58px!important;min-height:58px!important;max-height:58px!important;margin:0 0 12px!important;padding:0 14px!important;font-size:18px!important;line-height:normal!important;border:1px solid #cbd5e1!important;border-radius:12px!important;color:#0f172a!important;box-shadow:none!important;outline-offset:0}
 .tmcS .tmcS-lang{background:#eef2f6!important;text-align:center!important;text-align-last:center!important}
 .tmcS .tmcS-name{background:#fff!important;text-align:start!important}
 .tmcS .tmcS-err{color:#b91c1c!important;font-weight:700!important;margin:0 0 8px!important;font-size:16px!important}
 .tmcS .tmcS-go{display:block!important;width:100%!important;height:58px!important;min-height:58px!important;margin:0!important;padding:0 14px!important;font-size:19px!important;font-weight:700!important;border:0!important;border-radius:12px!important;background:var(--tmcS-c,#0f766e)!important;color:#fff!important;box-shadow:none!important}
-.tmcS .ncBox{position:absolute!important;top:100%!important;left:0!important;right:0!important;bottom:auto!important;width:auto!important;margin:16px 0 0!important;padding:14px!important;background:#fee2e2!important;border:1px solid #dc2626!important;border-radius:14px!important;color:#7f1d1d!important;font-size:15px!important;line-height:20px!important;font-weight:500!important;text-align:start!important;box-shadow:none!important;z-index:auto!important;unicode-bidi:plaintext}
+.tmcS .ncBox{position:absolute!important;top:100%!important;left:0!important;right:0!important;bottom:auto!important;width:auto!important;margin:16px 0 0!important;padding:14px!important;background:#fee2e2!important;border:1px solid #dc2626!important;border-radius:14px!important;color:#7f1d1d!important;font-size:15px!important;line-height:20px!important;font-weight:500!important;text-align:start!important;box-shadow:none!important;z-index:auto!important}
 .tmcS .ncBox:not([style*="none"]){display:flex!important;flex-direction:column!important;gap:0!important}
 .tmcS .ncBox>*,.tmcS .ncBox>div>*{display:block!important;margin:0!important;padding:0!important;font-size:15px!important;line-height:20px!important;flex:none!important;width:auto!important}
 .tmcS .ncBox b{font-size:17px!important;line-height:22px!important;font-weight:700!important;margin:0 0 4px!important}
@@ -263,8 +271,11 @@ nav.tabs .tlab{display:block;width:100%;font-size:12px;line-height:1.2;text-alig
 /* v11c: one 2-column grid in Fuel v33 order; each bottom-tab tile sits in its own base .tiles wrapper (base check: .tiles tiles = tabs), Money-only tiles between them */
 #hGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}#hGrid>.tiles{display:contents}#hGrid>div.tiles:first-of-type{display:block}#hGrid>div.tiles:first-of-type>.tile{width:100%;height:100%}
 .subScr{margin-top:0}
+/* LTR NUMBERS (staged v19 sample): every number/amount is its own left-to-right isolate, so Arabic (RTL) never reverses digit groups */
+bdi.ltr{direction:ltr;unicode-bidi:isolate}
 </style></head><body>
 <div id="app"></div>
+<script src="shared/qr.js"></script>
 <script>
 "use strict";
 (function(){
@@ -339,14 +350,27 @@ lang:"اللغة",sync:"المزامنة",syncUrl:"رابط المزامنة",sy
 logoutPend:"⚠️ %n تغيير لم يُرسل بعد. ستبقى على هذا الهاتف وتُرسل لاحقا. تسجيل الخروج على أي حال؟",
 wipe:"🗑️ مسح هذا التطبيق من هذا الهاتف",wipeQ:"حذف بيانات هذا التطبيق من هذا الهاتف؟ التطبيقات الأخرى لا تتأثر.",wipePend:"⚠️ %n تغيير لم يُرسل وسيضيع. الحذف على أي حال؟",
 draft:"تم الاحتفاظ بنصك غير المحفوظ.",ncT:"🔴 غير متصل",ncH:"لا يستطيع التطبيق الوصول إلى الجدول. عملك محفوظ على هذا الهاتف وسيُرسل عند الاتصال.",ncOff:"رابط المزامنة غير موجود في هذا التطبيق. أخبر المسؤول."}};
-let lang=L.get("lang")||((navigator.language||"en").slice(0,2)==="fr"?"fr":(navigator.language||"").slice(0,2)==="ar"?"ar":"en");
+/* AFRIKAANS (4th language, staged v19 sample): plain simple Afrikaans for every text */
+T.af={"hello": "Hallo", "reports": "Verslae", "rpPick": "Kies 'n verslag", "rpToday": "Vandag", "rpMonth": "Hierdie maand", "rpDates": "Kies datums", "rpFrom": "Van", "rpTo": "Tot", "rpShow": "Wys", "rpXls": "📥 Laai Excel af", "rpPrint": "🖨️ Druk", "rpBack": "⬅ Terug", "rpNone": "Niks vir hierdie datums nie.", "rpPeriod": "Tydperk", "rpDemo": "Notas per persoon", "rpDate": "Datum", "rpPerson": "Persoon", "rpNotes": "Notas", "rpChars": "Letters", "phTake": "📷 Neem foto", "phPick": "🖼️ Kies van foon", "phDemo": "Foto (toets)", "rpTot": "Totaal", "rpItem": "Item", "rpQty": "Aantal", "name": "Jou naam", "nameH": "Tik jou naam", "go": "Gaan aan", "needName": "Tik asseblief jou naam.", "pinT": "Tik jou PIN", "pin": "PIN", "pinWrong": "Verkeerde PIN. Probeer weer.", "pinLock": "Te veel verkeerde PINs. Probeer weer oor %m min.", "other": "Gebruik 'n ander naam", "setT": "Kies 'n PIN", "setH": "4 tot 6 syfers. Jy gebruik dit elke keer.", "pin2": "Tik die PIN weer", "pinBad": "Gebruik 4 tot 6 syfers.", "pinDiff": "Die twee PINs is nie dieselfde nie.", "save": "Stoor", "setupT": "Eerste Admin opstel", "setupH": "Jy is die eerste gebruiker. Kies die Admin PIN.", "waitT": "Wag vir die Admin", "waitH": "%n, die Admin moet jou eers goedkeur. Vra die Admin, en tik dan Kyk weer.", "check": "🔄 Kyk weer", "rejT": "Nie goedgekeur nie", "rejH": "Die Admin het hierdie naam nie goedgekeur nie. Vra die Admin.", "blkT": "Geblok", "blkH": "Hierdie naam is geblok. Vra die Admin.", "netT": "Internet nodig", "netH": "Gaan een keer op die internet sodat die app die gebruikers kan laai.", "retry": "🔄 Probeer weer", "loading": "Laai…", "home": "Tuis", "work": "Geld", "users": "Mense", "settings": "Instel", "share": "Deel app", "syncNow": "🔄 Sync nou", "phT": "🧩 DIE APP SE DELE KOM HIER", "phH": "Hierdie blad hou net plek. Elke app sit sy eie skerms hier.", "exT": "Voorbeeld nota (toets)", "exAdd": "Stoor nota", "fix": "✏️ Maak reg", "fixT": "✏️ Maak 'n fout reg (Admin)", "fixSave": "💾 Stoor", "fixOnly": "Net die Admin kan iets wat gestoor is regmaak.", "fixRef": "⚠️ Jou regmaak is nie gestoor nie. Net die Admin kan iets regmaak. Teken in as die Admin en probeer weer.", "fixed": "reggemaak deur", "can": "Wat ek mag doen", "canH": "Gemerk = mag. Vra die Admin om dit te verander.", "canEd": "✅ Mag vir", "dupT": "Klaar gevra - wag vir die Admin", "dupH": "Hierdie naam het klaar gevra. Wag vir die Admin. As jy goedgekeur is, tik jou naam en PIN om in te gaan.", "canAdm": "⭐ Net Admin: ✏️ Maak reg, 👥 Keur mense goed", "lkFix": "✏️ Maak reg", "lkApp": "👥 Keur mense goed", "admOnly": "Net Admin", "canAll": "⭐ Admin: jy mag alles doen.", "noAccess": "Jy mag dit nie doen nie.", "repT": "📊 Verslag", "expT": "📤 Stuur uit", "exNone": "Nog geen notas nie.", "synced": "Sync klaar", "syncErr": "Sync probleem", "syncOff": "Sync nie opgestel nie", "offline": "Geen internet", "last": "Laaste sync", "pwT": "⚠️ %n verandering(e) nog nie na die Sheet gestuur nie", "pwOff": "Geen internet nie — dit gaan weg sodra jy weer internet het.", "pwDel": "Tik 🔄 Sync nou voor jy die app uitvee of die data skoonmaak, anders gaan hierdie veranderinge verlore.", "updT": "🆕 'n Nuwe weergawe is gereed", "updB": "⬆️ Opdateer nou", "updChk": "Kyk vir nuwe weergawe", "updNone": "Jy het die nuutste weergawe.", "updGo": "Opdateer… wag asseblief", "updGo2": "Moenie die app toemaak nie. Jou gestoorde werk bly bewaar.", "ver": "Weergawe", "insBtn": "📲 Installeer app", "insIos": "Tik Deel ⬆️ en dan Voeg by tuisskerm ➕", "shareH": "Skandeer hierdie kode met die ander foon, of stuur die skakel.", "shareB": "📤 Stuur skakel", "copy": "📋 Kopieer skakel", "copied": "Gekopieer", "close": "Maak toe", "pend": "Wag", "act": "Goedgekeur", "rej": "Afgekeur", "blk": "Geblok", "approve": "✅ Keur goed", "reject": "❌ Keur af", "block": "⛔ Blok", "unblock": "↩️ Ontblok", "resetPin": "🔑 Nuwe PIN", "admin": "Admin", "noPend": "Niemand wag nie.", "dscBT": "⛔ Blok en verwyder %n?", "dscRT": "❌ Keur af en verwyder %n?", "dscH": "%n word van die lys afgehaal. Hulle ou PIN werk nie meer nie. Hulle kan later weer 'n versoek stuur.", "dscY": "🗑️ Ja, verwyder", "dscN": "↩️ Terug", "dscOld": "🗑️ Verwyder", "dscDone": "%n is verwyder.", "dscSelf": "Jy kan nie jouself verwyder nie.", "dscLast": "Jy kan nie die laaste Admin verwyder nie.", "dscTok": "Teken weer in met jou PIN om mense te verwyder.", "goneT": "Nie goedgekeur nie", "goneH": "Die Admin het hierdie versoek verwyder. Jy kan 'n nuwe een stuur.", "again": "📨 Stuur nuwe versoek", "lang": "Taal", "sync": "Sync", "syncUrl": "Sync skakel", "syncCode": "Sync kode", "sv": "Gestoor", "logout": "🚪 Teken uit", "logoutQ": "Teken %n uit?", "logoutPend": "⚠️ %n verandering(e) is nog nie gestuur nie. Dit bly op hierdie foon en gaan later weg. Teken tog uit?", "wipe": "🗑️ Vee hierdie app op hierdie foon uit", "wipeQ": "Vee hierdie app se data op hierdie foon uit? Ander apps bly soos hulle is.", "wipePend": "⚠️ %n verandering(e) is NIE gestuur nie en gaan VERLORE. Vee tog uit?", "draft": "Jou teks wat nie gestoor was nie, is gehou.", "ncT": "🔴 Nie gekoppel nie", "ncH": "Die app kan nie by die Sheet kom nie. Jou werk bly op hierdie foon en gaan weg sodra dit koppel.", "ncOff": "Die sync skakel is nie in hierdie app nie. Sê vir die Admin.", "mmT": "Telling stem nie ooreen nie", "mmS": "Gestuur", "mmC": "Getel", "v2P1": "Betaal 1ste deel (vertrek)", "v2P2": "Betaal balans (terugkeer)", "v2First": "1ste deel", "v2Bal": "Balans", "v2Paid": "Betaal", "v2Pr": "Prys", "v2Full": "✅ Ten volle betaal", "v2Owe": "Nog verskuldig", "v2Trips": "Ritte", "v2Pays": "Betalings", "v2Short": "Kort roete", "v2Long": "Lang roete", "v2Prices": "⚙️ Roete-pryse", "v2Det": "Rit-besonderhede", "v2DetBad": "Skryf die rit-besonderhede", "v2Note": "Nota (opsioneel)", "veh2": "2de Voertuig", "v2Pay": "Betaal 2de voertuig", "v2Why": "Rotation: personeel na Bardai-lughawe en terug na HK", "tSal": "Salarisse", "tLoan": "Lenings", "mAdj": "⚖️ Regstel balans", "mAdjAdd": "➕ Voeg by", "mAdjSub": "➖ Trek af", "mWhy": "Hoekom? (moet skryf)", "mWhyBad": "Skryf hoekom", "mAdjd": "Balans aangepas", "wNames": "👥 Name", "wAdd": "➕ Voeg naam by", "wNew": "Nuwe naam", "wDupe": "Reeds in die lys", "wDelQ": "Verwyder %n?", "mMonth": "Hierdie maand", "mRecv": "Kontant ontvang", "mSpentM": "Bestee", "mLeft": "Oor", "mMoved": "Ingebring van oorgedra", "mMore": "Meer: salaris en lenings", "mPaidTo": "Betaal tot", "mShowAll": "Wys alles", "mCB": "💵 Kontant in hand", "mCIn": "⬇️ Kontant ontvang", "mTrip": "🛒 Kontant na Aankope", "mRet": "↩️ Kleingeld terug", "mTook": "Wie dit geneem het", "mTripN": "Rit", "mGiven": "Gegee", "mBack": "Teruggebring", "mSpent": "Bestee", "mOpenT": "Oop ritte", "mCurr": "Geldeenheid", "mNoTrip": "Geen oop rit nie", "mClose": "✅ Sluit rit", "mRefT": "Aankope-verwysing (vrye teks)", "mPD": "📅 Dag", "mPW": "📅 Week", "mPM": "📅 Maand", "mPQ": "📅 Kwartaal", "mPY": "📅 Jaar", "mSal": "💵 Salaris betaal", "mLoan": "🤝 Lening gegee", "mRep": "↩️ Lening terugbetaal", "mDed": "✂️ Van salaris", "mCashR": "💵 Kontant", "mWho": "Persoon", "mAmt": "Bedrag (CFA)", "mDate": "Datum", "mNote": "Nota", "mRef": "Kwitansienommer", "mHow": "Betaal deur", "mSave": "💾 Stoor", "mBad": "Tik 'n bedrag", "mList": "Rekords", "mNone": "Nog geen rekords nie", "mOwe": "Lening verskuldig", "mDue": "Salaris verskuldig", "mDueP": "Verskuldig hierdie tydperk", "mPaid": "Betaal", "mDays": "Dae gewerk", "mDaySave": "💾 Stoor dae", "mRate": "Dagtarief", "mHead": "Aantal mense", "mFixed": "Vas", "mDayR": "Dagtarief", "mPer2": "Elke 2 weke", "mPerM": "Maandeliks", "mPerR": "Per rotation", "mPerG": "Groep-verstek", "mStaff": "👥 Personeel", "mAddP": "➕ Voeg persoon by", "mName": "Volle naam", "mSno": "Personeel-ID", "mPos": "Pos", "mDept": "Departement", "mStart": "Begindatum", "mGroup": "Groep", "mPer": "Betaaltydperk", "mPType": "Betaalsoort", "mSalP": "Bedrag per tydperk (CFA)", "mMeth": "Betaalmetode", "mDet": "Bank / foon", "mStat": "Status", "mUnset": "nie gestel nie", "mRot": "🔄 Name van Rotation", "mFromRot": "Rotation", "mManual": "Handmatig", "mGroups": "Groepe", "mCsvP": "⬇️ Betalings CSV", "mCsvS": "⬇️ Personeel CSV", "mTot": "Totale", "mOut": "Lenings uitstaande", "mRaise": "Nuwe bedrag vanaf", "mOpen": "Oop", "mDupe": "Hierdie naam is reeds in die lys", "mMine": "My geld", "mNotes": "📝 Notas", "mCalc": "dae × tarief", "mWhoOwed": "Aan wie geld verskuldig is", "dscMain": "Die hoof-Admin kan nooit verwyder, geblok, afgegradeer of hernoem word nie.", "sfund": "Spesialisfonds", "shop": "Inkopies", "sfIn": "Plaas in", "sfOut": "Haal uit", "sfInH": "Maandafsluiting: skuif die geld wat in die boeke oor is na die Spesialisfonds.", "sfOutH": "Bring geld terug van die Spesialisfonds na die kontantboek.", "sfNote": "Nota (verpligtend)", "sfNoteBad": "Skryf asseblief 'n nota.", "sfTooMuch": "Dit is meer as wat daar is.", "sfBooks": "Nou in die boeke oor", "sfMoves": "Skuiwe", "sfToF": "in die fonds", "sfFromF": "terug na die kontantboek", "inHow": "Hoe het die geld gekom?", "inCash": "💵 Kontant", "inTr": "🏦 Oorbetaling", "inWho": "Gebring van N'Djamena deur", "feeL": "Oorbetalingsfooi", "feeH": "Oorbetalingsfooi 10% (bo-op betaal, as koste gestoor)", "loanDue": "betaal terug teen", "loanDueH": "1-maand lening: betaal terug teen %d", "repCash": "In kontant terugbetaal aan die hoof-Admin by die myn.", "v2Drv": "Bestuurder", "v2DrvB": "Gewone bestuurder", "v2DrvSave": "⭐ Stoor as gewone bestuurder", "v2DrvSaved": "Gewone bestuurder gestoor", "salAdd": "➕ Voeg personeel by", "salSet": "⚙️ Groepe en instellings", "salPay": "Betaal", "salEd": "✏️ Wysig besonderhede", "salRem": "🗑️ Verwyder", "salRemQ": "Verwyder {n}? Vorige betalings bly in die totale en verslae.", "salRemY": "Ja, verwyder", "salRemD": "Verwyder. Vorige betalings word gehou.", "salMon": "Maandelikse betaling", "salAmt": "Maandelikse betaling of dagtarief (CFA)", "salFix": "🧱 Vaste maandelikse salarisse", "salHau": "🗓️ Hausa-lone (dae × dagtarief)", "salPerM": "/ maand", "shopSend": "Stuur na Aankope", "shopRet": "Terug (kleingeld terug)", "shopOut": "Geld nog uit", "shopOutOne": "Nog uit", "shopDone": "Rit gesluit", "dinar": "Libiese Dinar", "dinarS": "Dinar", "amtCfa": "Bedrag (CFA)", "amtLyd": "Bedrag (LYD)", "rateL": "1 LYD = %s CFA", "rateOff": "Koers vanlyn (laaste bekende)", "ldOut": "Dinar uithaal", "ldOutH": "Haal Dinar uit die boks (bestee, of na CFA verwissel).", "ldSpent": "💸 Bestee", "ldCfa": "💱 Na CFA verwissel", "ldCfaAmt": "CFA ontvang", "ldOk": "Dinar uitgehaal", "ldNeed": "Tik 'n Dinar-bedrag", "ldToo": "Dit is meer as die Dinar in hand.", "ldBal": "Dinar in hand", "v2Day": "Bedrag vandag aan die bestuurder betaal", "v2DayL": "Dag", "v2Saved": "Gestoor ✅", "v2DescL": "Rit-beskrywing", "v2Pull": "🔄 Haal ritte", "v2None": "Nog geen ritte nie", "v2DoneB": "✅ Klaar", "v2Cancel": "Gekanselleer", "v2CancelB": "⛔ Gekanselleer", "v2CurNeed": "Tik CFA of LYD", "v2Past": "Vroeër", "v2OpenL": "Ritte", "hoDone": "🤝 %n gesluit: kleingeld terug van Aankope", "bcTitle": "Kleingeld het teruggekom – tel dit", "bcConfirm": "✅ Bevestig", "bcNeed": "📶 Het sein nodig, probeer weer", "bcMM": "Kleingeld stem nie ooreen nie", "bcSent": "Teruggebring", "bcCounted": "Getel", "bcCfa": "CFA getel", "bcLyd": "Dinar (LYD) getel", "bcOk": "✅ Telling is reg", "ldout": "🪙 Dinar", "navBack": "← Terug", "navLeave": "Gaan weg sonder om te stoor?", "navYes": "Ja", "navNo": "Nee"};
+Object.assign(T.en,{given:"Name",givenH:"Type your name",sur:"Surname",surH:"Type your surname",needSur:"Please type your surname."});
+Object.assign(T.fr,{given:"Prénom",givenH:"Écrivez votre prénom",sur:"Nom",surH:"Écrivez votre nom",needName:"Écrivez votre prénom.",needSur:"Écrivez votre nom de famille."});
+Object.assign(T.ar,{given:"الاسم",givenH:"اكتب اسمك",sur:"اسم العائلة",surH:"اكتب اسم العائلة",needSur:"من فضلك اكتب اسم العائلة."});
+Object.assign(T.af,{given:"Naam",givenH:"Tik jou naam",sur:"Van",surH:"Tik jou van",needName:"Tik asseblief jou naam.",needSur:"Tik asseblief jou van."});
+Object.assign(T.en,{shareWa:"💬 Send on WhatsApp",shareQr:"📷 Show QR code",shareMsg:"Here is the app:"});
+Object.assign(T.fr,{shareWa:"💬 Envoyer sur WhatsApp",shareQr:"📷 Voir le code QR",shareMsg:"Voici l'application :"});
+Object.assign(T.ar,{shareWa:"💬 إرسال عبر واتساب",shareQr:"📷 عرض رمز QR",shareMsg:"هذا هو التطبيق:"});
+Object.assign(T.af,{shareWa:"💬 Stuur op WhatsApp",shareQr:"📷 Wys QR-kode",shareMsg:"Hier is die app:"});
+
+
+let lang=L.get("lang")||((navigator.language||"en").slice(0,2)==="fr"?"fr":(navigator.language||"").slice(0,2)==="ar"?"ar":(navigator.language||"").slice(0,2)==="af"?"af":"en");
 if(!T[lang])lang="en";
 const t=k=>(T[lang]&&T[lang][k]!=null)?T[lang][k]:(T.en[k]!=null?T.en[k]:k);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 /* VER 8 (Johan 31 Oct 2026): every time is 24-hour HH:MM (18:05), never AM/PM or seconds, in every language and whatever the phone is set to */
 const p2=n=>(n<10?"0":"")+n,hm=d=>p2(d.getHours())+":"+p2(d.getMinutes());
-const dLoc=()=>lang==="ar"?"ar-TD-u-nu-latn":lang==="fr"?"fr-FR":"en-GB";
+const dLoc=()=>lang==="af"?"af-ZA":lang==="fr"?"fr-FR":lang==="ar"?"ar-TD-u-nu-latn":"en-GB";
+const LANGS=["en","fr","ar","af"],langName=l=>l==="en"?"English":l==="fr"?"Français":l==="ar"?"العربية":"Afrikaans";
 window.TMC.hm=hm;
 function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.title=C.NAME}
 window.TMC.T=T;window.TMC.t=t;
@@ -355,7 +379,17 @@ window.TMC.T=T;window.TMC.t=t;
 const ADMIN_KEY=C.ADMIN_ALIASES[0];
 const NK=x=>{const n=String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[\s.]+/g,"");return C.ADMIN_ALIASES.indexOf(n)>=0?ADMIN_KEY:n};
 const clean=x=>String(x||"").trim().replace(/\s+/g," ");
-window.TMC.NK=NK;
+/* ==== BASE VER 17 NAME + SURNAME (Johan, 28 Nov 2026; staged sample, VER not bumped) ====
+   New join requests ask Name + Surname (both required). Saved display name is "Name Surname"
+   (trimmed, single spaces). Existing users are left as they are (no migration, no prompt). Re-sign-in
+   after reinstall still uses the GRV name-match rule (NK: lowercase, spaces/dots removed; Admin aliases
+   map to jakirsten). A stored one-word name, or a one-word Admin alias, may be typed in the Name box alone. */
+function joinName(g,s){return clean(clean(g)+" "+clean(s))}
+function splitLast(n){n=clean(n);if(!n)return{g:"",s:""};const i=n.lastIndexOf(" ");return i<0?{g:n,s:""}:{g:clean(n.slice(0,i)),s:clean(n.slice(i+1))}}
+function lastGiven(){const v=L.get("lastGiven");return v!=null&&v!==""?v:splitLast(L.get("lastName")||"").g}
+function lastSur(){const v=L.get("lastSur");return v!=null?v:splitLast(L.get("lastName")||"").s}
+function isOneWord(n){n=clean(n);return !!n&&!/\s/.test(n)}
+window.TMC.NK=NK;window.TMC.joinName=joinName;window.TMC.splitLast=splitLast;
 
 /* ---------------- Records + sync ---------------- */
 let R=L.j("recs",{}),dirty=L.j("dirty",{});
@@ -365,13 +399,52 @@ const all=kind=>Object.keys(R).map(k=>R[k]).filter(r=>r.kind===kind&&!r.del).map
 /* ADMIN FIX RULE: staff may only ADD. Changing/deleting an existing record (not "u") is Admin-only; the server enforces it too. */
 /* PERMISSIONS: the Admin ticks what each person may do (CONFIG.PERMS). Admin = everything. The server checks too. */
 function permsOf(u){return u&&Array.isArray(u.perms)?u.perms:(C.PERM_DEFAULT||[])}
-function can(p,u){u=u||me();return !!u&&(!!u.admin||permsOf(u).indexOf(p)>=0)}
+function can(p,u){u=u||me();return !!u&&(!!u.admin||isDep(u)||permsOf(u).indexOf(p)>=0)}
 function canKind(kind,what,u){const k=(C.PERM_KINDS||{})[kind];return !k||!k[what]||can(k[what],u)}
 function permLab(p){return p[lang]||p.en}
+/* ==== BASE VER 16 DEPUTY ADMIN (Johan via TMC Base, 28 Nov 2026) ====
+   Same rules as Fuel's Deputy (Elton). Flag deputy:1 on an ACTIVE non-Admin user, several allowed per app. Set / cleared ONLY by the MAIN Admin (Users: Make Deputy).
+   A Deputy is NOT u.admin. A Deputy can: approve and reject (remove) WAITING people, approve (ap 0 -> 1) and cancel (who / when / why kept) WAITING records,
+   view photos, see all reports and do all daily work. A Deputy can NOT: make or remove a Deputy, touch an Admin (or the main Admin), block / remove / reset an
+   active user, change ticks, fix records, change sync settings, or publish / update the app. No preset names: the main Admin picks Deputies in each app. ==== */
+function depFlag(u){return !!u&&(u.deputy===1||u.deputy===true||u.deputy==="1")}
+function isDep(u){return !!u&&!u.admin&&u.status==="active"&&depFlag(u)&&!isMain(u)}
+function canApproveUsers(u){u=u||me();return !!u&&(!!u.admin||isDep(u))}
+function sameExcept(a,b,skip){const c=o=>{const x=Object.assign({},o||{});skip.forEach(k=>delete x[k]);return JSON.stringify(Object.keys(x).sort().map(k=>[k,x[k]]))};return c(a)===c(b)}
+const apWait=d=>!!d&&(d.ap===0||d.ap==="0");
+/* user record writes: only the main Admin sets/clears Deputy; a Deputy may only approve a WAITING person (pending -> active, default ticks), never an alias of the main Admin */
+function depUOk(k,data){const m=me();if(!m)return true;const o=R[k]&&!R[k].del?R[k].data:null,od=depFlag(o),nd=depFlag(data);
+  if(od!==nd&&!isMain(m))return false;if(nd&&data&&(data.admin||isMain(data)||data.status!=="active"))return false;
+  if(m.admin||!o||String(o.id)===String(m.id)||!isDep(m))return true;
+  return o.status==="pending"&&!!data&&data.status==="active"&&!data.admin&&NK(data.name)!==ADMIN_KEY&&sameExcept(o,data,["status","perms"])}
+/* record approval by a Deputy: only ap 0 -> 1 (+ apBy / apAt / apWhy), nothing else changes */
+function depApOk(kind,o,n){return isDep(me())&&kind!=="u"&&apWait(o)&&!!n&&n.ap===1&&n.apBy===me().name&&sameExcept(o,n,["ap","apBy","apAt","apWhy"])}
+function depTok(u){return u.admin?canFix():!!(sTok()||!sCode())}
+function depApprove(kind,id,why){const u=me();if(!u||!(u.admin||isDep(u))||kind==="u"||!depTok(u))return {ok:false,error:"admin_only"};
+  const r=R[kind+":"+id];if(!r||r.del||!apWait(r.data))return {ok:false,error:"not_waiting"};
+  const d=Object.assign({},r.data,{ap:1,apBy:u.name,apAt:new Date().toISOString()});if(why)d.apWhy=String(why).slice(0,160);
+  return put(kind,id,d)===false?{ok:false,error:"refused"}:{ok:true}}
+function depCancel(kind,id,why){const u=me();if(!u||!(u.admin||isDep(u))||kind==="u"||!depTok(u))return {ok:false,error:"admin_only"};
+  const k=kind+":"+id,r=R[k];if(!r||r.del||!apWait(r.data))return {ok:false,error:"not_waiting"};
+  why=String(why||"").replace(/\s+/g," ").trim().slice(0,160);if(!why)return {ok:false,error:"need_reason"};
+  if(updLock){toast(t("updGo"));return {ok:false,error:"updating"}}
+  const d=Object.assign({},r.data,{cx:1,cxBy:u.name,cxAt:new Date().toISOString(),cxWhy:why});
+  R[k]={kind:kind,id:String(id),u:Math.max(Date.now(),r.u+1),del:1,data:d};dirty[k]=1;saveR();syncSoon();return {ok:true}}
+function depCtl(u,m){return isMain(m)&&u&&u.status==="active"&&!u.admin&&!isMain(u)?`<button type="button" class="sm dep${depFlag(u)?" on":""}" data-dep="${esc(u.id)}" data-on="${depFlag(u)?0:1}" id="depB_${esc(u.id)}">🎖️ ${esc(t(depFlag(u)?"depRem":"depMake"))}</button>`:""}
+function setDeputy(uid,on){const m=me();if(!isMain(m)){toast(t("depNo"));return false}const u=Object.assign({},users().find(x=>x.id===uid));
+  if(!u.id||u.admin||isMain(u)||u.status!=="active")return false;if(on)u.deputy=1;else delete u.deputy;
+  const ok=put("u",u.id,u)!==false;if(ok)toast(t(on?"depOn":"depOff").replace("%n",u.name));return ok}
+{const st=document.createElement("style");st.textContent=".sm.dep{background:#7c3aed;color:#fff}.sm.dep.on{background:#fff;color:#7c3aed;border:2px solid #7c3aed}.depBox{border:2px solid #7c3aed;background:#f5f3ff}";document.head.appendChild(st)}
+Object.assign(T.en,{depT:"Deputy Admin",depH:"You can approve, reject and cancel waiting people and records, open photos, see all reports and do all daily work. Updates, publishing, Admins, ticks and fixing stay with the main Admin.",depMake:"Deputy Admin",depRem:"Remove Deputy",depOn:"%n is now Deputy Admin.",depOff:"%n is no longer Deputy Admin.",depNo:"Only the main Admin can do this.",depSrv:"Not saved yet: Deputy approvals work after the next server update. Ask the main Admin."});
+Object.assign(T.fr,{depT:"Admin adjoint",depH:"Vous pouvez approuver, refuser et annuler les personnes et enregistrements en attente, ouvrir les photos, voir tous les rapports et faire tout le travail du jour. Les mises à jour, la publication, les Admins, les cases et les corrections restent à l'Admin principal.",depMake:"Admin adjoint",depRem:"Retirer adjoint",depOn:"%n est maintenant Admin adjoint.",depOff:"%n n'est plus Admin adjoint.",depNo:"Seul l'Admin principal peut faire ceci.",depSrv:"Pas encore enregistré : les approbations de l'Admin adjoint marchent après la prochaine mise à jour du serveur. Demandez à l'Admin principal."});
+Object.assign(T.ar,{depT:"نائب المسؤول",depH:"يمكنك الموافقة على الأشخاص والسجلات المنتظرة ورفضها وإلغاءها، وفتح الصور، ورؤية كل التقارير والقيام بكل العمل اليومي. التحديثات والنشر والمسؤولون والصلاحيات والتصحيح تبقى للمسؤول الرئيسي.",depMake:"نائب المسؤول",depRem:"إزالة النائب",depOn:"%n الآن نائب المسؤول.",depOff:"%n لم يعد نائب المسؤول.",depNo:"فقط المسؤول الرئيسي يمكنه القيام بذلك.",depSrv:"لم يُحفظ بعد: موافقات نائب المسؤول تعمل بعد تحديث الخادم القادم. اسأل المسؤول الرئيسي."});
+Object.assign(T.af,{depT:"Adjunk-Admin",depH:"Jy kan wagtende mense en rekords goedkeur, afkeur en kanselleer, foto's oopmaak, alle verslae sien en al die daaglikse werk doen. Opdaterings, publisering, Admins, merkies en regstellings bly by die hoof-Admin.",depMake:"Adjunk-Admin",depRem:"Verwyder Adjunk",depOn:"%n is nou Adjunk-Admin.",depOff:"%n is nie meer Adjunk-Admin nie.",depNo:"Net die hoof-Admin kan dit doen.",depSrv:"Nog nie gestoor nie: Adjunk-goedkeurings werk ná die volgende bedienerdatering. Vra die hoof-Admin."});
+Object.assign(window.TMC,{isDep:isDep,canApproveUsers:canApproveUsers,setDeputy:setDeputy,depUOk:depUOk,depApOk:depApOk,depApprove:depApprove,depCancel:depCancel});
+/* ==== BASE VER 16 DEPUTY ADMIN END ==== */
 /* VER 9 = base VER 6 ADMIN FIX RULE (phone): role + token decide, never the team code alone. Admin with a token = fix, even if a team code is saved.
    A team-code phone with no token counts as staff (the server refuses its fixes). See tmc-base tests/admin_fix_test_spec.md. */
 function canFix(){const m=me();if(!(m&&m.admin))return false;return !!(sTok()||!sCode())}
-function put(kind,id,data){if(updLock){toast(t("updGo"));return false}const k=kind+":"+id;if(kind==="u"&&R[k]&&!R[k].del&&isMain(R[k].data)&&!mainKept(data)){toast(t("dscMain"));return false}if(kind!=="u"&&R[k]&&!R[k].del&&!canFix()){alert(t("fixOnly"));return false}if(kind!=="u"&&!R[k]&&!canKind(kind,"add")){alert(t("noAccess"));return false}const u=Math.max(Date.now(),R[k]?R[k].u+1:0);R[k]={kind:kind,id:String(id),u:u,del:0,data:data};dirty[k]=1;saveR();syncSoon();return true}
+function put(kind,id,data){if(updLock){toast(t("updGo"));return false}const k=kind+":"+id;if(kind==="u"&&R[k]&&!R[k].del&&isMain(R[k].data)&&!mainKept(data)){toast(t("dscMain"));return false}if(kind==="u"&&!depUOk(k,data)){toast(t("depNo"));return false}/* VER 16 */if(kind!=="u"&&R[k]&&!R[k].del&&!canFix()&&!depApOk(kind,R[k].data,data)){alert(t("fixOnly"));return false}if(kind!=="u"&&!R[k]&&!canKind(kind,"add")){alert(t("noAccess"));return false}const u=Math.max(Date.now(),R[k]?R[k].u+1:0);R[k]={kind:kind,id:String(id),u:u,del:0,data:data};dirty[k]=1;saveR();syncSoon();return true}
 function remove(kind,id){if(updLock){toast(t("updGo"));return false}const k=kind+":"+id;if(kind==="u")return false;if(kind!=="u"&&!canFix()){alert(t("fixOnly"));return false}const u=Math.max(Date.now(),R[k]?R[k].u+1:0);R[k]={kind:kind,id:String(id),u:u,del:1,data:null};dirty[k]=1;saveR();syncSoon();return true}
 /* fix(): Admin changes one field; old value, Admin name and time are kept in data._fix (audit column) and the server "Fix log" tab. */
 function fix(kind,id,field,val){if(!canFix())return false;const k=kind+":"+id,r=R[k];if(!r||r.del)return false;const d=Object.assign({},r.data),old=d[field];if(String(old)===String(val))return true;
@@ -400,14 +473,14 @@ let relog=null,relogNo=0,force={};
 function syncNow(){
   // token phone signed in offline (or token lost): get a new token with this phone's own stored PIN hash
   // VER 9 (base VER 6): an Admin on a team-code phone also gets its own token (so its fixes count as Admin). If that fails, it keeps syncing by code.
-  const adm=me(),codeAdm=!tokMode()&&sUrl()&&sCode()&&adm&&adm.admin&&adm.pinH&&!relogNo;
+  const adm=me(),codeAdm=!tokMode()&&sUrl()&&sCode()&&adm&&(adm.admin||isDep(adm))&&adm.pinH&&!relogNo;
   if((tokMode()||codeAdm)&&!sTok()){const u=me();if(!u||!u.pinH)return Promise.resolve(false);
     if(!relog)relog=api({action:"login",id:u.id,pinH:u.pinH}).then(j=>{relog=null;if(j&&j.ok){L.set("tok",j.token);return syncNow()}if(codeAdm){relogNo=1;return syncNow()}if(j&&j.error!=="locked"){signOut();render()}return false},()=>{relog=null;if(codeAdm){relogNo=1;return syncNow()}syncSoon(30000);return false});
     return relog}
   if(!syncOn())return Promise.resolve(false);
   if(busy)return busy;
-  const keys=Object.keys(dirty),sent={};
-  const changes=keys.map(k=>{const r=R[k];sent[k]=r.u;return {kind:r.kind,id:r.id,u:r.u,del:r.del,data:r.data}});
+  const keys=Object.keys(dirty),sent={},dS=[];
+  const changes=keys.map(k=>{const r=R[k];sent[k]=r.u;if(isDep(adm)&&((r.kind==="u"&&String(r.id)!==String(adm.id))||(r.kind!=="u"&&r.data&&(r.data.apBy===adm.name&&r.data.ap===1||r.del&&r.data.cx===1))))dS.push(k);return {kind:r.kind,id:r.id,u:r.u,del:r.del,data:r.data}});
   sState="busy";paintSync();
   busy=fetch(sUrl(),{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"sync",code:sTok()?undefined:(sCode()||undefined),token:sTok()||undefined,device:dev,since:+(L.get("since")||0),changes:changes})})
   .then(r=>r.json()).then(j=>{
@@ -420,8 +493,9 @@ function syncNow(){
     if(Array.isArray(j.handover)&&j.handover.length)try{hoApply(j.handover)}catch(e){console.warn(e)}  // v14 TMC Handover: change returned by Purchases
     L.set("since",String(j.now||Date.now()));L.set("lastOk",String(Date.now()));saveR();fails=0;sState="ok";netBad=false;
     /* the server refused a fix (admin_only_fix / main_admin_only): tell the user and take the server copy back, so no phone keeps a fix only it has */
-    if(j.refused&&Array.isArray(j.refusedDiscard)&&j.refusedDiscard.length){j.refusedDiscard.forEach(id=>{if(!dirty["u:"+id])force["u:"+id]=1});L.set("since","0");toast(t(j.refusedWhy==="main_admin"?"dscMain":j.refusedWhy==="last_admin"?"dscLast":j.refusedWhy==="self"?"dscSelf":"dscTok"));syncSoon(200)}
+    if(j.refused&&Array.isArray(j.refusedDiscard)&&j.refusedDiscard.length){j.refusedDiscard.forEach(id=>{if(!dirty["u:"+id])force["u:"+id]=1});L.set("since","0");toast(t(j.refusedWhy==="deputy"?"depNo":j.refusedWhy==="main_admin"?"dscMain":j.refusedWhy==="last_admin"?"dscLast":j.refusedWhy==="self"?"dscSelf":"dscTok"));syncSoon(200)}
     else if(j.refused&&(j.refusedWhy==="admin_only_fix"||j.refusedWhy==="main_admin_only")){Object.keys(sent).forEach(k=>{if(k.indexOf("u:")!==0&&!dirty[k])force[k]=1});L.set("since","0");toast(t("fixRef"));syncSoon(200)}
+    else if(dS.length&&(!j.dep||j.refusedWhy==="deputy")){dS.forEach(k=>{if(!dirty[k])force[k]=1});L.set("since","0");toast(t("depSrv"));syncSoon(200)}  /* VER 16: server without the Deputy update -> take the server copy back */
     return true})
   .catch(e=>{fails++;sState="err";netBad=true;syncSoon(navigator.onLine?Math.min(120000,5e3*Math.pow(2,fails-1)):60000);return false})
   .then(ok=>{busy=null;paintSync();try{onData()}catch(e){console.warn(e)}if(ok&&pending())syncSoon(300);return ok});
@@ -454,7 +528,7 @@ function clearFail(k){const F=L.j("pinFail",{});delete F[k];L.sj("pinFail",F)}
 /* ---------------- Screens ---------------- */
 let tab="home",flow=null; // flow = sign-in sub-screen
 function card(inner){return `<div class="full"><div class="signin"><div class="card"><img class="logo" src="icons/icon-192.png" alt="">${inner}${insHTML()}</div><div id="ncW" class="bar ncW ncBox"></div></div></div>`}
-function langBtns(){return `<div class="langs"><select id="langSel" aria-label="Language">${["en","fr","ar"].map(l=>`<option value="${l}"${l===lang?" selected":""}>🌐 ${l==="en"?"English":l==="fr"?"Français":"العربية"}</option>`).join("")}</select></div>`}
+function langBtns(){return `<div class="langs"><select id="langSel" aria-label="Language">${LANGS.map(l=>`<option value="${l}"${l===lang?" selected":""}>🌐 ${langName(l)}</option>`).join("")}</select></div>`}
 function pinInput(id,ph){return `<div class="pw"><input id="${id}" name="${C.APP_ID}-${id}-${Math.random().toString(36).slice(2,7)}" class="msk" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" placeholder="${esc(ph)}"><button type="button" class="eye" data-eye="${id}">👁</button></div>`}
 /* Redraw guard: once the user types or ticks in a form, a background sync does not redraw (and wipe) it.
    The new data shows on the next render() (Save, Back, tab change). Fields marked data-nodirty and the language picker don't count. */
@@ -465,15 +539,15 @@ function render(){
   const u=me();
   if(!u){A.innerHTML=signinHTML();bindSignin();return}
   flow=null;
-  if(tab==="users"&&!u.admin)tab="home";if(tab==="work"&&!workOk(u))tab="home";if((tab==="tSal"||tab==="tLoan")&&!payOk(u))tab="home";if(tab==="veh2"&&!extraTabs(u).length)tab="home";if(tab==="carry")tab="home";if(tab==="sfund"&&!(isMain(u)&&canKind("b","add")))tab="home";if(tab==="ldout"&&!(isMain(u)&&canKind("b","add")))tab="home";if(tab==="shop"&&!shopOk(u))tab="home";if(tab==="reports"&&!(repOk(u)&&REPORTS.length))tab="home";
-  A.innerHTML=`<header id="hBand"><img src="icons/icon-192.png" alt=""><div class="t">${esc(C.SHORT)}</div><span class="hS" id="hS"><span id="sDot" class="dot"></span><span id="sTime" class="sTime"></span></span><select id="hLang" class="hLang" aria-label="Language">${["en","fr","ar"].map(l=>`<option value="${l}"${l===lang?" selected":""}>${l.toUpperCase()}</option>`).join("")}</select></header>
+  if(tab==="users"&&!canApproveUsers(u))tab="home";if(tab==="work"&&!workOk(u))tab="home";if((tab==="tSal"||tab==="tLoan")&&!payOk(u))tab="home";if(tab==="veh2"&&!extraTabs(u).length)tab="home";if(tab==="carry")tab="home";if(tab==="sfund"&&!(isMain(u)&&canKind("b","add")))tab="home";if(tab==="ldout"&&!(isMain(u)&&canKind("b","add")))tab="home";if(tab==="shop"&&!shopOk(u))tab="home";if(tab==="reports"&&!(repOk(u)&&REPORTS.length))tab="home";
+  A.innerHTML=`<header id="hBand"><img src="icons/icon-192.png" alt=""><div class="t">${esc(C.SHORT)}</div><span class="hS" id="hS"><span id="sDot" class="dot"></span><span id="sTime" class="sTime"></span></span><select id="hLang" class="hLang" aria-label="Language">${LANGS.map(l=>`<option value="${l}"${l===lang?" selected":""}>${l.toUpperCase()}</option>`).join("")}</select></header>
   <main><div id="ncW" class="bar ncW"></div><div id="updW" class="bar updW"></div><div id="pendW" class="bar pendW"></div><div id="view">${viewHTML(u)}</div></main>
   <nav class="tabs">${tabsOf(u).map(x=>navBtn(...x)).join("")}</nav>`;
   bindMain(u);paintSync();paintUpd();fitTabs();
 }
 /* v9: bottom bar = at most 5 tabs (Home, Money, Reports, Users, Settings). Home tiles = every screen; where a tile is also a tab it has the same screen, icon, name and order. */
-function tabsOf(u){return [["home","🏠"],...(workOk(u)?[["work","💰"]]:[]),...(repOk(u)&&REPORTS.length?[["reports","📊"]]:[]),["can","✅"],...(u.admin?[["users","👥",users().filter(x=>x.status==="pending").length]]:[]),["settings","⚙️"]]}
-function homeTiles(u){return [...(workOk(u)?[["work","💰"]]:[]),...(shopOk(u)?[["shop","🛒"]]:[]),...(repOk(u)&&REPORTS.length?[["reports","📊"]]:[]),...(payOk(u)?[["tSal","💵"],["tLoan","🤝"]]:[]),...extraTabs(u),...(isMain(u)&&canKind("b","add")?[["sfund","🏦"],["ldout","🪙"]]:[]),["can","✅"],...(u.admin?[["users","👥",users().filter(x=>x.status==="pending").length]]:[]),["settings","⚙️"]]}
+function tabsOf(u){return [["home","🏠"],...(workOk(u)?[["work","💰"]]:[]),...(repOk(u)&&REPORTS.length?[["reports","📊"]]:[]),["can","✅"],...(canApproveUsers(u)?[["users","👥",users().filter(x=>x.status==="pending").length]]:[]),["settings","⚙️"]]}
+function homeTiles(u){return [...(workOk(u)?[["work","💰"]]:[]),...(shopOk(u)?[["shop","🛒"]]:[]),...(repOk(u)&&REPORTS.length?[["reports","📊"]]:[]),...(payOk(u)?[["tSal","💵"],["tLoan","🤝"]]:[]),...extraTabs(u),...(isMain(u)&&canKind("b","add")?[["sfund","🏦"],["ldout","🪙"]]:[]),["can","✅"],...(canApproveUsers(u)?[["users","👥",users().filter(x=>x.status==="pending").length]]:[]),["settings","⚙️"]]}
 function shopOk(u){return workOk(u)&&canKind("b","add",u)}
 function repOk(u){u=u||me();return !!u&&(!!u.admin||can("reports",u))}
 function workOk(u){return (C.PERMS||[]).length===0||["view","add","reports","export"].some(p=>can(p,u))}
@@ -493,7 +567,7 @@ function signinHTML(){
   if(f.s==="gone")return card(`<h2 id="goneT">❌ ${esc(t("goneT"))}</h2><p class="hint" style="font-size:18px">${esc(t("goneH"))}</p><button type="button" id="fAgain" style="min-height:60px">${esc(t("again"))}</button><button type="button" class="sec" id="fOther" style="min-height:60px">${esc(t("other"))}</button>`);
   if(f.s==="rej")return card(`<h2>❌ ${esc(t("rejT"))}</h2><p class="hint">${esc(t("rejH"))}</p><button type="button" class="sec" id="fOther">${esc(t("other"))}</button>`);
   if(f.s==="blk")return card(`<h2>⛔ ${esc(t("blkT"))}</h2><p class="hint">${esc(t("blkH"))}</p><button type="button" class="sec" id="fOther">${esc(t("other"))}</button>`);
-  return `<div class="full tmcS" style="--tmcS-c:${esc(C.COLOR)};--tmcS-cd:${esc(C.COLOR_DARK)}"><div class="signin"><div class="card"><img class="tmcS-logo logo" src="icons/icon-192.png" width="84" height="84" alt=""><h2 class="tmcS-t">${esc(C.NAME)}</h2><select id="langSel" class="tmcS-lang" aria-label="Language">${["en","fr","ar"].map(l=>`<option value="${l}"${l===lang?" selected":""}>🌐 ${l==="en"?"English":l==="fr"?"Français":"العربية"}</option>`).join("")}</select><input id="fName" class="tmcS-name" name="${C.APP_ID}-who" type="text" autocomplete="off" autocapitalize="words" spellcheck="true" autocorrect="on" data-lpignore="true" data-1p-ignore="true" placeholder="${esc(t("nameH"))}" value="${esc(L.get("lastName")||"")}"><p class="err tmcS-err" id="fErr"></p><button type="button" id="fName2" class="tmcS-go">${esc(t("go"))}</button>${insHTML()}</div><div id="ncW" class="bar ncW ncBox" role="alert"></div></div></div>`;
+  return `<div class="full tmcS" style="--tmcS-c:${esc(C.COLOR)};--tmcS-cd:${esc(C.COLOR_DARK)}"><div class="signin"><div class="card"><img class="tmcS-logo logo" src="icons/icon-192.png" width="84" height="84" alt=""><h2 class="tmcS-t">${esc(C.NAME)}</h2><select id="langSel" class="tmcS-lang" aria-label="Language">${LANGS.map(l=>`<option value="${l}"${l===lang?" selected":""}>🌐 ${langName(l)}</option>`).join("")}</select><label class="tmcS-lab" for="fName">${esc(t("given"))}</label><input id="fName" class="tmcS-name" name="${C.APP_ID}-who" type="text" autocomplete="off" autocapitalize="words" spellcheck="true" autocorrect="on" data-lpignore="true" data-1p-ignore="true" placeholder="${esc(t("givenH"))}" value="${esc(lastGiven())}" aria-label="${esc(t("given"))}"><label class="tmcS-lab" for="fSur">${esc(t("sur"))}</label><input id="fSur" class="tmcS-name tmcS-sur" name="${C.APP_ID}-sur" type="text" autocomplete="off" autocapitalize="words" spellcheck="true" autocorrect="on" data-lpignore="true" data-1p-ignore="true" placeholder="${esc(t("surH"))}" value="${esc(lastSur())}" aria-label="${esc(t("sur"))}"><p class="err tmcS-err" id="fErr"></p><button type="button" id="fName2" class="tmcS-go">${esc(t("go"))}</button>${insHTML()}</div><div id="ncW" class="bar ncW ncBox" role="alert" style="display:none"></div></div></div>`;
 }
 function err(m){const e=$("fErr");if(e){e.textContent=m;e.style.display="block"}}
 function bindCommon(){
@@ -505,8 +579,10 @@ function bindSignin(){
   bindCommon();
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
   on("fOther",()=>{flow=null;render()});
-  on("fName2",()=>startName($("fName").value));
-  const n=$("fName");if(n)n.onkeydown=e=>{if(e.key==="Enter")startName(n.value)};
+  on("fName2",()=>startFromBoxes());
+  const n=$("fName"),su=$("fSur");
+  if(n)n.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();if(su&&!clean(su.value))su.focus();else startFromBoxes()}};
+  if(su)su.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();startFromBoxes()}};
   on("fRetry",()=>startName(flow.name));
   on("fCheck",()=>{if(tokMode())return srvLookup(flow.name,false);const nm=flow.name;syncNow().then(()=>{const K=NK(nm);if(!users().some(u=>NK(u.name)===K)){flow={s:"gone",name:nm};return render()}lookup(nm)})});  // VER 10 (base 7): request removed → offer a fresh one
   on("fAgain",()=>startName(flow.name));
@@ -514,26 +590,30 @@ function bindSignin(){
   const p=$("fPin");if(p){p.focus();p.onkeydown=e=>{if(e.key==="Enter")(flow.s==="pin"?checkPin:setPin)()}}
 }
 /* VER 4 token flow: ask the script who this name is (works on a fresh phone with no code) */
-async function startName(raw){
+/* VER 17: startFromBoxes reads Name + Surname; new requests need both; one-word re-sign-in / Admin alias may omit surname. */
+function startFromBoxes(){const g=clean(($("fName")||{}).value),s=clean(($("fSur")||{}).value);if(!g)return err(t("needName"));if(!s){L.set("lastGiven",g);L.set("lastSur","");L.set("lastName",g);return startName(g,{needSurIfNew:true})}const name=joinName(g,s);L.set("lastGiven",g);L.set("lastSur",s);L.set("lastName",name);return startName(name)}
+function needSurBack(){flow=null;render();return err(t("needSur"))}
+async function startName(raw,opt){
   const name=clean(raw);if(!name)return err(t("needName"));
-  L.set("lastName",name);
-  if(tokMode())return srvLookup(name,true);
+  const needSur=!!(opt&&opt.needSurIfNew);
+  if(!needSur)L.set("lastName",name);
+  if(tokMode())return srvLookup(name,!needSur,{needSurIfNew:needSur});
   // fresh phone / reinstall: pull everything from the Sheet BEFORE matching the name
   if(syncOn()&&!(+(L.get("since")||0)>0)){flow={s:"loading",name:name};render();await syncNow();
     if(!(+(L.get("since")||0)>0)&&!users().length){flow={s:"net",name:name};render();return}}
-  lookup(name);
+  lookup(name,false,needSur);
 }
-async function srvLookup(name,reg){
+async function srvLookup(name,reg,opt){
   flow={s:"loading",name:name};render();
   let j;try{j=await api({action:"status",name:name});if(j&&j.ok&&j.state==="none"&&reg)j=await api({action:"register",name:name})}catch(e){j=null}
-  if(!j||!j.ok){if(users().length)return lookup(name,true);flow={s:"net",name:name};return render()}
+  if(!j||!j.ok){if(users().length)return lookup(name,true,opt&&opt.needSurIfNew);flow={s:"net",name:name};return render()}
   const st=j.state;
   if(st==="active"){const u=users().find(x=>x.id===j.id)||{id:j.id,name:j.name};flow={s:j.hasPin?"pin":"set",u:Object.assign({},u,{name:j.name,salt:j.salt||u.salt}),name:name,srv:1};return render()}
   if(st==="setup"){flow={s:"set",setup:true,u:{id:"",name:C.ADMIN_NAME},name:name,srv:1};return render()}
   if(st==="blocked"){flow={s:"blk",name:name};return render()}
   if(st==="rejected"){flow={s:"rej",name:name};return render()}
   if(st==="dup"||(st==="pending"&&j.other)){flow={s:"dup",name:name,srv:1};return render()}  // ONE request per name per app
-  if(st==="none"&&!reg){flow={s:"gone",name:name};return render()}  // VER 10 (base 7): the Admin removed this request
+  if(st==="none"&&!reg){if(opt&&opt.needSurIfNew)return needSurBack();flow={s:"gone",name:name};return render()}  // VER 10 (base 7): discarded; VER 17: one-word new request → need surname
   flow={s:"wait",name:name,srv:1};render();
 }
 async function gotToken(j,u){
@@ -543,8 +623,8 @@ async function gotToken(j,u){
   if(!me_.pinH&&u&&u.pinH){me_.pinH=u.pinH;me_.salt=u.salt;saveR()}
   L.set("uid",me_.id);L.set("uok",me_.id+":"+me_.pinH);tab="home";flow=null;render();
 }
-function lookup(name,localOnly){
-  if(tokMode()&&!localOnly)return srvLookup(name,true);
+function lookup(name,localOnly,needSur){
+  if(tokMode()&&!localOnly)return srvLookup(name,!needSur,{needSurIfNew:!!needSur});
   const K=NK(name),all_=users().filter(u=>NK(u.name)===K),ok=all_.filter(approved);
   if(ok.length===1){if(!ok[0].pinH&&ok[0].hasPin&&!tokMode()&&navigator.onLine&&!localOnly)return srvLookup(name,true);if((tokMode()||ok[0].hasPin)&&!ok[0].pinH){flow={s:"net",name:name};return render()}  // token phones only hold their own PIN hash
     flow={s:ok[0].pinH?"pin":"set",u:ok[0],name:name};return render()}
@@ -553,6 +633,8 @@ function lookup(name,localOnly){
     if(all_.some(u=>u.status==="rejected")){flow={s:"rej",name:name};return render()}
     if(!hasAdmin()&&K===ADMIN_KEY){flow={s:"set",setup:true,u:{id:"u"+Date.now(),name:C.ADMIN_NAME,status:"active",admin:1,dev:dev,at:new Date().toISOString()},name:name};return render()}
   }
+  // VER 17: a brand-new one-word name is not a join request — ask for the surname
+  if(needSur&&isOneWord(name)&&K!==ADMIN_KEY&&!users().some(u=>NK(u.name)===K))return needSurBack();
   // no single approved match (none, or 2+ sharing the key): a normal approval request
   if(tokMode()){flow={s:"net",name:name};return render()}  // token phones register on the server only
   const own=users().find(u=>u.status==="pending"&&NK(u.name)===K&&(ok.length<2||(u.dev===dev&&clean(u.name).toLowerCase()===name.toLowerCase())));
@@ -590,6 +672,8 @@ function viewHTML(u){
   if(tab==="ldout")return ldHTML(u);
   if(tab==="shop")return shopHTML(u);
   if(tab==="users")return usersHTML(u);
+  if(tab==="settings"&&shareQr)return shareQrHTML();
+  if(tab==="settings"&&syncScr)return syncHTML(u);
   if(tab==="settings")return settingsHTML(u);
   if(tab==="can")return canHTML(u);
   if(tab==="reports")return repScreenHTML(u);
@@ -604,7 +688,7 @@ function shrinkPhoto(file,max,q){return new Promise((ok,no)=>{const r=new FileRe
 function bindPhoto(id,cb){document.querySelectorAll(`input[data-ph="${id}"]`).forEach(i=>i.onchange=()=>{const f=i.files&&i.files[0];if(!f)return;window.TMC.lastPhotoFrom=i.hasAttribute("capture")?"camera":"phone";shrinkPhoto(f).then(cb).catch(()=>{});i.value=""})}
 window.TMC.photoHTML=photoHTML;window.TMC.bindPhoto=bindPhoto;window.TMC.shrinkPhoto=shrinkPhoto;
 /* ---- REPORT: green company table (CONFIG REPORT_COLOR). rows=[[label,value],...] ---- */
-function reportHTML(title,rows){const tot=rows.reduce((a,r)=>a+(+r[1]||0),0);return `<div class="repH">📊 ${esc(title)}</div><table class="rep"><thead><tr><th>${esc(t("rpItem"))}</th><th>${esc(t("rpQty"))}</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</tbody><tfoot><tr><td>${esc(t("rpTot"))}</td><td>${tot}</td></tr></tfoot></table>`}
+function reportHTML(title,rows){const tot=rows.reduce((a,r)=>a+(+r[1]||0),0);return `<div class="repH">📊 ${esc(title)}</div><table class="rep"><thead><tr><th>${esc(t("rpItem"))}</th><th>${esc(t("rpQty"))}</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</tbody><tfoot><tr><td>${esc(t("rpTot"))}</td><td>${tot}</td></tr></tfoot></table></div>`}
 window.TMC.reportHTML=reportHTML;
 
 /* ==== STANDARD REPORTS SCREEN (every app) ====
@@ -619,7 +703,7 @@ function rpRange(){const n=new Date(),td=ymd(n);if(rp.p==="month")return [td.sli
 function rpData(def){const [f,to]=rpRange(),rows=(def.rows(f,to)||[]),tot={};def.cols.forEach(c=>{if(c.sum)tot[c.key]=rows.reduce((a,r)=>a+(+r[c.key]||0),0)});return {f:f,to:to,rows:rows,tot:tot}}
 const fmtN=(v,d)=>v==null||v===""?"":(+v).toFixed(d||0);
 /* table in the company green (same look as TMC.reportHTML) */
-function repTable(def,D){if(def.html)return def.html(D);const cs=def.cols;return `<div class="repH">📊 ${esc(tx(def.title))}</div><p class="hint" id="rpPer">${esc(t("rpPeriod"))}: ${esc(D.f===D.to?D.f:D.f+" → "+D.to)}</p><table class="rep"><thead><tr>${cs.map(c=>`<th${c.num?' class="nm"':""}>${esc(tx(c.label))}</th>`).join("")}</tr></thead><tbody>${D.rows.length?D.rows.map(r=>`<tr>${cs.map(c=>`<td${c.num?' class="nm"':""}>${esc(c.num?fmtN(r[c.key],c.d):r[c.key])}</td>`).join("")}</tr>`).join(""):`<tr><td colspan="${cs.length}">${esc(t("rpNone"))}</td></tr>`}</tbody><tfoot><tr>${cs.map((c,i)=>`<td${c.num?' class="nm"':""}>${i===0?esc(tx(def.totalLabel||"rpTot")):c.sum?esc(fmtN(D.tot[c.key],c.d)):""}</td>`).join("")}</tr></tfoot></table>`}
+function repTable(def,D){if(def.html)return def.html(D);const cs=def.cols;return `<div class="repH">📊 ${esc(tx(def.title))}</div><p class="hint" id="rpPer">${esc(t("rpPeriod"))}: ${esc(D.f===D.to?D.f:D.f+" → "+D.to)}</p><div class="repWrap"><table class="rep"><thead><tr>${cs.map(c=>`<th${c.num?' class="nm"':""}>${esc(tx(c.label))}</th>`).join("")}</tr></thead><tbody>${D.rows.length?D.rows.map(r=>`<tr>${cs.map(c=>`<td${c.num?' class="nm"':""}>${esc(c.num?fmtN(r[c.key],c.d):r[c.key])}</td>`).join("")}</tr>`).join(""):`<tr><td colspan="${cs.length}">${esc(t("rpNone"))}</td></tr>`}</tbody><tfoot><tr>${cs.map((c,i)=>`<td${c.num?' class="nm"':""}>${i===0?esc(tx(def.totalLabel||"rpTot")):c.sum?esc(fmtN(D.tot[c.key],c.d)):""}</td>`).join("")}</tr></tfoot></table>`}
 const XL=(()=>{const CT=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;CT[n]=c>>>0}
  const crc=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CT[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
  const zip=fs=>{const E=new TextEncoder(),P=[],D=[];let off=0;const u16=(a,v)=>a.push(v&255,(v>>8)&255),u32=(a,v)=>a.push(v&255,(v>>8)&255,(v>>16)&255,(v>>>24)&255);
@@ -664,7 +748,7 @@ function repScreenHTML(u){
  return `<div class="box noPr" id="rpPick"><div class="rpBar">${[["today","rpToday"],["month","rpMonth"],["pick","rpDates"]].map(([k,l])=>`<button type="button" class="sec${rp.p===k?" on":""}" data-rpp="${k}">${esc(t(l))}</button>`).join("")}</div>
  ${rp.p==="pick"?`<div class="rpDates"><div><label for="rpF">${esc(t("rpFrom"))}</label><input type="date" id="rpF" value="${esc(f)}"></div><div><label for="rpT">${esc(t("rpTo"))}</label><input type="date" id="rpT" value="${esc(to)}"></div></div><button type="button" id="rpGo">${esc(t("rpShow"))}</button>`:""}</div>
  <div class="box" id="rpOut">${repTable(def,D)}</div>
- <div class="rpAct noPr">${canXlsU(u)?`<button type="button" class="rpXls" id="rpXls">${esc(t("rpXls"))}</button>`:""}<button type="button" class="sec" id="rpPrint">${esc(t("rpPrint"))}</button><button type="button" class="sec rpBk" id="rpBack">${esc(t("rpBack"))}</button></div>`}
+ <div class="rpAct noPr">${canXlsU(u)?`<button type="button" class="rpXls" id="rpXls">${esc(t("rpXls"))}</button>`:""}<button type="button" class="sec" id="rpPrint">${esc(t("rpPrint"))}</button></div>`}
 function canXlsU(u){return repOk(u)}
 function bindRep(u){const on=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
  document.querySelectorAll("[data-rp]").forEach(b=>b.onclick=()=>{rp.id=b.dataset.rp;render()});
@@ -673,7 +757,6 @@ function bindRep(u){const on=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
  const cur=()=>REPORTS.length===1?REPORTS[0]:REPORTS.find(r=>r.id===rp.id);
  on("rpXls",()=>{const d=cur();if(d)sendXls(repXlsx(d,rpData(d)))});
  on("rpPrint",()=>window.print());
- on("rpBack",()=>{if(REPORTS.length>1&&rp.id){rp.id=null}else tab="home";render()});
  {const d=cur();if(d&&d.bind)d.bind()}}
 /* v11c: Reports = Fuel/base list (📊 Reports, Choose a report); each report opens as its OWN screen with Back + period picker */
 function repCur(){const c=REPORTS.find(r=>r.id===rp.id);if(c)return c;const h=REPORTS.find(r=>{try{return rpData(r).rows.length>0}catch(e){return false}})||REPORTS[0];if(h)rp.id=h.id;return h}
@@ -706,7 +789,7 @@ const allM=k=>memo("all:"+k,()=>all(k));
 /* SPEED: sync calls never hang the phone on a slow network: 25 s timeout, then the normal retry. */
 (function(){const f0=window.fetch.bind(window);window.fetch=(u,o)=>{if(o&&!o.signal&&typeof u==="string"&&sUrl()&&u===sUrl()&&window.AbortController){const c=new AbortController(),tm=setTimeout(()=>c.abort(),25000);o=Object.assign({},o,{signal:c.signal});return f0(u,o).finally(()=>clearTimeout(tm))}return f0(u,o)}})();
 const CUR=()=>C.CURRENCY||{id:"XAF",label:"CFA"};
-const money=n=>{const v=Math.round(+n||0);return (v<0?"-":"")+String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" "+CUR().label};
+const NB="\u00A0";const grpN=(v,sp)=>String(Math.abs(Math.round(+v||0))).replace(/\B(?=(\d{3})+(?!\d))/g,sp==null?NB:sp);const money=n=>{const v=Math.round(+n||0);return (v<0?"-":"")+grpN(v)+NB+CUR().label};
 const num=x=>{const n=parseFloat(String(x==null?"":x).replace(/\s/g,"").replace(",","."));return isFinite(n)?n:null};
 const today=()=>new Date().toISOString().slice(0,10);
 const PERS=[["2w","mPer2"],["m","mPerM"],["rot","mPerR"]];
@@ -787,8 +870,8 @@ function oweList(P){const rows=P.map(p=>Object.assign({p:p},bal(p))).filter(b=>(
 function repHTML(per){const L_=recs(),now=perKey(today(),per),cur=tot(L_.filter(r=>perKey(r.date||r.at,per)===now)),P=profiles();
   return `<div id="mRepTab" data-per="${esc(per)}"><h3 class="mRepH">${esc(now)}</h3>
   <div class="mRow mNow"><span>💵 <b class="rSal">${esc(money(cur.sal))}</b></span><span>🤝 <b class="rLoan">${esc(money(cur.loan))}</b></span><span>↩️ <b class="rRep">${esc(money(cur.rep))}</b></span><span>${esc(t("mOut"))}: <b class="rOut">${esc(money(P.reduce((t,p)=>t+bal(p).owe,0)))}</b></span></div>
-  <div class="repH mRepG">📊 ${esc(t("repT").replace("📊 ",""))}</div><table class="mTab rep mPerTab"><thead><tr><th>📅</th><th>💵</th><th>🤝</th><th>↩️</th></tr></thead><tbody>${byPeriod(L_,per).slice(0,12).map(r=>`<tr><td>${esc(r.k)}</td><td>${esc(money(r.sal))}</td><td>${esc(money(r.loan))}</td><td>${esc(money(r.rep))}</td></tr>`).join("")}</tbody><tfoot>${(()=>{const T=byPeriod(L_,per).slice(0,12).reduce((a,r)=>({sal:a.sal+r.sal,loan:a.loan+r.loan,rep:a.rep+r.rep}),{sal:0,loan:0,rep:0});return `<tr><td>${esc(t("rpTot"))}</td><td>${esc(money(T.sal))}</td><td>${esc(money(T.loan))}</td><td>${esc(money(T.rep))}</td></tr>`})()}</tfoot></table>
-  <table class="mTab rep mPplTab"><thead><tr><th>👤</th><th>📅</th><th>${esc(t("mDueP"))}</th><th>${esc(t("mDue"))}</th><th>🤝</th></tr></thead><tbody>${P.map(p=>{const b=bal(p);return `<tr data-sid="${esc(p.id)}"><td>${esc(p.name)}</td><td>${esc(perLab(perOf(p)))}</td><td>${b.duePP==null?"—":esc(money(b.duePP))}</td><td>${b.due==null?"—":esc(money(b.due))}</td><td>${esc(money(b.owe))}</td></tr>`}).join("")}</tbody><tfoot><tr><td>${esc(t("rpTot"))}</td><td></td><td></td><td>${esc(money(P.reduce((a,p)=>a+(bal(p).due||0),0)))}</td><td>${esc(money(P.reduce((a,p)=>a+bal(p).owe,0)))}</td></tr></tfoot></table></div>`}
+  <div class="repH mRepG">📊 ${esc(t("repT").replace("📊 ",""))}</div><div class="repWrap"><table class="mTab rep mPerTab"><thead><tr><th>📅</th><th>💵</th><th>🤝</th><th>↩️</th></tr></thead><tbody>${byPeriod(L_,per).slice(0,12).map(r=>`<tr><td>${esc(r.k)}</td><td class="nm">${esc(money(r.sal))}</td><td class="nm">${esc(money(r.loan))}</td><td class="nm">${esc(money(r.rep))}</td></tr>`).join("")}</tbody><tfoot>${(()=>{const T=byPeriod(L_,per).slice(0,12).reduce((a,r)=>({sal:a.sal+r.sal,loan:a.loan+r.loan,rep:a.rep+r.rep}),{sal:0,loan:0,rep:0});return `<tr><td>${esc(t("rpTot"))}</td><td class="nm">${esc(money(T.sal))}</td><td class="nm">${esc(money(T.loan))}</td><td class="nm">${esc(money(T.rep))}</td></tr>`})()}</tfoot></table>
+  <table class="mTab rep mPplTab"><thead><tr><th>👤</th><th>📅</th><th>${esc(t("mDueP"))}</th><th>${esc(t("mDue"))}</th><th>🤝</th></tr></thead><tbody>${P.map(p=>{const b=bal(p);return `<tr data-sid="${esc(p.id)}"><td>${esc(p.name)}</td><td>${esc(perLab(perOf(p)))}</td><td class="nm">${b.duePP==null?"—":esc(money(b.duePP))}</td><td class="nm">${b.due==null?"—":esc(money(b.due))}</td><td class="nm">${esc(money(b.owe))}</td></tr>`}).join("")}</tbody><tfoot><tr><td>${esc(t("rpTot"))}</td><td></td><td></td><td class="nm">${esc(money(P.reduce((a,p)=>a+(bal(p).due||0),0)))}</td><td class="nm">${esc(money(P.reduce((a,p)=>a+bal(p).owe,0)))}</td></tr></tfoot></table></div></div>`}
 function recRow(r){const p=prof(r.sid)||{name:r.sname||r.sid},ic={salary:"💵",loan:"🤝",repay:"↩️"}[r.type]||"•";
   return `<div class="urow mRec" data-id="${esc(r.id)}" data-type="${esc(r.type)}"><span class="n">${ic} <b class="mA">${esc(money(r.amt))}</b> · ${esc(p.name)}</span><span class="hint">${esc(r.date)} · ${esc(ppLab(p,r.pp))}${r.type==="repay"?" · "+esc(t(r.rhow==="deduct"?"mDed":"mCashR")):""}${r.type==="loan"?` · <span class="mDue">⏳ ${esc(t("loanDue"))} ${esc(r.due||addMonth(String(r.date||"").slice(0,10)))}</span>`:""}${r.note?" · "+esc(r.note):""} · ${esc(r.by)}</span>${fixBtn("m",r.id,"amt")}${fixBtn("m",r.id,"date")}${fixBtn("m",r.id,"note")}${fixedNote(r)}</div>`}
 function formHTML(u){const P=profiles().filter(p=>p.status!=="Inactive"),sel=mSel||(u.admin?"":myId()),p=prof(sel)||P[0];if(!p)return "";const b=bal(p);
@@ -956,7 +1039,7 @@ window.TMC.money.saveProf=saveProf;
    Purchases' own data/Sheet is NEVER read or written: a trip only keeps a free-text reference. */
 const CC=()=>C.CASH_CURRENCIES&&C.CASH_CURRENCIES.length?C.CASH_CURRENCIES:[CUR()];
 const cLab=id=>(CC().find(c=>c.id===id)||{label:id||CUR().label}).label;
-const cmoney=(n,cu)=>money(n).replace(/ CFA$/," "+cLab(cu||"XAF"));
+const cmoney=(n,cu)=>{const v=Math.round(+n||0);return (v<0?"-":"")+grpN(v)+NB+cLab(cu||"XAF")};
 function book(){return memo("book",()=>allM("b").slice().sort((a,b)=>String(b.date+b.at).localeCompare(String(a.date+a.at))))}
 /* v16 amount helpers: dual trip/ret use amt=CFA + amtL=LYD; old LYD-only use cur:"LYD"+amt */
 function xafOf(r){if(!r)return 0;if(r.type==="trip"||r.type==="ret"){if(r.amtL!=null)return num(r.amt)||0;return (r.cur||"XAF")==="LYD"?0:num(r.amt)||0}
@@ -976,7 +1059,7 @@ function rateGet(){rateMigrate();try{const x=JSON.parse(localStorage.getItem(RAT
 function rateSet(v){if(!(+v>0))return;rateMigrate();localStorage.setItem(RATEK,JSON.stringify({v:+v,at:new Date().toISOString()}))}
 let rateBusy=0;
 function rateFetch(){if(rateBusy)return;rateBusy=1;fetch("https://open.er-api.com/v6/latest/LYD").then(r=>r.json()).then(j=>{const v=j&&j.rates&&+j.rates.XAF;if(v>0){rateSet(v);if(me()&&(tab==="home"||tab==="work"||tab==="ldout"||tab==="shop"))try{const el=document.getElementById("mRateL");if(el)el.textContent=rateLine()}catch(e){}}}).catch(()=>{}).finally(()=>{rateBusy=0})}
-function rateLine(){const r=rateGet();return r?t("rateL").replace("%s",money(+r.v).replace(/ CFA$/,"").trim()):t("rateOff")}
+function rateLine(){const r=rateGet();return r?t("rateL").replace("%s",grpN(+r.v)):t("rateOff")}
 function cfaOfLyd(n){const r=rateGet();return r?Math.round((num(n)||0)*r.v):0}
 /* v16 TMC HANDOVER + BLIND COUNT: for "change returned" the server sends only {id,trip,status,updated} (NO amounts).
    The phone keeps the trip id in Money's own key tmc-money-bc and shows "Change came back – count it".
@@ -1071,7 +1154,7 @@ function tripList(onlyOpen){const L_=onlyOpen?openTrips():trips();return `<h3>${
 let bForm=null,bPhoto="",bHow="cash",shopLast="",sfDir="",ldHow="spent";
 const FEE_PCT=10,feeOf=a=>Math.round((num(a)||0)*FEE_PCT/100);window.TMC.money.feeOf=feeOf;
 function cashRepHTML(){return usedCC().map(cu=>{const M=Object.values(months(cu)).sort((x,y)=>y.k.localeCompare(x.k));if(!M.length)return "";const c=x=>esc(cmoney(x,cu)),T=M.reduce((a,x)=>({rec:a.rec+x.rec,spent:a.spent+x.spent,adj:a.adj+(x.adj||0)+(x.sf||0)}),{rec:0,spent:0,adj:0});
-  return `<div class="repH mCashRepH">📊 ${esc(t("mCB"))} (${esc(cu)})</div><table class="rep mCashRep" data-cur="${esc(cu)}"><thead><tr><th>📅</th><th>⬇️</th><th>🛒</th><th>=</th></tr></thead><tbody>${M.slice(0,24).map(x=>`<tr><td>${esc(x.k)}</td><td>${c(x.rec)}</td><td>${c(x.spent)}</td><td>${c(x.rec-x.spent+(x.adj||0)+(x.sf||0))}</td></tr>`).join("")}</tbody><tfoot><tr><td>${esc(t("rpTot"))}</td><td>${c(T.rec)}</td><td>${c(T.spent)}</td><td>${c(T.rec-T.spent+T.adj)}</td></tr></tfoot></table>`}).join("")}
+  return `<div class="repH mCashRepH">📊 ${esc(t("mCB"))} (${esc(cu)})</div><div class="repWrap"><table class="rep mCashRep" data-cur="${esc(cu)}"><thead><tr><th>📅</th><th class="nm">⬇️</th><th class="nm">🛒</th><th class="nm">=</th></tr></thead><tbody>${M.slice(0,24).map(x=>`<tr><td>${esc(x.k)}</td><td class="nm">${c(x.rec)}</td><td class="nm">${c(x.spent)}</td><td class="nm">${c(x.rec-x.spent+(x.adj||0)+(x.sf||0))}</td></tr>`).join("")}</tbody><tfoot><tr><td>${esc(t("rpTot"))}</td><td class="nm">${c(T.rec)}</td><td class="nm">${c(T.spent)}</td><td class="nm">${c(T.rec-T.spent+T.adj)}</td></tr></tfoot></table></div>`}).join("")}
 function bookHTML(u){if(!canKind("b","view")&&!canKind("b","add"))return "";let h=cashBox("mCashBox");
   if(canKind("b","add")){h+=`<div class="tiles"><button type="button" class="tile" id="bInB"><b>⬇️</b>${esc(t("mCIn").slice(3))}</button><button type="button" class="tile" id="bTripB"><b>🛒</b>${esc(t("mTrip").slice(3))}</button><button type="button" class="tile" id="bRetB"><b>↩️</b>${esc(t("mRet").slice(3))}</button></div>${isMain(u)?`<button type="button" class="sec" id="bAdjB">${esc(t("mAdj"))}</button><button type="button" class="sec" id="bLdB">${esc(t("ldOut"))}</button>`:""}`;
    if(bForm&&bForm!=="v2"&&bForm!=="ld")h+=bFormHTML(u)}
@@ -1182,13 +1265,13 @@ function cashRange(cu,f,to){let c=0,rec=0,sp=0,adj=0,v2=0,fee=0,sf=0;const aX=r=
   return {cur:cLab(cu),rec:rec,spent:sp,v2:v2,fee:fee,adj:adj,sf:sf,left:rec-sp+adj+sf,hand:c+rec-sp+adj+sf}}
 /* HELD (not published): classic cash book ledger. Every movement its own line; wages/salaries = ONE tap-to-open group per pay day.
    Lines and balances follow cashRange()/cashOn() exactly (same record types, same signs). */
-const CBL={desc:{en:"Description",fr:"Libellé",ar:"البيان"},in_:{en:"In",fr:"Entrée",ar:"وارد"},out:{en:"Out",fr:"Sortie",ar:"صادر"},bal:{en:"Balance",fr:"Solde",ar:"الرصيد"},open:{en:"Opening balance",fr:"Solde d'ouverture",ar:"الرصيد الافتتاحي"},close:{en:"Closing balance",fr:"Solde de clôture",ar:"الرصيد الختامي"},tot:{en:"Totals",fr:"Totaux",ar:"المجاميع"},
-  rec:{en:"Cash received",fr:"Espèces reçues",ar:"نقد مستلم"},trf:{en:"Transfer received",fr:"Transfert reçu",ar:"تحويل مستلم"},trip:{en:"Cash to Purchases",fr:"Espèces aux Achats",ar:"نقد للمشتريات"},ret:{en:"Change returned",fr:"Monnaie rendue",ar:"الباقي المرتجع"},
-  v2:{en:"2nd vehicle",fr:"2e véhicule",ar:"السيارة الثانية"},fee:{en:"Transfer fee",fr:"Frais de transfert",ar:"رسوم التحويل"},sfI:{en:"From Specialist Fund",fr:"Du Fonds spécialiste",ar:"من الصندوق الخاص"},sfO:{en:"To Specialist Fund",fr:"Vers le Fonds spécialiste",ar:"إلى الصندوق الخاص"},
-  adj:{en:"Balance adjustment",fr:"Ajustement du solde",ar:"تعديل الرصيد"},ldC:{en:"Dinar changed to CFA",fr:"Dinar changé en CFA",ar:"دينار مغيّر إلى CFA"},ldS:{en:"Dinar spent",fr:"Dinar dépensé",ar:"دينار مصروف"},
-  wag:{en:"Wages",fr:"Salaires",ar:"الأجور"},ppl:{en:"people",fr:"personnes",ar:"أشخاص"},one:{en:"person",fr:"personne",ar:"شخص"},loan:{en:"Loan given",fr:"Prêt donné",ar:"قرض ممنوح"},rep:{en:"Loan repaid",fr:"Prêt remboursé",ar:"قرض مسدد"},cfa:{en:"CFA",fr:"CFA",ar:"CFA"},lyd:{en:"Libyan Dinar",fr:"Dinar libyen",ar:"الدينار الليبي"}};
+const CBL={desc:{en:"Description",fr:"Libellé",ar:"البيان",af:"Beskrywing"},in_:{en:"In",fr:"Entrée",ar:"وارد",af:"In"},out:{en:"Out",fr:"Sortie",ar:"صادر",af:"Uit"},bal:{en:"Balance",fr:"Solde",ar:"الرصيد",af:"Balans"},open:{en:"Opening balance",fr:"Solde d'ouverture",ar:"الرصيد الافتتاحي",af:"Openingsbalans"},close:{en:"Closing balance",fr:"Solde de clôture",ar:"الرصيد الختامي",af:"Sluitingsbalans"},tot:{en:"Totals",fr:"Totaux",ar:"المجاميع",af:"Totale"},
+  rec:{en:"Cash received",fr:"Espèces reçues",ar:"نقد مستلم",af:"Kontant ontvang"},trf:{en:"Transfer received",fr:"Transfert reçu",ar:"تحويل مستلم",af:"Oorbetaling ontvang"},trip:{en:"Cash to Purchases",fr:"Espèces aux Achats",ar:"نقد للمشتريات",af:"Kontant na Aankope"},ret:{en:"Change returned",fr:"Monnaie rendue",ar:"الباقي المرتجع",af:"Kleingeld terug"},
+  v2:{en:"2nd vehicle",fr:"2e véhicule",ar:"السيارة الثانية",af:"2de voertuig"},fee:{en:"Transfer fee",fr:"Frais de transfert",ar:"رسوم التحويل",af:"Oorbetalingsfooi"},sfI:{en:"From Specialist Fund",fr:"Du Fonds spécialiste",ar:"من الصندوق الخاص",af:"Van Spesialisfonds"},sfO:{en:"To Specialist Fund",fr:"Vers le Fonds spécialiste",ar:"إلى الصندوق الخاص",af:"Na Spesialisfonds"},
+  adj:{en:"Balance adjustment",fr:"Ajustement du solde",ar:"تعديل الرصيد",af:"Balansaanpassing"},ldC:{en:"Dinar changed to CFA",fr:"Dinar changé en CFA",ar:"دينار مغيّر إلى CFA",af:"Dinar na CFA verwissel"},ldS:{en:"Dinar spent",fr:"Dinar dépensé",ar:"دينار مصروف",af:"Dinar bestee"},
+  wag:{en:"Wages",fr:"Salaires",ar:"الأجور",af:"Lone"},ppl:{en:"people",fr:"personnes",ar:"أشخاص",af:"mense"},one:{en:"person",fr:"personne",ar:"شخص",af:"persoon"},loan:{en:"Loan given",fr:"Prêt donné",ar:"قرض ممنوح",af:"Lening gegee"},rep:{en:"Loan repaid",fr:"Prêt remboursé",ar:"قرض مسدد",af:"Lening terugbetaal"},cfa:{en:"CFA",fr:"CFA",ar:"CFA",af:"CFA"},lyd:{en:"Libyan Dinar",fr:"Dinar libyen",ar:"الدينار الليبي",af:"Libiese Dinar"}};
 let cbOpen={};
-const cbN=v=>String(Math.abs(Math.round(+v||0))).replace(/\B(?=(\d{3})+(?!\d))/g," ");
+const cbN=v=>grpN(v);
 const cbS=v=>(v<0?"-":"")+cbN(v);
 const cbDm=d=>{d=String(d||"").slice(0,10);return d.slice(8,10)+"/"+d.slice(5,7)};
 function cbMoves(cu){const L=[],P={};profiles().forEach(p=>P[p.id]=p);const dash=(a,b)=>tx(a)+(b?" – "+b:"");
@@ -1220,7 +1303,7 @@ function cbLedger(cu,f,to){let o=0,b,ti=0,tu=0;const M=cbMoves(cu),lines=[];M.fo
   return {cu:cu,open:o,lines:lines,close:b,tin:ti,tout:tu}}
 function cbBooks(f,to){return canKind("b","view")?usedCC().map(cu=>cbLedger(cu,f,to)):[]}
 function cbHTML(D){const B=cbBooks(D.f,D.to),per=D.f===D.to?D.f:D.f+" → "+D.to;
-  let h=`<div class="repH">📊 ${esc(tx({en:"Cash book",fr:"Livre de caisse",ar:"دفتر النقد"}))}</div><p class="hint" id="rpPer">${esc(t("rpPeriod"))}: ${esc(per)}</p>`;
+  let h=`<div class="repH">📊 ${esc(tx({en:"Cash book",fr:"Livre de caisse",ar:"دفتر النقد",af:"Kontantboek"}))}</div><p class="hint" id="rpPer">${esc(t("rpPeriod"))}: ${esc(per)}</p>`;
   if(!B.length)return h+`<p>${esc(t("rpNone"))}</p>`;
   const io=m=>m.v>0?`<td class="nm cbIn">${esc(cbN(m.v))}</td><td></td>`:`<td></td><td class="nm cbOut">${esc(cbN(m.v))}</td>`,
     gb=m=>{const op=!!cbOpen[m.gid];return `<button type="button" class="cbG" data-cbg="${esc(m.gid)}" aria-expanded="${op}">👥 ${esc(m.desc)}<span class="cbA">${op?"▲":"▼"}</span></button>`},
@@ -1243,34 +1326,34 @@ function cbHTML(D){const B=cbBooks(D.f,D.to),per=D.f===D.to?D.f:D.f+" → "+D.to
     <table class="rep cb cbW" data-cur="${esc(cu)}"><thead><tr><th>${hD}</th><th class="cbDs">${esc(tx(CBL.desc))}</th><th class="nm">${hI}</th><th class="nm">${hO}</th><th class="nm">${hB}</th></tr></thead><tbody>${w}</tbody></table>
     <table class="rep cb cbP4" data-cur="${esc(cu)}"><thead><tr><th colspan="4" class="cbDh">${esc(tx(CBL.desc))}</th></tr><tr><th>${hD}</th><th class="nm">${hI}</th><th class="nm">${hO}</th><th class="nm">${hB}</th></tr></thead><tbody>${n}</tbody></table>`});
   return h}
-function cbXlsx(D){const B=cbBooks(D.f,D.to),R=[[{v:tx({en:"Cash book",fr:"Livre de caisse",ar:"دفتر النقد"}),s:"title"}],[t("rpPeriod"),{v:D.f===D.to?D.f:D.f+" → "+D.to,s:"bold"}]];
+function cbXlsx(D){const B=cbBooks(D.f,D.to),R=[[{v:tx({en:"Cash book",fr:"Livre de caisse",ar:"دفتر النقد",af:"Kontantboek"}),s:"title"}],[t("rpPeriod"),{v:D.f===D.to?D.f:D.f+" → "+D.to,s:"bold"}]];
   B.forEach(L=>{R.push([],[{v:L.cu==="LYD"?tx(CBL.lyd)+" (LYD)":"CFA (XAF)",s:"title"}],[t("rpDate"),tx(CBL.desc),tx(CBL.in_),tx(CBL.out),tx(CBL.bal)].map(v=>({v:v,s:"h"})));
     R.push([{v:D.f,s:"t"},{v:tx(CBL.open),s:"t"},{v:"",s:"t"},{v:"",s:"t"},{v:L.open,d:0,s:"t"}]);
     L.lines.forEach((m,i)=>{const s=i%2?"a":"b";R.push([{v:m.d,s:s},{v:m.desc+(m.note?" ("+m.note+")":""),s:s},m.v>0?{v:m.v,d:0,s:s}:{v:"",s:s},m.v<0?{v:-m.v,d:0,s:s}:{v:"",s:s},{v:m.bal,d:0,s:s}]);
-      (m.grp||[]).forEach(p=>R.push([{v:"",s:s},{v:"   • "+p.name+" — "+cbN(p.v),s:s},{v:"",s:s},{v:"",s:s},{v:"",s:s}]))});
+      (m.grp||[]).forEach(p=>R.push([{v:"",s:s},{v:"   • "+p.name+" — "+grpN(p.v," "),s:s},{v:"",s:s},{v:"",s:s},{v:"",s:s}]))});
     R.push([{v:"",s:"t"},{v:tx(CBL.tot),s:"t"},{v:L.tin,d:0,s:"t"},{v:L.tout,d:0,s:"t"},{v:"",s:"t"}],[{v:D.to,s:"t"},{v:tx(CBL.close),s:"t"},{v:"",s:"t"},{v:"",s:"t"},{v:L.close,d:0,s:"t"}])});
-  const nm=(C.SHORT+" "+tx({en:"Cash book",fr:"Livre de caisse",ar:"دفتر النقد"})+" "+(D.f===D.to?D.f:D.f+" to "+D.to)).replace(/[\\\/:*?"<>|]/g," ");
-  return {name:nm+".xlsx",blob:XL.book(tx({en:"Cash book",fr:"Livre de caisse",ar:"دفتر النقد"}),R,[12,46,14,14,16],C.REPORT_COLOR)}}
+  const nm=(C.SHORT+" "+tx({en:"Cash book",fr:"Livre de caisse",ar:"دفتر النقد",af:"Kontantboek"})+" "+(D.f===D.to?D.f:D.f+" to "+D.to)).replace(/[\\\/:*?"<>|]/g," ");
+  return {name:nm+".xlsx",blob:XL.book(tx({en:"Cash book",fr:"Livre de caisse",ar:"دفتر النقد",af:"Kontantboek"}),R,[12,46,14,14,16],C.REPORT_COLOR)}}
 function cbBind(){document.querySelectorAll("[data-cbg]").forEach(b=>b.onclick=()=>{const g=b.dataset.cbg,op=!cbOpen[g];cbOpen[g]=op;b.setAttribute("aria-expanded",String(op));const a=b.querySelector(".cbA");if(a)a.textContent=op?"▲":"▼";document.querySelectorAll('tr[data-cbs="'+g+'"]').forEach(r=>{r.hidden=!op})})}
-addReport({id:"cash",title:{en:"Cash book",fr:"Livre de caisse",ar:"دفتر النقد"},
+addReport({id:"cash",title:{en:"Cash book",fr:"Livre de caisse",ar:"دفتر النقد",af:"Kontantboek"},
   cols:[{key:"date",label:"rpDate"},{key:"desc",label:CBL.desc},{key:"in",label:CBL.in_,num:true},{key:"out",label:CBL.out,num:true},{key:"bal",label:CBL.bal,num:true}],
   rows:(f,to)=>cbBooks(f,to).reduce((a,L)=>a.concat(L.lines.map(m=>({date:m.d,desc:m.desc,in:m.v>0?m.v:"",out:m.v<0?-m.v:"",bal:m.bal}))),[]),
   html:cbHTML,xlsx:cbXlsx,bind:cbBind});
 window.TMC.money.cash.ledger=cbLedger;
-addReport({id:"trips",title:{en:"Purchases trips",fr:"Courses Achats",ar:"رحلات المشتريات"},
-  cols:[{key:"trip",label:{en:"Trip",fr:"Course",ar:"الرحلة"}},{key:"date",label:{en:"Date",fr:"Date",ar:"التاريخ"}},{key:"given",label:{en:"Given CFA",fr:"Donné CFA",ar:"المعطى CFA"},num:true,sum:true},{key:"givenL",label:{en:"Given LYD",fr:"Donné LYD",ar:"المعطى LYD"},num:true,sum:true},{key:"ret",label:{en:"Back CFA",fr:"Rendu CFA",ar:"المرتجع CFA"},num:true,sum:true},{key:"retL",label:{en:"Back LYD",fr:"Rendu LYD",ar:"المرتجع LYD"},num:true,sum:true},{key:"spent",label:{en:"Spent CFA",fr:"Dépensé CFA",ar:"المصروف CFA"},num:true,sum:true},{key:"spentL",label:{en:"Spent LYD",fr:"Dépensé LYD",ar:"المصروف LYD"},num:true,sum:true}],
+addReport({id:"trips",title:{en:"Purchases trips",fr:"Courses Achats",ar:"رحلات المشتريات",af:"Aankope-ritte"},
+  cols:[{key:"trip",label:{en:"Trip",fr:"Course",ar:"الرحلة",af:"Rit"}},{key:"date",label:{en:"Date",fr:"Date",ar:"التاريخ",af:"Datum"}},{key:"given",label:{en:"Given CFA",fr:"Donné CFA",ar:"المعطى CFA",af:"Gegee CFA"},num:true,sum:true},{key:"givenL",label:{en:"Given LYD",fr:"Donné LYD",ar:"المعطى LYD",af:"Gegee LYD"},num:true,sum:true},{key:"ret",label:{en:"Back CFA",fr:"Rendu CFA",ar:"المرتجع CFA",af:"Terug CFA"},num:true,sum:true},{key:"retL",label:{en:"Back LYD",fr:"Rendu LYD",ar:"المرتجع LYD",af:"Terug LYD"},num:true,sum:true},{key:"spent",label:{en:"Spent CFA",fr:"Dépensé CFA",ar:"المصروف CFA",af:"Bestee CFA"},num:true,sum:true},{key:"spentL",label:{en:"Spent LYD",fr:"Dépensé LYD",ar:"المصروف LYD",af:"Bestee LYD"},num:true,sum:true}],
   rows:(f,to)=>canKind("b","view")?trips().filter(x=>inR(x.date,f,to)).map(x=>({trip:x.trip+(x.closed?" ✅":""),date:x.date,given:x.given,givenL:x.givenL||0,ret:x.ret,retL:x.retL||0,spent:x.spent,spentL:x.spentL||0})).reverse():[]});
-addReport({id:"pay",title:{en:"Salary and loans",fr:"Salaires et prêts",ar:"الرواتب والقروض"},
-  cols:[{key:"date",label:{en:"Date",fr:"Date",ar:"التاريخ"}},{key:"name",label:{en:"Name",fr:"Nom",ar:"الاسم"}},{key:"sal",label:{en:"Salary",fr:"Salaire",ar:"الراتب"},num:true,sum:true},{key:"loan",label:{en:"Loan",fr:"Prêt",ar:"قرض"},num:true,sum:true},{key:"rep",label:{en:"Repaid",fr:"Remboursé",ar:"المسدد"},num:true,sum:true}],
+addReport({id:"pay",title:{en:"Salary and loans",fr:"Salaires et prêts",ar:"الرواتب والقروض",af:"Salaris en lenings"},
+  cols:[{key:"date",label:{en:"Date",fr:"Date",ar:"التاريخ",af:"Datum"}},{key:"name",label:{en:"Name",fr:"Nom",ar:"الاسم",af:"Naam"}},{key:"sal",label:{en:"Salary",fr:"Salaire",ar:"الراتب",af:"Salaris"},num:true,sum:true},{key:"loan",label:{en:"Loan",fr:"Prêt",ar:"قرض",af:"Lening"},num:true,sum:true},{key:"rep",label:{en:"Repaid",fr:"Remboursé",ar:"المسدد",af:"Terugbetaal"},num:true,sum:true}],
   rows:(f,to)=>{if(!canKind("m","view"))return [];const P={};profiles().forEach(p=>P[p.id]=p);return visRecs().filter(r=>inR(r.date||r.at,f,to)).map(r=>{const a=num(r.amt)||0;return {date:String(r.date||r.at).slice(0,10),name:(P[r.sid]||{}).name||r.sname||r.sid,sal:r.type==="salary"?a:0,loan:r.type==="loan"?a:0,rep:r.type==="repay"?a:0}}).reverse()}});
-addReport({id:"v2",title:{en:"2nd Vehicle payments",fr:"Paiements 2e véhicule",ar:"دفعات السيارة الثانية"},
-  cols:[{key:"date",label:{en:"Date",fr:"Date",ar:"التاريخ"}},{key:"vno",label:{en:"Trip",fr:"Trajet",ar:"الرحلة"}},{key:"part",label:{en:"Payment",fr:"Paiement",ar:"الدفعة"}},{key:"route",label:{en:"Route",fr:"Trajet",ar:"المسار"}},{key:"who",label:{en:"Who took it",fr:"Qui l'a pris",ar:"من أخذه"}},{key:"note",label:{en:"Trip description",fr:"Description du trajet",ar:"وصف الرحلة"}},{key:"amt",label:{en:"Amount",fr:"Montant",ar:"المبلغ"},num:true,sum:true},{key:"by",label:{en:"By",fr:"Par",ar:"بواسطة"}}],
+addReport({id:"v2",title:{en:"2nd Vehicle payments",fr:"Paiements 2e véhicule",ar:"دفعات السيارة الثانية",af:"2de Voertuig-betalings"},
+  cols:[{key:"date",label:{en:"Date",fr:"Date",ar:"التاريخ",af:"Datum"}},{key:"vno",label:{en:"Trip",fr:"Trajet",ar:"الرحلة",af:"Rit"}},{key:"part",label:{en:"Payment",fr:"Paiement",ar:"الدفعة",af:"Betaling"}},{key:"route",label:{en:"Route",fr:"Trajet",ar:"المسار",af:"Roete"}},{key:"who",label:{en:"Who took it",fr:"Qui l'a pris",ar:"من أخذه",af:"Wie dit geneem het"}},{key:"note",label:{en:"Trip description",fr:"Description du trajet",ar:"وصف الرحلة",af:"Rit-beskrywing"}},{key:"amt",label:{en:"Amount",fr:"Montant",ar:"المبلغ",af:"Bedrag"},num:true,sum:true},{key:"by",label:{en:"By",fr:"Par",ar:"بواسطة",af:"Deur"}}],
   rows:(f,to)=>canKind("b","view")?v2Recs().filter(r=>inR(r.date||r.at,f,to)).map(r=>({date:String(r.date||r.at).slice(0,10),vno:r.vno||"",part:r.part==="day"?t("v2DayL"):t(r.part==="first"?"v2First":"v2Bal"),route:r.route?v2RL(r.route):"",who:r.who||"",note:r.note||r.det||"",amt:num(r.amt)||0,by:r.by||""})):[]});
-addReport({id:"v2owe",title:{en:"2nd Vehicle: still owing",fr:"2e véhicule : reste à payer",ar:"السيارة الثانية: ما زال مستحقاً"},
-  cols:[{key:"vno",label:{en:"Trip",fr:"Trajet",ar:"الرحلة"}},{key:"date",label:{en:"Date",fr:"Date",ar:"التاريخ"}},{key:"route",label:{en:"Route",fr:"Trajet",ar:"المسار"}},{key:"who",label:{en:"Who took it",fr:"Qui l'a pris",ar:"من أخذه"}},{key:"det",label:{en:"Trip details",fr:"Détails du trajet",ar:"تفاصيل الرحلة"}},{key:"price",label:{en:"Price",fr:"Prix",ar:"السعر"},num:true,sum:true},{key:"paid",label:{en:"Paid",fr:"Payé",ar:"المدفوع"},num:true,sum:true},{key:"bal",label:{en:"Balance",fr:"Solde",ar:"الباقي"},num:true,sum:true}],
+addReport({id:"v2owe",title:{en:"2nd Vehicle: still owing",fr:"2e véhicule : reste à payer",ar:"السيارة الثانية: ما زال مستحقاً",af:"2de Voertuig: nog verskuldig"},
+  cols:[{key:"vno",label:{en:"Trip",fr:"Trajet",ar:"الرحلة",af:"Rit"}},{key:"date",label:{en:"Date",fr:"Date",ar:"التاريخ",af:"Datum"}},{key:"route",label:{en:"Route",fr:"Trajet",ar:"المسار",af:"Roete"}},{key:"who",label:{en:"Who took it",fr:"Qui l'a pris",ar:"من أخذه",af:"Wie dit geneem het"}},{key:"det",label:{en:"Trip details",fr:"Détails du trajet",ar:"تفاصيل الرحلة",af:"Rit-besonderhede"}},{key:"price",label:{en:"Price",fr:"Prix",ar:"السعر",af:"Prys"},num:true,sum:true},{key:"paid",label:{en:"Paid",fr:"Payé",ar:"المدفوع",af:"Betaal"},num:true,sum:true},{key:"bal",label:{en:"Balance",fr:"Solde",ar:"الباقي",af:"Balans"},num:true,sum:true}],
   rows:(f,to)=>canKind("b","view")?v2Owing().filter(x=>String(x.date||"").slice(0,10)<=to).map(x=>({vno:x.vno,date:String(x.date||"").slice(0,10),route:v2RL(x.route),who:x.who||"",det:x.det||"",price:x.price,paid:x.paid,bal:x.bal})):[]});
-addReport({id:"adj",title:{en:"Balance adjustments",fr:"Ajustements du solde",ar:"تعديلات الرصيد"},
-  cols:[{key:"date",label:{en:"Date",fr:"Date",ar:"التاريخ"}},{key:"cur",label:{en:"Currency",fr:"Devise",ar:"العملة"}},{key:"amt",label:{en:"Amount",fr:"Montant",ar:"المبلغ"},num:true,sum:true},{key:"note",label:{en:"Why",fr:"Pourquoi",ar:"السبب"}},{key:"by",label:{en:"By",fr:"Par",ar:"بواسطة"}}],
+addReport({id:"adj",title:{en:"Balance adjustments",fr:"Ajustements du solde",ar:"تعديلات الرصيد",af:"Balansaanpassings"},
+  cols:[{key:"date",label:{en:"Date",fr:"Date",ar:"التاريخ",af:"Datum"}},{key:"cur",label:{en:"Currency",fr:"Devise",ar:"العملة",af:"Geldeenheid"}},{key:"amt",label:{en:"Amount",fr:"Montant",ar:"المبلغ",af:"Bedrag"},num:true,sum:true},{key:"note",label:{en:"Why",fr:"Pourquoi",ar:"السبب",af:"Hoekom"}},{key:"by",label:{en:"By",fr:"Par",ar:"بواسطة",af:"Deur"}}],
   rows:(f,to)=>canKind("b","view")?book().filter(r=>r.type==="adj"&&inR(r.date||r.at,f,to)).map(r=>({date:String(r.date||r.at).slice(0,10),cur:cLab(r.cur||"XAF"),amt:num(r.amt)||0,note:r.note||"",by:r.by||""})):[]});
 function bindWork(u){
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
@@ -1311,6 +1394,7 @@ function bindWork(u){
 }
 /* ==================== APP FEATURES END ==================== */
 function canHTML(u){
+  if(isDep(u))return `<div class="box depBox" id="canBox"><h2>✅ ${esc(t("can"))}</h2><p><b>🎖️ ${esc(t("depT"))}</b></p><p class="hint">${esc(t("depH"))}</p></div>`;
   if(u.admin)return `<div class="box"><h2>✅ ${esc(t("can"))}</h2><p><b>${esc(t("canAll"))}</b></p></div>`;
   return `<div class="box" id="canBox"><h2>✅ ${esc(t("can"))}</h2><p class="hint">${esc(t("canH"))}</p>${(C.PERMS||[]).map(p=>`<div class="canR ${can(p.id,u)?"yes":"no"}" data-cp="${esc(p.id)}"><span class="ci">${can(p.id,u)?"✅":"⬜"}</span><span>${esc(p.icon)} ${esc(permLab(p))}</span></div>`).join("")}<p class="hint">${esc(t("canAdm"))}</p></div>`;
 }
@@ -1322,26 +1406,26 @@ function permTicks(u){
 let openU=null; // Admin users list: which person is open (list form like Purchases)
 function usersHTML(me_){
   const U=users(),lab={pending:t("pend"),active:t("act"),rejected:t("rej"),blocked:t("blk")};
-  const sum=u=>u.admin?"⭐ "+t("admin"):((C.PERMS||[]).filter(p=>can(p.id,u)).map(p=>p.icon+" "+permLab(p)).join(" · ")||"—");
+  const sum=u=>u.admin?(isMain(u)?"🛡️ ":"")+"⭐ "+t("admin"):isDep(u)?"🎖️ "+t("depT"):((C.PERMS||[]).filter(p=>can(p.id,u)).map(p=>p.icon+" "+permLab(p)).join(" · ")||"—");
   const ico={pending:"⏳",active:"🟢",rejected:"⛔",blocked:"🚫"};
   const row=u=>{const o=openU===u.id||u.status==="pending";return `<div class="urow ulr" data-uid="${esc(u.id)}" style="display:block;padding:0;border:0"><button type="button" class="uli" data-open="${esc(u.id)}"><span class="ui">${ico[u.status]||"👤"}</span><span class="ut"><span class="n">${esc(u.name)}</span> <span class="st ${esc(u.status)}">${esc(lab[u.status]||u.status)}</span><small>${esc(sum(u))}</small></span><span class="ch">${o?"⌄":"›"}</span></button>${o?`<div class="uopen"><div class="acts">
-   ${u.status==="pending"?`<button type="button" class="sm" data-ua="approve" data-id="${esc(u.id)}">${esc(t("approve"))}</button>${isMain(u)?"":`<button type="button" class="sm red" data-ud="reject" data-id="${esc(u.id)}">${esc(t("reject"))}</button>`}`:""}
-   ${u.status==="active"&&u.id!==me_.id&&!isMain(u)?`<button type="button" class="sm red" data-ud="block" data-id="${esc(u.id)}">${esc(t("block"))}</button>`:""}
-   ${(u.status==="blocked"||u.status==="rejected")&&!isMain(u)?`<button type="button" class="sm red" data-ud="${u.status==="blocked"?"block":"reject"}" data-id="${esc(u.id)}">${esc(t("dscOld"))}</button>`:""}
-   ${u.status==="active"&&(u.pinH||u.hasPin)&&u.id!==me_.id?`<button type="button" class="sm sec" data-ua="reset" data-id="${esc(u.id)}">${esc(t("resetPin"))}</button>`:""}</div>${permTicks(u)}</div>`:""}</div>`};
+   ${u.status==="pending"?`${isDep(me_)&&NK(u.name)===ADMIN_KEY?"":`<button type="button" class="sm" data-ua="approve" data-id="${esc(u.id)}">${esc(t("approve"))}</button>`}${isMain(u)?"":`<button type="button" class="sm red" data-ud="reject" data-id="${esc(u.id)}">${esc(t("reject"))}</button>`}`:""}
+   ${me_.admin&&u.status==="active"&&u.id!==me_.id&&!isMain(u)?`<button type="button" class="sm red" data-ud="block" data-id="${esc(u.id)}">${esc(t("block"))}</button>`:""}
+   ${me_.admin&&(u.status==="blocked"||u.status==="rejected")&&!isMain(u)?`<button type="button" class="sm red" data-ud="${u.status==="blocked"?"block":"reject"}" data-id="${esc(u.id)}">${esc(t("dscOld"))}</button>`:""}
+   ${me_.admin&&u.status==="active"&&(u.pinH||u.hasPin)&&u.id!==me_.id?`<button type="button" class="sm sec" data-ua="reset" data-id="${esc(u.id)}">${esc(t("resetPin"))}</button>`:""}${depCtl(u,me_)}</div>${me_.admin&&!isDep(u)?permTicks(u):""}</div>`:""}</div>`};
   const pend=U.filter(u=>u.status==="pending"),rest=U.filter(u=>u.status!=="pending").sort((a,b)=>String(a.name).localeCompare(String(b.name)));
   return `<div class="box"><h3>⏳ ${esc(t("pend"))}</h3>${pend.length?pend.map(row).join(""):`<p class="hint">${esc(t("noPend"))}</p>`}</div><div class="box"><h3>👥 ${esc(t("users"))}</h3>${rest.map(row).join("")}</div>`;
 }
 /* VER 10 = base VER 7 (Johan 31 Oct 2026): Block / Reject = DISCARD. The user record is taken off the phone and the Sheet (server checks Admin token,
    never the signed-in Admin, never the last Admin) and its old PIN/token stop working. The person may send a fresh request later (→ Pending). */
-function discardWhy(u){if(isMain(u))return "dscMain";const m=me();if(!m||!m.admin)return "dscTok";if(u.id===m.id)return "dscSelf";
-  if(u.admin&&!users().some(x=>x.id!==u.id&&x.admin&&x.status==="active"))return "dscLast";if(!canFix())return "dscTok";return ""}
+function discardWhy(u){if(isMain(u))return "dscMain";const m=me();if(!m||!(m.admin||(isDep(m)&&u.status==="pending"&&!u.admin)))return m&&isDep(m)?"depNo":"dscTok";if(u.id===m.id)return "dscSelf";
+  if(u.admin&&!users().some(x=>x.id!==u.id&&x.admin&&x.status==="active"))return "dscLast";if(m.admin?!canFix():!(sTok()||!sCode()))return "dscTok";return ""}
 function discardUser(id){const u=users().find(x=>x.id===id);if(!u)return false;const w=discardWhy(u);if(w){toast(t(w));return false}
   const k="u:"+id;R[k]={kind:"u",id:String(id),u:Math.max(Date.now(),R[k]?R[k].u+1:0),del:1,data:{discarded:1,at:new Date().toISOString()}};dirty[k]=1;saveR();syncSoon();
   if(openU===id)openU=null;toast(t("dscDone").replace("%n",u.name));render();return true}
 window.TMC.discardUser=discardUser;window.TMC.discardWhy=discardWhy;window.TMC.isMain=isMain;
 function discardModal(id,why,again){const u=users().find(x=>x.id===id);if(!u)return;const w=discardWhy(u);
-  if(w==="dscTok"&&!again&&me()&&me().admin&&!sTok()){relogNo=0;return Promise.resolve(syncNow()).then(()=>discardModal(id,why,1),()=>discardModal(id,why,1))}  // Admin token missing: fetch one first
+  if(w==="dscTok"&&!again&&me()&&canApproveUsers(me())&&!sTok()){relogNo=0;return Promise.resolve(syncNow()).then(()=>discardModal(id,why,1),()=>discardModal(id,why,1))}  // Admin token missing: fetch one first
   if(w)return toast(t(w));
   const m=document.createElement("div");m.className="modal";m.id="dscM";
   m.innerHTML=`<div class="card dsc"><h2>${esc(t(why==="reject"?"dscRT":"dscBT").replace("%n",u.name))}</h2><p class="hint" style="font-size:18px">${esc(t("dscH").replace("%n",u.name))}</p><button type="button" class="red" id="dscY">${esc(t("dscY"))}</button><button type="button" class="sec" id="dscN">${esc(t("dscN"))}</button></div>`;
@@ -1350,32 +1434,38 @@ function bindUsers(){
   document.querySelectorAll("[data-ud]").forEach(b=>b.onclick=()=>discardModal(b.dataset.id,b.dataset.ud));
   document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{openU=openU===b.dataset.open?null:b.dataset.open;render()});
   document.querySelectorAll("[data-ua]").forEach(b=>b.onclick=()=>{
-    const u=Object.assign({},users().find(x=>x.id===b.dataset.id));if(!u.id)return;const a=b.dataset.ua;
+    const u=Object.assign({},users().find(x=>x.id===b.dataset.id));if(!u.id)return;const a=b.dataset.ua;const mm=me();if(!mm||!(mm.admin||(isDep(mm)&&a==="approve"&&u.status==="pending"&&!u.admin&&NK(u.name)!==ADMIN_KEY)))return toast(t("depNo"));/* VER 16 */
     if(a==="approve")u.status="active";if(a==="reject")u.status="rejected";if(a==="block")u.status="blocked";
     if(a==="reset"){delete u.pinH;delete u.salt;delete u.hasPin;u.pinReset=Date.now()}
     if(a==="approve"&&!Array.isArray(u.perms))u.perms=(C.PERM_DEFAULT||[]).slice();
     put("u",u.id,u);render()});
   document.querySelectorAll("input[data-pp]").forEach(b=>b.onchange=()=>{
-    const u=Object.assign({},users().find(x=>x.id===b.dataset.pu));if(!u.id||u.admin)return;
+    const u=Object.assign({},users().find(x=>x.id===b.dataset.pu));if(!u.id||u.admin||!me()||!me().admin)return;
     const s=new Set(permsOf(u));if(b.checked)s.add(b.dataset.pp);else s.delete(b.dataset.pp);
     u.perms=(C.PERMS||[]).map(p=>p.id).filter(id=>s.has(id));put("u",u.id,u);render()});
+  document.querySelectorAll("[data-dep]").forEach(b=>b.onclick=()=>{setDeputy(b.dataset.dep,b.dataset.on==="1");render()});  /* VER 16 */
 }
-function settingsHTML(u){
+let shareQr=0,syncScr=0;
+function syncHTML(u){
   const lo=+(L.get("lastOk")||0);
-  return `<div class="box"><h3>🌐 ${esc(t("lang"))}</h3>${langBtns()}</div>
-  <div class="box"><h3>🔄 ${esc(t("sync"))}</h3><p class="hint" id="sLine"></p><p class="hint">${esc(t("last"))}: ${lo?esc(new Date(lo).toLocaleDateString(dLoc(),{day:"numeric",month:"short",year:"numeric"})+" "+hm(new Date(lo))):"—"}</p><button type="button" id="hSync">${esc(t("syncNow"))}</button>
+  return `<div class="box" id="syncScrBox"><h3>🔄 ${esc(t("sync"))}</h3><p class="hint" id="sLine"></p><p class="hint">${esc(t("last"))}: ${lo?esc(new Date(lo).toLocaleDateString(dLoc(),{day:"numeric",month:"short",year:"numeric"})+" "+hm(new Date(lo))):"—"}</p><button type="button" id="hSync">${esc(t("syncNow"))}</button>
   ${u.admin?`<label class="hint">${esc(t("syncUrl"))}</label><div class="pw"><input id="sUrl" class="msk" type="text" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" name="${C.APP_ID}-su" value="${esc(sUrl())}"><button type="button" class="eye" data-eye="sUrl">👁</button></div>
   <label class="hint">${esc(t("syncCode"))}</label><div class="pw"><input id="sCode" class="msk" type="text" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" name="${C.APP_ID}-sc" value="${esc(sCode())}"><button type="button" class="eye" data-eye="sCode">👁</button></div>
-  <button type="button" class="sec" id="sSave">${esc(t("save"))}</button>`:""}</div>
+  <button type="button" class="sec" id="sSave">${esc(t("save"))}</button>`:""}</div>`;
+}
+function settingsHTML(u){
+  return `<div class="box"><h3>🌐 ${esc(t("lang"))}</h3>${langBtns()}</div>
+  <div class="box" id="syncBox"><button type="button" id="hOpenSync">🔄 ${esc(t("sync"))}</button></div>
   <div class="box"><h3>ℹ️ ${esc(t("ver"))} ${C.VER}</h3><button type="button" class="sec" id="uChk">${esc(t("updChk"))}</button><p class="hint" id="uMsg"></p></div>
-  <div class="box"><button type="button" class="sec" id="hShare">📤 ${esc(t("share"))}</button>${insHTML()}<button type="button" class="sec loBand" id="sOut">${esc(t("logout"))}</button><button type="button" class="sec" id="sWipe">${esc(t("wipe"))}</button></div>`;
+  <div class="box" id="shareBox"><button type="button" id="hShare">📤 ${esc(t("share"))}</button></div>
+  <div class="box">${insHTML()}<button type="button" class="sec loBand" id="sOut">${esc(t("logout"))}</button><button type="button" class="sec" id="sWipe">${esc(t("wipe"))}</button></div>`;
 }
 function bindMain(u){
   {const hl=$("hLang");if(hl)hl.onchange=()=>{lang=hl.value;L.set("lang",lang);render()}}
   bindCommon();
-  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
+  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;shareQr=0;syncScr=0;render()});
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
-  on("hSync",()=>syncNow());on("hShare",shareModal);
+  on("hSync",()=>syncNow());on("hOpenSync",openSyncScr);on("hShare",openShareQr);on("hWa",shareViaWhatsApp);if(shareQr)drawShareQr();
   on("sSave",()=>{relogNo=0;L.set("syurl",$("sUrl").value.trim());L.set("sycode",$("sCode").value.trim());L.del("since");syncNow().then(render)});
   on("uChk",()=>checkUpdate(true));
   on("sOut",logout);on("hOut",logout);on("sWipe",wipe);
@@ -1470,16 +1560,41 @@ function insHTML(){if(standalone())return "";if(bip)return `<button type="button
 function bindIns(){document.querySelectorAll(".insB").forEach(b=>b.onclick=async()=>{if(!bip)return;bip.prompt();try{await bip.userChoice}catch(e){}bip=null;render()})}
 
 /* ---------------- Share app + QR ---------------- */
-function shareModal(){
-  const url=C.SHARE_URL||new URL("./",location.href).href;
-  const m=document.createElement("div");m.className="modal";
-  m.innerHTML=`<div class="card"><h2>📤 ${esc(t("share"))}</h2>${C.SHARE_URL?`<img class="qr" src="icons/qr.png" alt="QR">`:""}<p class="hint">${esc(t("shareH"))}</p><p style="word-break:break-all"><b>${esc(url)}</b></p>
-  ${navigator.share?`<button type="button" id="shS">${esc(t("shareB"))}</button>`:""}<button type="button" class="sec" id="shC">${esc(t("copy"))}</button><button type="button" class="sec" id="shX">${esc(t("close"))}</button></div>`;
-  document.body.appendChild(m);
-  const x=()=>m.remove();$("shX").onclick=x;m.onclick=e=>{if(e.target===m)x()};
-  if($("shS"))$("shS").onclick=()=>navigator.share({title:C.NAME,url:url}).catch(()=>{});
-  $("shC").onclick=()=>{try{navigator.clipboard.writeText(url).then(()=>{$("shC").textContent=t("copied")})}catch(e){}};
+/* Share app + QR (base share sample). URL is this app's own address from location; C.SHARE_URL is left in CONFIG unchanged.
+   QR is drawn by the bundled shared/qr.js — works offline, no CDN. */
+function appShareUrl(){try{return new URL("./",location.href).href}catch(e){return String(location.href||"").split("#")[0]}}
+function shareText(){return t("shareMsg")+" "+appShareUrl()}
+function shareCopy(text){try{navigator.clipboard.writeText(text).then(()=>toast(t("copied")))}catch(e){toast(text)}}
+function shareSheet(url,text){
+  if(navigator.share)return navigator.share({title:C.NAME,text:t("shareMsg"),url:url}).catch(e=>{if(!e||e.name!=="AbortError")shareCopy(text)});
+  shareCopy(text);
 }
+function shareViaWhatsApp(){
+  const url=appShareUrl(),text=shareText(),wa="whatsapp://send?text="+encodeURIComponent(text);
+  window.TMC._lastShare={type:"whatsapp",href:wa,url:url,text:text};
+  if(typeof window.TMC._waOpen==="function"){if(window.TMC._waOpen(wa,text,url))return;shareSheet(url,text);return}
+  let left=false;
+  const mark=()=>{if(document.hidden)left=true};
+  document.addEventListener("visibilitychange",mark);
+  try{const a=document.createElement("a");a.href=wa;a.rel="noopener";a.style.display="none";document.body.appendChild(a);a.click();a.remove()}catch(e){}
+  setTimeout(()=>{document.removeEventListener("visibilitychange",mark);if(!left&&!document.hidden)shareSheet(url,text)},900);
+}
+function shareQrHTML(){
+  const url=appShareUrl();
+  return `<div class="box" id="shareQrBox"><canvas id="shareQrCv" class="qrCv" width="280" height="280" aria-label="QR"></canvas><p class="hint">${esc(t("shareH"))}</p><p id="shareQrUrl" style="word-break:break-all"><b>${esc(url)}</b></p><button type="button" id="hWa">${esc(t("shareWa"))}</button></div>`;
+}
+function drawShareQr(){
+  const cv=$("shareQrCv"),url=appShareUrl(),out=$("shareQrUrl");
+  if(out)out.querySelector("b")&& (out.querySelector("b").textContent=url);
+  if(!cv)return;
+  if(window.TMCQR&&typeof TMCQR.draw==="function"){TMCQR.draw(cv,url);return}
+  cv.style.display="none";
+}
+function openShareQr(){shareQr=1;syncScr=0;render();scrollTo(0,0)}
+function openSyncScr(){syncScr=1;shareQr=0;render();scrollTo(0,0)}
+window.TMC.appShareUrl=appShareUrl;window.TMC.shareViaWhatsApp=shareViaWhatsApp;window.TMC.openShareQr=openShareQr;window.TMC.openSyncScr=openSyncScr;
+function shareModal(){openShareQr()}
+
 
 /* VER 10 BACK: a big "← Back" bar at the TOP of every screen except Home (staff-friendly).
    Order: 1) one level up inside the screen (report → report list, app hooks), 2) the screen's own top Back
@@ -1487,7 +1602,8 @@ function shareModal(){
    "Leave without saving?" Yes / No first. Bottom tabs are unchanged. Apps extend window.TMC.nav. */
 Object.assign(T.en,{navBack:"← Back",navLeave:"Leave without saving?",navYes:"Yes",navNo:"No"});
 Object.assign(T.fr,{navBack:"← Retour",navLeave:"Quitter sans enregistrer ?",navYes:"Oui",navNo:"Non"});
-if(T.ar)Object.assign(T.ar,{navBack:"→ رجوع",navLeave:"المغادرة بدون حفظ؟",navYes:"نعم",navNo:"لا"});
+if(T.ar)Object.assign(T.ar,{navBack:"← رجوع",navLeave:"خروج بدون حفظ؟",navYes:"نعم",navNo:"لا"});
+if(T.af)Object.assign(T.af,{navBack:"← Terug",navLeave:"Gaan weg sonder om te stoor?",navYes:"Ja",navNo:"Nee"});
 const NAV={st:[],last:"",up:0,skip:0,pass:0,sticky:0,saved:0,keys:[],sets:[],ups:[],sel:[],dirty:[],clear:[]};
 const SUBS=[
  {on:()=>wOpen,sel:"#wBox",close:()=>{wOpen=false}},
@@ -1513,6 +1629,9 @@ window.TMC.subOn=()=>{const s=subOn();return s?SUBS.indexOf(s.x):-1};
 /* v11b (Johan 1 Nov 2026): every button that opens a form or list opens a NEW full screen (only that form/list),
    with the big grey Back at the top. Back (or Close/Save) returns to the screen it came from. */
 NAV.ups.push(()=>{if(tab==="reports"&&typeof rp!=="undefined"&&rp.id&&REPORTS.length>1){rp.id=null;return true}return false});
+NAV.ups.push(()=>{if(shareQr){shareQr=0;return true}if(syncScr){syncScr=0;return true}return false});
+NAV.keys.push(o=>{if(shareQr)o.qr=1;if(syncScr)o.sy=1;return o});
+NAV.sets.push(o=>{shareQr=o.qr?1:0;syncScr=o.sy?1:0});
 function navKey(){let o={t:tab};NAV.keys.forEach(f=>{o=f(o)||o});return JSON.stringify(o)}
 function navTyped(){return [...document.querySelectorAll("#view input,#view textarea")].some(el=>{const ty=(el.type||"").toLowerCase();if(el.disabled||el.readOnly||/^(button|submit|reset|hidden|checkbox|radio|range|color)$/.test(ty))return false;if(ty==="file")return !!(el.files&&el.files.length);const v=(el.value||"").trim();if(!v)return false;return /^(date|time|datetime-local|month|week)$/.test(ty)?el.value!==el.defaultValue:true})}
 function navDirty(){return NAV.dirty.some(f=>{try{return !!f()}catch(e){return false}})||((!!formDirty||!!NAV.sticky)&&navTyped())}
@@ -1581,5 +1700,45 @@ if(syncOn())syncNow();else if(sUrl())api({action:"status",name:"-"}).catch(()=>{
   if(document.body)go();else document.addEventListener("DOMContentLoaded",go);
 })();
 /* SPELLCHECK END */
+</script>
+<script>
+/* LTR NUMBERS START (staged v19 sample). Wraps every number / amount / exchange-rate text in <bdi dir="ltr" class="ltr"> after any screen,
+   popup or live update is drawn (MutationObserver). Display only: no bidi characters are added to any text, data, CSV or Excel cell. */
+(function(){
+  var U="(?:CFA|XAF|LYD|FCFA)",N="\\d+(?:[ \\u00a0\\u202f.,:\\/-]\\d+)*",A="(?:[-\\u2212+]\\s?)?"+N+"(?:[ \\u00a0]?"+U+")?";
+  var RE=new RegExp("(?:\\u2248\\s?)?"+A+"(?:\\s?[=\\u2248]\\s?"+A+")*","g");
+  var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,OPTION:1,SELECT:1,TITLE:1,INPUT:1,BDI:1,NOSCRIPT:1};
+  function skip(n){for(;n&&n.nodeType===1||n&&n.nodeType===3;n=n.parentNode){if(n.nodeType===1&&(SKIP[n.nodeName]||n.isContentEditable))return true}return false}
+  function wrapText(tn){
+    var v=tn.nodeValue;if(!v||!tn.parentNode||!/\d/.test(v)||skip(tn.parentNode))return;
+    RE.lastIndex=0;var m,last=0,f=null;
+    while((m=RE.exec(v))){
+      if(!f)f=document.createDocumentFragment();
+      if(m.index>last)f.appendChild(document.createTextNode(v.slice(last,m.index)));
+      var b=document.createElement("bdi");b.setAttribute("dir","ltr");b.className="ltr";b.textContent=m[0];f.appendChild(b);last=m.index+m[0].length;
+      if(m[0].length===0)RE.lastIndex++;
+    }
+    if(!f)return;
+    if(last<v.length)f.appendChild(document.createTextNode(v.slice(last)));
+    tn.parentNode.replaceChild(f,tn);
+  }
+  function walk(root){
+    if(!root)return;
+    if(root.nodeType===3){wrapText(root);return}
+    if(root.nodeType!==1||skip(root))return;
+    var w=document.createTreeWalker(root,4,null),list=[],n;while((n=w.nextNode()))list.push(n);
+    list.forEach(wrapText);
+  }
+  window.TMC=window.TMC||{};window.TMC.ltrNums=walk;
+  function start(){
+    walk(document.body);
+    new MutationObserver(function(ms){ms.forEach(function(m){
+      if(m.type==="characterData")wrapText(m.target);
+      else m.addedNodes.forEach(function(n){walk(n)});
+    })}).observe(document.body,{childList:true,subtree:true,characterData:true});
+  }
+  if(document.body)start();else document.addEventListener("DOMContentLoaded",start);
+})();
+/* LTR NUMBERS END */
 </script>
 </body></html>
