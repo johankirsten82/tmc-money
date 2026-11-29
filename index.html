@@ -23,7 +23,8 @@
  "APP_ID": "tmcmoney",
  "NAME": "TMC Money",
  "SHORT": "TMC Money",
- "VER": 20,
+ "VER": 21,
+ "VERSION": "1.21.0",
  "REPORT_COLOR": "#1B7F3B",
  "COLOR": "#15803d",
  "COLOR_DARK": "#14532d",
@@ -434,7 +435,7 @@ function depCtl(u,m){return isMain(m)&&u&&u.status==="active"&&!u.admin&&!isMain
 function setDeputy(uid,on){const m=me();if(!isMain(m)){toast(t("depNo"));return false}const u=Object.assign({},users().find(x=>x.id===uid));
   if(!u.id||u.admin||isMain(u)||u.status!=="active")return false;if(on)u.deputy=1;else delete u.deputy;
   const ok=put("u",u.id,u)!==false;if(ok)toast(t(on?"depOn":"depOff").replace("%n",u.name));return ok}
-{const st=document.createElement("style");st.textContent=".sm.dep{background:#7c3aed;color:#fff}.sm.dep.on{background:#fff;color:#7c3aed;border:2px solid #7c3aed}.depBox{border:2px solid #7c3aed;background:#f5f3ff}";document.head.appendChild(st)}
+{const st=document.createElement("style");st.textContent='.sm.dep{background:#7c3aed;color:#fff}.sm.dep.on{background:#fff;color:#7c3aed;border:2px solid #7c3aed}.depBox{border:2px solid #7c3aed;background:#f5f3ff}header .t{display:flex;flex-direction:column;justify-content:center;line-height:1.15;overflow:hidden}header .tN{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}header .hVer{display:block;font-size:10px;line-height:1.2;font-weight:600;color:#333333;white-space:nowrap}.mGiveB{width:100%;min-height:64px;font-size:20px}.mGV{background:#fff7ed;border:3px solid #ea580c;border-radius:12px;padding:12px;margin:8px 0}.mGVT{font-size:1.25em;font-weight:bold;margin-bottom:8px}.mGMM{background:#fde2e2;border:3px solid #c00;border-radius:10px;padding:10px;margin:6px 0;font-size:1.1em}';document.head.appendChild(st)}
 Object.assign(T.en,{depT:"Deputy Admin",depH:"You can approve, reject and cancel waiting people and records, open photos, see all reports and do all daily work. Updates, publishing, Admins, ticks and fixing stay with the main Admin.",depMake:"Deputy Admin",depRem:"Remove Deputy",depOn:"%n is now Deputy Admin.",depOff:"%n is no longer Deputy Admin.",depNo:"Only the main Admin can do this.",depSrv:"Not saved yet: Deputy approvals work after the next server update. Ask the main Admin."});
 Object.assign(T.fr,{depT:"Admin adjoint",depH:"Vous pouvez approuver, refuser et annuler les personnes et enregistrements en attente, ouvrir les photos, voir tous les rapports et faire tout le travail du jour. Les mises à jour, la publication, les Admins, les cases et les corrections restent à l'Admin principal.",depMake:"Admin adjoint",depRem:"Retirer adjoint",depOn:"%n est maintenant Admin adjoint.",depOff:"%n n'est plus Admin adjoint.",depNo:"Seul l'Admin principal peut faire ceci.",depSrv:"Pas encore enregistré : les approbations de l'Admin adjoint marchent après la prochaine mise à jour du serveur. Demandez à l'Admin principal."});
 Object.assign(T.ar,{depT:"نائب المسؤول",depH:"يمكنك الموافقة على الأشخاص والسجلات المنتظرة ورفضها وإلغاءها، وفتح الصور، ورؤية كل التقارير والقيام بكل العمل اليومي. التحديثات والنشر والمسؤولون والصلاحيات والتصحيح تبقى للمسؤول الرئيسي.",depMake:"نائب المسؤول",depRem:"إزالة النائب",depOn:"%n الآن نائب المسؤول.",depOff:"%n لم يعد نائب المسؤول.",depNo:"فقط المسؤول الرئيسي يمكنه القيام بذلك.",depSrv:"لم يُحفظ بعد: موافقات نائب المسؤول تعمل بعد تحديث الخادم القادم. اسأل المسؤول الرئيسي."});
@@ -491,6 +492,12 @@ function syncNow(){
     (j.records||[]).forEach(s=>{const k=s.kind+":"+s.id,u=+s.u||0,loc=R[k];if(F[k]&&!dirty[k]){delete F[k]}else if(loc&&(loc.u>u||(dirty[k]&&loc.u>=u)))return;
       let d=s.data;if(typeof d==="string"){try{d=d?JSON.parse(d):null}catch(e){d=null}}if(s.kind==="u"&&(s.del||!d)&&loc&&!loc.del&&!(s.del&&d&&d.discarded===1))return;if(s.kind==="u"&&d&&!d.pinH&&d.hasPin&&!d.pinReset&&loc&&loc.data&&loc.data.pinH){d.pinH=loc.data.pinH;d.salt=loc.data.salt}R[k]={kind:s.kind,id:String(s.id),u:u,del:s.del?1:0,data:d}});
     if(Array.isArray(j.handover)&&j.handover.length)try{hoApply(j.handover)}catch(e){console.warn(e)}  // v14 TMC Handover: change returned by Purchases
+    /* v1.21.0: when this phone just became Deputy, pull every record it could not see before (cash book was already visible; pay/loan/profiles were not). */
+    const nowDep=isDep(me());
+    if(!nowDep)L.del("depSync");
+    else if(L.get("depSync")!=="full"){
+      if(L.get("depSync")!=="pending"){L.set("depSync","pending");L.set("since","0");L.set("lastOk",String(Date.now()));saveR();fails=0;sState="ok";netBad=false;return "depPull"}
+      L.set("depSync","full")}
     L.set("since",String(j.now||Date.now()));L.set("lastOk",String(Date.now()));saveR();fails=0;sState="ok";netBad=false;
     /* the server refused a fix (admin_only_fix / main_admin_only): tell the user and take the server copy back, so no phone keeps a fix only it has */
     if(j.refused&&Array.isArray(j.refusedDiscard)&&j.refusedDiscard.length){j.refusedDiscard.forEach(id=>{if(!dirty["u:"+id])force["u:"+id]=1});L.set("since","0");toast(t(j.refusedWhy==="deputy"?"depNo":j.refusedWhy==="main_admin"?"dscMain":j.refusedWhy==="last_admin"?"dscLast":j.refusedWhy==="self"?"dscSelf":"dscTok"));syncSoon(200)}
@@ -498,7 +505,7 @@ function syncNow(){
     else if(dS.length&&(!j.dep||j.refusedWhy==="deputy")){dS.forEach(k=>{if(!dirty[k])force[k]=1});L.set("since","0");toast(t("depSrv"));syncSoon(200)}  /* VER 16: server without the Deputy update -> take the server copy back */
     return true})
   .catch(e=>{fails++;sState="err";netBad=true;syncSoon(navigator.onLine?Math.min(120000,5e3*Math.pow(2,fails-1)):60000);return false})
-  .then(ok=>{busy=null;paintSync();try{onData()}catch(e){console.warn(e)}if(ok&&pending())syncSoon(300);return ok});
+  .then(ok=>{busy=null;paintSync();try{onData()}catch(e){console.warn(e)}if(ok==="depPull")return syncNow();if(ok&&pending())syncSoon(300);return ok});
   return busy;
 }
 /* Restore a backup: MERGES records only. Never removes users or any record; a backup with no users keeps the current users. */
@@ -534,20 +541,21 @@ function pinInput(id,ph){return `<div class="pw"><input id="${id}" name="${C.APP
    The new data shows on the next render() (Save, Back, tab change). Fields marked data-nodirty and the language picker don't count. */
 let formDirty=0;document.addEventListener("input",e=>{const el=e.target;if(el&&el.closest&&el.closest("#app")&&!el.dataset.nodirty&&el.id!=="langSel"&&/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))formDirty=1},true);
 window.TMC.formDirty=()=>formDirty;
+function appLabel(){const v=C.VERSION||C.VER,s=String(v==null?"":v).trim();return s?(s.charAt(0)==="v"?s:"v"+s):""}
 function render(){
   formDirty=0;applyLang();const A=$("app");
   const u=me();
   if(!u){A.innerHTML=signinHTML();bindSignin();return}
   flow=null;
-  if(tab==="users"&&!canApproveUsers(u))tab="home";if(tab==="work"&&!workOk(u))tab="home";if((tab==="tSal"||tab==="tLoan")&&!payOk(u))tab="home";if(tab==="veh2"&&!extraTabs(u).length)tab="home";if(tab==="carry")tab="home";if(tab==="sfund"&&!(isMain(u)&&canKind("b","add")))tab="home";if(tab==="ldout"&&!(isMain(u)&&canKind("b","add")))tab="home";if(tab==="shop"&&!shopOk(u))tab="home";if(tab==="reports"&&!(repOk(u)&&REPORTS.length))tab="home";
-  A.innerHTML=`<header id="hBand"><img src="icons/icon-192.png" alt=""><div class="t">${esc(C.SHORT)}</div><span class="hS" id="hS"><span id="sDot" class="dot"></span><span id="sTime" class="sTime"></span></span><select id="hLang" class="hLang" aria-label="Language">${LANGS.map(l=>`<option value="${l}"${l===lang?" selected":""}>${l.toUpperCase()}</option>`).join("")}</select></header>
+  if(tab==="users"&&!canApproveUsers(u))tab="home";if(tab==="work"&&!workOk(u))tab="home";if((tab==="tSal"||tab==="tLoan")&&!payOk(u))tab="home";if(tab==="veh2"&&!extraTabs(u).length)tab="home";if(tab==="carry")tab="home";if(tab==="give"&&!isMain(u))tab="home";if(tab==="sfund"&&!(isMain(u)&&canKind("b","add")))tab="home";if(tab==="ldout"&&!(isMain(u)&&canKind("b","add")))tab="home";if(tab==="shop"&&!shopOk(u))tab="home";if(tab==="reports"&&!(repOk(u)&&REPORTS.length))tab="home";
+  A.innerHTML=`<header id="hBand"><img src="icons/icon-192.png" alt=""><div class="t"><span class="tN">${esc(C.SHORT)}</span><span class="hVer" id="hVer" dir="ltr">${esc(appLabel())}</span></div><span class="hS" id="hS"><span id="sDot" class="dot"></span><span id="sTime" class="sTime"></span></span><select id="hLang" class="hLang" aria-label="Language">${LANGS.map(l=>`<option value="${l}"${l===lang?" selected":""}>${l.toUpperCase()}</option>`).join("")}</select></header>
   <main><div id="ncW" class="bar ncW"></div><div id="updW" class="bar updW"></div><div id="pendW" class="bar pendW"></div><div id="view">${viewHTML(u)}</div></main>
   <nav class="tabs">${tabsOf(u).map(x=>navBtn(...x)).join("")}</nav>`;
   bindMain(u);paintSync();paintUpd();fitTabs();
 }
 /* v9: bottom bar = at most 5 tabs (Home, Money, Reports, Users, Settings). Home tiles = every screen; where a tile is also a tab it has the same screen, icon, name and order. */
 function tabsOf(u){return [["home","🏠"],...(workOk(u)?[["work","💰"]]:[]),...(repOk(u)&&REPORTS.length?[["reports","📊"]]:[]),["can","✅"],...(canApproveUsers(u)?[["users","👥",users().filter(x=>x.status==="pending").length]]:[]),["settings","⚙️"]]}
-function homeTiles(u){return [...(workOk(u)?[["work","💰"]]:[]),...(shopOk(u)?[["shop","🛒"]]:[]),...(repOk(u)&&REPORTS.length?[["reports","📊"]]:[]),...(payOk(u)?[["tSal","💵"],["tLoan","🤝"]]:[]),...extraTabs(u),...(isMain(u)&&canKind("b","add")?[["sfund","🏦"],["ldout","🪙"]]:[]),["can","✅"],...(canApproveUsers(u)?[["users","👥",users().filter(x=>x.status==="pending").length]]:[]),["settings","⚙️"]]}
+function homeTiles(u){return [...(workOk(u)?[["work","💰"]]:[]),...(shopOk(u)?[["shop","🛒"]]:[]),...(repOk(u)&&REPORTS.length?[["reports","📊"]]:[]),...(payOk(u)?[["tSal","💵"],["tLoan","🤝"]]:[]),...extraTabs(u),...(isMain(u)&&canKind("b","add")?[["give","🤲"],["sfund","🏦"],["ldout","🪙"]]:[]),["can","✅"],...(canApproveUsers(u)?[["users","👥",users().filter(x=>x.status==="pending").length]]:[]),["settings","⚙️"]]}
 function shopOk(u){return workOk(u)&&canKind("b","add",u)}
 function repOk(u){u=u||me();return !!u&&(!!u.admin||can("reports",u))}
 function workOk(u){return (C.PERMS||[]).length===0||["view","add","reports","export"].some(p=>can(p,u))}
@@ -664,21 +672,24 @@ async function setPin(){
 
 /* ---------------- Main views ---------------- */
 function viewHTML(u){
-  if(tab==="work")return workHTML(u);
-  if(tab==="tSal")return salHTML(u);
-  if(tab==="tLoan")return loanHTML(u);
-  if(tab==="veh2")return v2HTML(u);
-  if(tab==="sfund")return sfHTML(u);
-  if(tab==="ldout")return ldHTML(u);
-  if(tab==="shop")return shopHTML(u);
-  if(tab==="users")return usersHTML(u);
-  if(tab==="settings"&&shareQr)return shareQrHTML();
-  if(tab==="settings"&&syncScr)return syncHTML(u);
-  if(tab==="settings")return settingsHTML(u);
-  if(tab==="can")return canHTML(u);
-  if(tab==="reports")return repScreenHTML(u);
+  const _gv=gvBannerHTML(u);
+  if(tab==="work")return _gv+workHTML(u);
+  if(tab==="tSal")return _gv+salHTML(u);
+  if(tab==="tLoan")return _gv+loanHTML(u);
+  if(tab==="veh2")return _gv+v2HTML(u);
+  if(tab==="sfund")return _gv+sfHTML(u);
+  if(tab==="ldout")return _gv+ldHTML(u);
+  if(tab==="shop")return _gv+shopHTML(u);
+  if(tab==="give")return _gv+giveHTML(u);
+  if(tab==="users")return _gv+usersHTML(u);
+  if(tab==="settings"&&shareQr)return _gv+shareQrHTML();
+  if(tab==="settings"&&syncScr)return _gv+syncHTML(u);
+  if(tab==="settings")return _gv+settingsHTML(u);
+  if(tab==="can")return _gv+canHTML(u);
+  if(tab==="reports")return _gv+repScreenHTML(u);
   const np=users().filter(x=>x.status==="pending").length;
   return `<div class="box hhero" id="hHero"><img src="icons/icon-192.png" alt="" width="64" height="64"><div><h2>${esc(C.NAME)}</h2><div id="hDate">${esc(new Date().toLocaleDateString(dLoc(),{weekday:"long",day:"numeric",month:"long",year:"numeric"}))}</div><div class="hhi" id="hHello">👋 ${esc(t("hello"))}, ${esc(u.name)}</div></div></div><button type="button" class="sec loBand" id="hOut">${esc(t("logout"))}</button>
+  ${_gv}
   <div id="hGrid">${(()=>{const tb=tabsOf(u).map(x=>x[0]),tl=([k,ic,n])=>`<button type="button" class="tile" data-tab="${k}"${k==="can"?' id="hCan"':""}><b>${ic}</b>${esc(t(k))}${n?` (${n})`:""}</button>`;return homeTiles(u).map(x=>tb.includes(x[0])?`<div class="tiles">${tl(x)}</div>`:tl(x)).join("")})()}</div>${homeMoney(u)}`;
 }
 /* ---- PHOTO: every photo field = 2 big buttons (camera OR phone gallery), same handler ----
@@ -780,6 +791,11 @@ const MT2={
  ar:{dscMain:"لا يمكن أبداً حذف المسؤول الرئيسي أو حظره أو تخفيض صلاحياته أو تغيير اسمه.",sfund:"الصندوق الخاص",shop:"التسوق",sfIn:"إيداع",sfOut:"سحب",sfInH:"إقفال الشهر: نقل المال المتبقي في الدفاتر إلى الصندوق الخاص.",sfOutH:"إعادة مال من الصندوق الخاص إلى دفتر النقد.",sfNote:"ملاحظة (إلزامية)",sfNoteBad:"يرجى كتابة ملاحظة.",sfTooMuch:"هذا أكثر من المتوفر.",sfBooks:"المتبقي في الدفاتر الآن",sfMoves:"الحركات",sfToF:"إلى الصندوق",sfFromF:"عودة إلى دفتر النقد",inHow:"كيف وصل المال؟",inCash:"💵 نقداً",inTr:"🏦 تحويل",inWho:"أحضره من انجامينا",feeL:"رسوم التحويل",feeH:"رسوم التحويل 10٪ (تُدفع إضافةً وتُسجَّل كمصروف)",loanDue:"السداد قبل",loanDueH:"قرض لمدة شهر: السداد قبل %d",repCash:"سُدِّد نقداً للمسؤول الرئيسي في موقع المنجم.",v2Drv:"السائق",v2DrvB:"السائق المعتاد",v2DrvSave:"⭐ حفظ كسائق معتاد",v2DrvSaved:"تم حفظ السائق المعتاد",salAdd:"➕ إضافة موظف",salSet:"⚙️ المجموعات والإعدادات",salPay:"دفع",salEd:"✏️ تعديل التفاصيل",salRem:"🗑️ إزالة",salRemQ:"إزالة {n}؟ تبقى المدفوعات السابقة في المجاميع والتقارير.",salRemY:"نعم، إزالة",salRemD:"تمت الإزالة. المدفوعات السابقة محفوظة.",salMon:"راتب شهري",salAmt:"الراتب الشهري أو أجر اليوم (CFA)",salFix:"🧱 الرواتب الشهرية الثابتة",salHau:"🗓️ أجور الهوسا (الأيام × أجر اليوم)",salPerM:"/ شهر",shopSend:"إرسال إلى المشتريات",shopRet:"إرجاع (الباقي)",shopOut:"مال ما زال في الخارج",shopOutOne:"ما زال في الخارج",shopDone:"أُغلقت الرحلة",dinar:"دينار ليبي",dinarS:"دينار",amtCfa:"المبلغ (CFA)",amtLyd:"المبلغ (LYD)",rateL:"1 LYD = %s CFA",rateOff:"سعر غير متصل (آخر معروف)",ldOut:"إخراج الدينار",ldOutH:"إخراج دينار من الصندوق (مصروف، أو مغيّر إلى CFA).",ldSpent:"💸 مصروف",ldCfa:"💱 مغيّر إلى CFA",ldCfaAmt:"CFA المستلم",ldOk:"تم إخراج الدينار",ldNeed:"اكتب مبلغ الدينار",ldToo:"هذا أكثر من الدينار المتوفر.",ldBal:"الدينار المتوفر"}};
 Object.keys(MT2).forEach(l=>Object.assign(T[l],MT2[l]));
 Object.assign(T.en,{v2Day:"Amount paid to the driver today",v2DayL:"Day",v2Saved:"Saved ✅",v2DescL:"Trip description",v2Pull:"🔄 Pull trips",v2None:"No trips yet",v2DoneB:"✅ Done",v2Cancel:"Cancelled",v2CancelB:"⛔ Cancelled",v2CurNeed:"Tap CFA or LYD",v2Past:"Earlier",v2OpenL:"Trips"});Object.assign(T.fr,{v2Day:"Montant payé au chauffeur aujourd'hui",v2DayL:"Jour",v2Saved:"Enregistré ✅",v2DescL:"Description du trajet",v2Pull:"🔄 Importer",v2None:"Aucun trajet",v2DoneB:"✅ Terminé",v2Cancel:"Annulé",v2CancelB:"⛔ Annulé",v2CurNeed:"Touchez CFA ou LYD",v2Past:"Plus tôt",v2OpenL:"Trajets"});Object.assign(T.ar,{v2Day:"المبلغ المدفوع للسائق اليوم",v2DayL:"يوم",v2Saved:"تم الحفظ ✅",v2DescL:"وصف الرحلة",v2Pull:"🔄 جلب الرحلات",v2None:"لا رحلات بعد",v2DoneB:"✅ تم",v2Cancel:"ملغى",v2CancelB:"⛔ ملغى",v2CurNeed:"اضغط CFA أو LYD",v2Past:"سابق",v2OpenL:"الرحلات"});
+
+Object.assign(T.en,{give:"Give cash to Deputy",giveH:"Type the CFA and/or Dinar you handed over. This cash is already in Money. It is not added again. The Deputy must count it first.",giveWho:"Deputy",giveNone:"Make a Deputy Admin first (Users).",giveSaved:"Waiting for %n to count the cash.",gvCount:"Count cash from Admin",gvFrom:"From %n",gvWait:"Waiting for %n to count",gvOk:"Counted and accepted. The cash total stays the same.",gvMM:"The count does not match. The Admin will make it right.",gvSent:"Given",gvRight:"✅ Make right: accept the count",gvRightAsk:"Accept the Deputy's count: %c\n(You gave %s)\nBoth amounts stay written. The cash total stays the same.",gvRightDone:"Count accepted. Both amounts are kept. The cash total stays the same.",gvInN:"Handover from Admin / %n",gvRightN:"Handover from Admin. Given %s, counted %c.",depCashH:"You may record Cash received (including from head office), count cash the Admin gives you, and hand cash out to Purchases, salaries, loans and the 2nd vehicle. Fix balance, Move Dinar, the Specialist Fund, making a Deputy, ticks and the sync link stay with the main Admin."});
+Object.assign(T.fr,{give:"Donner l'argent à l'adjoint",giveH:"Tapez le CFA et/ou le Dinar que vous avez remis. Cet argent est déjà dans Money. Il n'est pas ajouté une seconde fois. L'adjoint doit d'abord le compter.",giveWho:"Adjoint",giveNone:"Nommez d'abord un Admin adjoint (Personnes).",giveSaved:"En attente que %n compte l'argent.",gvCount:"Compter l'argent de l'Admin",gvFrom:"De %n",gvWait:"En attente que %n compte",gvOk:"Compté et accepté. Le total de la caisse ne change pas.",gvMM:"Le compte ne correspond pas. L'Admin va le régler.",gvSent:"Remis",gvRight:"✅ Corriger : accepter le compte",gvRightAsk:"Accepter le compte de l'adjoint : %c\n(Vous avez donné %s)\nLes deux montants restent écrits. Le total de la caisse ne change pas.",gvRightDone:"Compte accepté. Les deux montants sont gardés. Le total de la caisse ne change pas.",gvInN:"Remise de l'Admin / %n",gvRightN:"Remise de l'Admin. Remis %s, compté %c.",depCashH:"Vous pouvez enregistrer un Encaissement (y compris du siège), compter l'argent que l'Admin vous donne, et le remettre aux Achats, salaires, prêts et 2e véhicule. Ajuster le solde, sortir le Dinar, le Fonds spécialiste, nommer un adjoint, les cases et le lien de sync restent à l'Admin principal."});
+Object.assign(T.ar,{give:"إعطاء النقد للنائب",giveH:"اكتب الفرنك و/أو الدينار الذي سلمته. هذا النقد موجود أصلاً في Money. لن يُضاف مرة أخرى. يجب أن يعدّه النائب أولاً.",giveWho:"النائب",giveNone:"عيّن نائب المسؤول أولاً (الأشخاص).",giveSaved:"بانتظار أن يعدّ %n النقد.",gvCount:"عدّ النقد من المسؤول",gvFrom:"من %n",gvWait:"بانتظار أن يعدّ %n",gvOk:"تم العدّ والقَبول. مجموع الصندوق لا يتغير.",gvMM:"العدّ لا يطابق. المسؤول سيصححه.",gvSent:"المُعطى",gvRight:"✅ تصحيح: قبول العدّ",gvRightAsk:"قبول عدّ النائب: %c\n(أنت أعطيت %s)\nيبقى المبلغان مكتوبين. مجموع الصندوق لا يتغير.",gvRightDone:"قُبل العدّ. المبلغان محفوظان. مجموع الصندوق لا يتغير.",gvInN:"تسليم من المسؤول / %n",gvRightN:"تسليم من المسؤول. أُعطي %s، عُدّ %c.",depCashH:"يمكنك تسجيل نقد مستلم (بما فيه من المقر)، وعدّ النقد الذي يعطيك المسؤول، وصرفه للمشتريات والرواتب والقروض والسيارة الثانية. تعديل الرصيد وإخراج الدينار والصندوق الخاص وتعيين نائب والصلاحيات ورابط المزامنة تبقى للمسؤول الرئيسي."});
+Object.assign(T.af,{give:"Gee kontant aan die Adjunk",giveH:"Tik die CFA en/of Dinar wat jy oorhandig het. Hierdie kontant is al in Money. Dit word nie weer bygetel nie. Die Adjunk moet dit eers tel.",giveWho:"Adjunk",giveNone:"Maak eers 'n Adjunk-Admin (Mense).",giveSaved:"Wag dat %n die kontant tel.",gvCount:"Tel kontant van die Admin",gvFrom:"Van %n",gvWait:"Wag dat %n tel",gvOk:"Getel en aanvaar. Die kontant-totaal bly dieselfde.",gvMM:"Die telling pas nie. Die Admin sal dit regmaak.",gvSent:"Gegee",gvRight:"✅ Maak reg: aanvaar die telling",gvRightDone:"Telling aanvaar. Albei bedrae bly staan. Die kontant-totaal bly dieselfde.",gvRightAsk:"Aanvaar die Adjunk se telling: %c\n(Jy het %s gegee)\nAlbei bedrae bly geskryf. Die kontant-totaal bly dieselfde.",gvInN:"Oorhandiging van Admin / %n",gvRightN:"Oorhandiging van Admin. Gegee %s, getel %c.",depCashH:"Jy mag Kontant ontvang (ook van hoofkantoor) aanteken, kontant tel wat die Admin jou gee, en uitdeel aan Aankope, salarisse, lenings en die 2de voertuig. Balans regmaak, Dinar uit, die Spesialisfonds, 'n Adjunk maak, merkies en die sinkskakel bly by die hoof-Admin."});
 Object.assign(T.en,{hoDone:"🤝 %n closed: change back from Purchases"});Object.assign(T.en,{bcTitle:"Change came back – count it",bcConfirm:"✅ Confirm",bcNeed:"📶 Needs signal, try again",bcMM:"Change mismatch",bcSent:"Returned",bcCounted:"Counted",bcCfa:"CFA counted",bcLyd:"Dinar (LYD) counted",bcOk:"✅ Count is right"});Object.assign(T.fr,{bcTitle:"La monnaie est revenue – comptez-la",bcConfirm:"✅ Confirmer",bcNeed:"📶 Pas de réseau, réessayez",bcMM:"Écart sur la monnaie",bcSent:"Rendu",bcCounted:"Compté",bcCfa:"CFA comptés",bcLyd:"Dinar (LYD) comptés",bcOk:"✅ Le compte est bon"});Object.assign(T.ar,{bcTitle:"عاد الباقي – قم بعدّه",bcConfirm:"✅ تأكيد",bcNeed:"📶 يحتاج إلى شبكة، حاول مرة أخرى",bcMM:"اختلاف في الباقي",bcSent:"المرتجع",bcCounted:"المعدود",bcCfa:"CFA المعدود",bcLyd:"الدينار (LYD) المعدود",bcOk:"✅ العد صحيح"});Object.assign(T.fr,{hoDone:"🤝 %n clôturée : monnaie rendue par Achats"});Object.assign(T.ar,{hoDone:"🤝 تم إغلاق %n: الباقي من المشتريات"});
 
 Object.assign(T.en,{mmRight:"✅ Make right: book what was counted",mmRightAsk:"Book what Money counted: %c\n(Purchases said %s)\nThe trip closes and the difference stays written on it.",mmRightDone:"%n closed with the counted cash",mmRightN:"Made right: returned %s, counted %c",mmCloseRec:"✅ Close trip (keep the mismatch)",mmCloseAsk:"Close this trip?\nSent %s, Purchases counted %c.\nThe mismatch stays written on the trip.",hoPoolN:"with %t",hoPoolW:"Closed with %t (one return)"});
@@ -856,7 +872,9 @@ function csvStaff(){const PL={"2w":"Every 2 weeks",m:"Monthly",rot:"Per rotation
 function dl(txt,name){const b=new Blob(["\ufeff"+txt],{type:"text/csv"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove()}
 const myId=()=>{const u=me();return u?PK(u.name):""};
 /* staff see only their own money (server also filters) */
-function visRecs(){const u=me();if(!u)return [];if(u.admin)return recs();const k=myId();return recs().filter(r=>r.sid===k||PK(r.by)===k)}
+/* Deputy sees the cash book (kind b is unfiltered) and all salary/loan payment records needed to hand money out.
+   Ordinary users still see only their own payments. */
+function visRecs(){const u=me();if(!u)return [];if(u.admin||isDep(u))return recs();const k=myId();return recs().filter(r=>r.sid===k||PK(r.by)===k)}
 window.TMC.money={profiles:profiles,perOf:perOf,ppOf:ppOf,salAt:salAt,earned:earned,bal:bal,daysOf:daysOf,perKey:perKey,byPeriod:byPeriod,tot:tot,csvPay:csvPay,csvStaff:csvStaff,recs:recs,visRecs:visRecs,fmt:money,PK:PK,groups:groups};
 let mForm=null,mRep=null,mSel=null,mAddP=false,mDays={},mRotMsg="";
 const perLab=p=>t((PERS.find(x=>x[0]===p)||[0,"mPerM"])[1]);
@@ -878,7 +896,7 @@ function repHTML(per){const L_=recs(),now=perKey(today(),per),cur=tot(L_.filter(
   <table class="mTab rep mPplTab"><thead><tr><th>👤</th><th>📅</th><th>${esc(t("mDueP"))}</th><th>${esc(t("mDue"))}</th><th>🤝</th></tr></thead><tbody>${P.map(p=>{const b=bal(p);return `<tr data-sid="${esc(p.id)}"><td>${esc(p.name)}</td><td>${esc(perLab(perOf(p)))}</td><td class="nm">${b.duePP==null?"—":esc(money(b.duePP))}</td><td class="nm">${b.due==null?"—":esc(money(b.due))}</td><td class="nm">${esc(money(b.owe))}</td></tr>`}).join("")}</tbody><tfoot><tr><td>${esc(t("rpTot"))}</td><td></td><td></td><td class="nm">${esc(money(P.reduce((a,p)=>a+(bal(p).due||0),0)))}</td><td class="nm">${esc(money(P.reduce((a,p)=>a+bal(p).owe,0)))}</td></tr></tfoot></table></div></div>`}
 function recRow(r){const p=prof(r.sid)||{name:r.sname||r.sid},ic={salary:"💵",loan:"🤝",repay:"↩️"}[r.type]||"•";
   return `<div class="urow mRec" data-id="${esc(r.id)}" data-type="${esc(r.type)}"><span class="n">${ic} <b class="mA">${esc(money(r.amt))}</b> · ${esc(p.name)}</span><span class="hint">${esc(r.date)} · ${esc(ppLab(p,r.pp))}${r.type==="repay"?" · "+esc(t(r.rhow==="deduct"?"mDed":"mCashR")):""}${r.type==="loan"?` · <span class="mDue">⏳ ${esc(t("loanDue"))} ${esc(r.due||addMonth(String(r.date||"").slice(0,10)))}</span>`:""}${r.note?" · "+esc(r.note):""} · ${esc(r.by)}</span>${fixBtn("m",r.id,"amt")}${fixBtn("m",r.id,"date")}${fixBtn("m",r.id,"note")}${fixedNote(r)}</div>`}
-function formHTML(u){const P=profiles().filter(p=>p.status!=="Inactive"),sel=mSel||(u.admin?"":myId()),p=prof(sel)||P[0];if(!p)return "";const b=bal(p);
+function formHTML(u){const P=profiles().filter(p=>p.status!=="Inactive"),sel=mSel||(payAll(u)?"":myId()),p=prof(sel)||P[0];if(!p)return "";const b=bal(p);
   const pre=mForm==="salary"&&b.duePP>0?b.duePP:"";
   return `<div class="box" id="mForm" data-type="${esc(mForm)}"><h3>${esc(t({salary:"mSal",loan:"mLoan",repay:"mRep"}[mForm]))}</h3>
    <label>${esc(t("mWho"))}</label><select id="mWhoS">${P.map(x=>`<option value="${esc(x.id)}"${x.id===p.id?" selected":""}>${esc(x.name)}</option>`).join("")}</select>
@@ -891,7 +909,7 @@ function formHTML(u){const P=profiles().filter(p=>p.status!=="Inactive"),sel=mSe
    <label>${esc(t("mNote"))}</label><input id="mNote" autocomplete="off" spellcheck="true" autocapitalize="sentences" data-draft="mNote">
    <p class="err" id="mErr"></p><button type="button" id="mSave">${esc(t("mSave"))}</button><button type="button" class="sec" id="mX">${esc(t("close"))}</button></div>`}
 /* days worked this 2-week period: big − / + per day-rate person; saved as an added "d" record (difference only) */
-function daysHTML(u){const P=profiles().filter(p=>isDay(p)&&p.status!=="Inactive"&&(u.admin||p.id===myId()));if(!P.length||!canKind("d","add"))return "";
+function daysHTML(u){const P=profiles().filter(p=>isDay(p)&&p.status!=="Inactive"&&(payAll(u)||p.id===myId()));if(!P.length||!canKind("d","add"))return "";
   return `<div class="box" id="mDaysBox"><h3>🗓️ ${esc(t("mDays"))}</h3>${P.map(p=>{const pp=ppOf(p),have=daysOf(p.id,pp),v=mDays[p.id]!=null?mDays[p.id]:have,r=num(p.rate);
    return `<div class="mDayRow" data-sid="${esc(p.id)}"><div class="n">${esc(p.name)} <span class="hint">${esc(ppLab(p,pp))}</span></div>
    <div class="mStep"><button type="button" class="sec mDM" data-sid="${esc(p.id)}">−</button><b class="mDV">${v}</b><button type="button" class="sec mDP" data-sid="${esc(p.id)}">+</button></div>
@@ -923,6 +941,7 @@ function workHTML(u){fresh();
   return h}
 /* v9: 💵 Salaries and 🤝 Loans are their own screens (big Home tiles = bottom tabs). */
 function payOk(u){u=u||me();return !!u&&workOk(u)&&(canKind("m","view",u)||canKind("m","add",u)||canKind("d","add",u))}
+function payAll(u){u=u||me();return !!u&&(!!u.admin||isDep(u))}  /* Deputy: full pay/loan list to hand money out; staff add/edit/remove stay Admin */
 /* HELD SAMPLE (not published): 2nd vehicle trips are entered only in TMC Rotation.
    Money pulls a copy (Admin action vehiclePull) into its own data: b{type:"v2t", tid, src:"rotation"} (no cash).
    Admin taps a trip, types the amount (CFA or LYD), presses Done → b{type:"v2", vt, tid, part:"day", amt, cur} cash out.
@@ -960,7 +979,7 @@ function v2FormHTML(u,x){const add=canKind("b","add");
 function v2HTML(u){fresh();const add=canKind("b","add"),adm=!!u.admin,open=v2OpenList(),canL=v2CancelList(),done=v2DoneList(),past=v2Manual();
   const x=v2Open&&v2Imported().find(z=>z.id===v2Open);
   let h=`<div class="box" id="v2Box"><h2>🚐 ${esc(t("veh2"))}</h2>`;
-  if(adm)h+=`<button type="button" id="v2Pull" style="min-height:64px;font-size:20px">${esc(t("v2Pull"))}</button><p class="hint" id="v2PullOut">${esc(v2PullMsg)}</p>`;
+  if(adm||isDep(u))h+=`<button type="button" id="v2Pull" style="min-height:64px;font-size:20px">${esc(t("v2Pull"))}</button><p class="hint" id="v2PullOut">${esc(v2PullMsg)}</p>`;
   h+=`<h3>${esc(t("v2OpenL"))} (${open.length})</h3><div id="v2OpenList">${open.length?open.map(z=>v2ImpRow(z,add)).join(""):`<p class="hint">${esc(t("v2None"))}</p>`}</div>`;
   if(done.length)h+=`<h3>✅ ${esc(t("v2Paid"))} (${done.length})</h3><div id="v2DoneList">${done.map(z=>{const p=v2PayOf(z.id)[0];return `<div class="urow"><span class="n">${esc(String(z.date||"").slice(0,10))} · ${esc(v2RouteLab(z))}</span><b>${p?esc(cmoney(p.amt,p.cur||"XAF")):""}</b></div>`}).join("")}</div>`;
   if(past.length||canL.length){const pr=past.map(r=>({d:String(r.date||"").slice(0,10),h:`<div class="urow"><span class="n">${esc(String(r.date||"").slice(0,10))} · ${esc(r.note||r.det||t("v2DayL"))}</span><b>${esc(cmoney(r.amt,r.cur||"XAF"))}</b></div>`})).concat(canL.map(z=>({d:String(z.date||"").slice(0,10),h:`<div class="urow v2CanRow"><span class="n">${esc(String(z.date||"").slice(0,10))} · ${esc(v2RouteLab(z))}</span><b>${esc(t("v2Cancel"))}</b></div>`})));pr.sort((a,b)=>b.d.localeCompare(a.d));
@@ -969,7 +988,7 @@ function v2HTML(u){fresh();const add=canKind("b","add"),adm=!!u.admin,open=v2Ope
   if(x)h+=v2FormHTML(u,x);
   return h}
 function bindV2(u){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};const ai=$("v2Amt"),ve=$("v2Err");if(ai&&ve)ai.oninput=()=>{ve.style.display="none"};
-  on("v2Pull",()=>{if(!u.admin)return;const o=$("v2PullOut");if(!sUrl()){v2PullMsg=t("ncT");if(o)o.textContent=v2PullMsg;return}v2PullMsg="…";if(o)o.textContent=v2PullMsg;
+  on("v2Pull",()=>{if(!(u.admin||isDep(u)))return;const o=$("v2PullOut");if(!sUrl()){v2PullMsg=t("ncT");if(o)o.textContent=v2PullMsg;return}v2PullMsg="…";if(o)o.textContent=v2PullMsg;
     api({action:"vehiclePull",token:sTok()||undefined,since:0,changes:[]}).then(j=>{const r=j&&j.v2||{};v2PullMsg=j&&j.ok?"✅ "+(r.added||0)+" / "+(r.cancelled||0):(j&&j.error==="rotation_read"?"⚠️ Rotation: "+(j.msg||""):t("noAccess"));syncNow().then(()=>render())}).catch(()=>{v2PullMsg=t("ncT");render()})});
   document.querySelectorAll("#v2OpenList .v2TRow[data-id]").forEach(b=>b.onclick=()=>{v2Open=b.dataset.id;v2Cur="";render()});
   document.querySelectorAll(".v2Cur").forEach(b=>b.onclick=()=>{v2Cur=b.dataset.c||"";document.querySelectorAll(".v2Cur").forEach(x=>x.classList.toggle("on",x===b));const e=$("v2Err");if(e)e.style.display="none"});
@@ -984,7 +1003,7 @@ function bindV2(u){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};const ai=$(
     if(put("b",x.id,d)===false)return;v2Open="";v2Cur="";toast(t("v2Cancel"));render()})}
 window.TMC.money.v2Imported=v2Imported;window.TMC.money.v2Manual=v2Manual;window.TMC.money.v2OpenList=v2OpenList;
 function recBox(u,types){if(!canKind("m","view"))return "";const L_=visRecs().filter(r=>types.indexOf(r.type)>=0),S=mAllRec?L_:L_.slice(0,30);
-  return `<div class="box" id="mListBox"><h3>${esc(t(u.admin?"mList":"mMine"))} (${L_.length})</h3>${S.length?S.map(recRow).join(""):`<p class="hint">${esc(t("mNone"))}</p>`}${S.length<L_.length?`<button type="button" class="sec sm" id="mAllRec">${esc(t("mShowAll"))}</button>`:""}</div>`}
+  return `<div class="box" id="mListBox"><h3>${esc(t(payAll(u)?"mList":"mMine"))} (${L_.length})</h3>${S.length?S.map(recRow).join(""):`<p class="hint">${esc(t("mNone"))}</p>`}${S.length<L_.length?`<button type="button" class="sec sm" id="mAllRec">${esc(t("mShowAll"))}</button>`:""}</div>`}
 /* v11: the month's pay list. Fixed monthly salaries (Excavator driver, Chefs, Military, … = whoever has a fixed amount) and Hausa wages
    (each person's own day rate × days). Names and pay come only from the Sheet records; tap a person = salary form for them. */
 function payListHTML(){const P=profiles().filter(p=>p.status!=="Inactive"),F=P.filter(p=>!isDay(p)),D=P.filter(p=>isDay(p)),d=today();
@@ -998,21 +1017,21 @@ function salPersonHTML(u,p){const b=bal(p),sa=salAt(p,today()),r=num(p.rate);
   return `<div class="box" id="salPS" data-sid="${esc(p.id)}"><h2>${esc(p.name)}</h2><p class="hint">${esc(grpLab(p.group)||"—")} · ${isDay(p)?esc(t("mDayR"))+": "+(r==null?"—":esc(money(r))):esc(t("salMon"))+": "+(sa==null?"—":esc(money(sa)))}</p>
   <div class="mBal" id="salPDue">${esc(t("mDueP"))}: ${b.duePP==null?"—":esc(money(b.duePP))}</div>${b.owe?`<p class="hint">🤝 ${esc(t("mOut"))}: ${esc(money(b.owe))}</p>`:""}
   ${canKind("m","add")?`<div class="tiles one"><button type="button" class="tile" id="salPay"><b>💵</b>${esc(t("salPay"))}</button></div>`:""}
-  <button type="button" class="sec" id="salPEd">${esc(t("salEd"))}</button>
-  ${salRem?`<div class="box" id="salRemBox"><p><b>${esc(t("salRemQ").replace("{n}",p.name))}</b></p><button type="button" class="red" id="salRemY">${esc(t("salRemY"))}</button><button type="button" class="sec" id="salRemN">${esc(t("close"))}</button></div>`:`<button type="button" class="red" id="salRemB">${esc(t("salRem"))}</button>`}</div>`}
+  ${u.admin?`<button type="button" class="sec" id="salPEd">${esc(t("salEd"))}</button>
+  ${salRem?`<div class="box" id="salRemBox"><p><b>${esc(t("salRemQ").replace("{n}",p.name))}</b></p><button type="button" class="red" id="salRemY">${esc(t("salRemY"))}</button><button type="button" class="sec" id="salRemN">${esc(t("close"))}</button></div>`:`<button type="button" class="red" id="salRemB">${esc(t("salRem"))}</button>`}`:""}</div>`}
 function addStHTML(){const G=groups();return `<div class="box" id="mNewP"><h2>${esc(t("salAdd"))}</h2><label>${esc(t("mName"))}</label><input id="mNPName" autocomplete="off" spellcheck="false">
   <label>${esc(t("mGroup"))}</label><select id="mNPGroup"><option value=""></option>${Object.keys(G).map(g=>`<option value="${esc(g)}">${esc(grpLab(g))}</option>`).join("")}</select>
   <label>${esc(t("mPType"))}</label><select id="mNPType"><option value="fixed">${esc(t("salMon"))}</option><option value="day">${esc(t("mDayR"))}</option></select>
   <label>${esc(t("salAmt"))}</label><input id="mNPAmt" inputmode="numeric" autocomplete="off" placeholder="CFA"><p class="err" id="mNPErr"></p><button type="button" id="mNPSave">${esc(t("mSave"))}</button></div>`}
 function salHTML(u){fresh();const mp=prof(myId());let h="";
-  if(!u.admin){if(mp&&canKind("m","view"))h+=balBox(mp,"mBalBox");
+  if(!payAll(u)){if(mp&&canKind("m","view"))h+=balBox(mp,"mBalBox");
     if(canKind("m","add"))h+=`<div class="tiles one"><button type="button" class="tile" id="mSalB"><b>💵</b>${esc(t("mSal").slice(2))}</button></div>`;
     if(mForm==="salary"&&canKind("m","add"))h+=formHTML(u);
     return h+daysHTML(u)+recBox(u,["salary"])}
   if(canKind("m","view"))h+=payListHTML();
-  if(canKind("p","add"))h+=`<div class="tiles one"><button type="button" class="tile" id="mAddStB"><b>➕</b>${esc(t("salAdd").replace(/^➕\s*/,""))}</button></div>`;
-  h+=`<button type="button" class="sec sm" id="salSetB">${esc(t("salSet"))}</button>`;
-  if(mAddP&&canKind("p","add"))h+=addStHTML();
+  if(u.admin&&canKind("p","add"))h+=`<div class="tiles one"><button type="button" class="tile" id="mAddStB"><b>➕</b>${esc(t("salAdd").replace(/^➕\s*/,""))}</button></div>`;
+  if(u.admin)h+=`<button type="button" class="sec sm" id="salSetB">${esc(t("salSet"))}</button>`;
+  if(mAddP&&u.admin&&canKind("p","add"))h+=addStHTML();
   const p=salP&&prof(salP);if(p)h+=salPersonHTML(u,p);
   if(salSet||mSel||mRep||mForm==="salary"){h+=`<div id="salSet">`;
     if(canKind("m","view"))h+=`<div class="box" id="mOweBox">${oweList(profiles())}</div>`;
@@ -1025,8 +1044,8 @@ function salHTML(u){fresh();const mp=prof(myId());let h="";
     h+=staffHTML(u)+recBox(u,["salary"])+`</div>`}
   return h}
 function loanHTML(u){fresh();const mp=prof(myId());let h="";
-  if(!u.admin&&mp&&canKind("m","view"))h+=balBox(mp,"mBalBox");
-  if(u.admin&&canKind("m","view")){const P=profiles(),O=P.map(p=>({p:p,o:bal(p).owe})).filter(x=>x.o!==0);
+  if(!payAll(u)&&mp&&canKind("m","view"))h+=balBox(mp,"mBalBox");
+  if(payAll(u)&&canKind("m","view")){const P=profiles(),O=P.map(p=>({p:p,o:bal(p).owe})).filter(x=>x.o!==0);
     h+=`<div class="box" id="mBalBox"><h2>🤝 ${esc(t("mOut"))}</h2><div class="mBal" id="hOwe">${esc(money(P.reduce((t,p)=>t+bal(p).owe,0)))}</div><div id="mLoanList">${O.length?O.map(x=>`<div class="urow hOwe1" data-sid="${esc(x.p.id)}"><span class="n">${esc(x.p.name)}</span><b class="hLoan">${esc(money(x.o))}</b></div>`).join(""):`<p class="hint">${esc(t("mNone"))}</p>`}</div></div>`}
   if(canKind("m","add"))h+=`<div class="tiles"><button type="button" class="tile" id="mLoanB"><b>🤝</b>${esc(t("mLoan").slice(2))}</button>${u.admin?`<button type="button" class="tile" id="mRepB"><b>↩️</b>${esc(t("mRep").slice(2))}</button>`:""}</div>`;
   if(u.admin&&canKind("p","add"))h+=`<div class="box" id="mLoanAdd">${addPHTML()}</div>`;
@@ -1125,6 +1144,108 @@ function mmClose(id){const m=mmAll()[String(id)];if(!m)return false;const f=(c,l
     const d=hoRet(String(id),m.cc,m.cl,"",{sc:m.sc,sl:m.sl,cc:m.cc,cl:m.cl},m.also||[]);if(d){toast("✅ "+t("mmRightDone").replace("%n",d.trip));syncSoon(100)}return true}
   if(!confirm(t("mmCloseAsk").replace("%c",f(m.cc,m.cl)).replace("%s",f(m.sc,m.sl))))return true;
   fix("b",String(id),"mm",{sent_cfa:m.sc,sent_lyd:m.sl,counted_cfa:m.cc,counted_lyd:m.cl,at:new Date().toISOString(),by:me().name});return false}
+
+/* v1.21.0: main Admin gives cash to a Deputy. That cash is already in Money — never booked again
+   as Cash received, and cash on hand does not change. Amounts are stored on the server record but
+   NEVER shown to the Deputy (server strips them). Deputy has one try to count. Match → handover
+   accepted (give record status matched; totals unchanged). Mismatch → Admin. Make right accepts
+   the counted amounts, keeps both figures, still does not add to cash. Confirm does not close other forms. */
+function gives(){return memo("gives",()=>book().filter(r=>r.type==="give"))}
+function gvMine(u){u=u||me();return gives().filter(r=>r.to===u.id||(r.toName&&NK(r.toName)===NK(u.name)))}
+function gvWaiting(u){return gvMine(u).filter(r=>!r.status||r.status==="wait")}
+function gvMismatch(){return gives().filter(r=>r.status==="mismatch")}
+const gvVal={};let gvBusy="";
+function gvBannerHTML(u){u=u||me();if(!u)return "";
+  let h="";
+  if(isDep(u)&&canKind("b","add"))gvWaiting(u).forEach(r=>{h+=gvCountHTML(r)});
+  if(canFix())gvMismatch().forEach(r=>{h+=gvMMCard(r)});
+  if(isMain(u))gives().filter(r=>r.status==="wait"||!r.status).forEach(r=>{h+=`<div class="box" id="gvWait_${esc(r.id)}"><p class="hint">⏳ ${esc(t("gvWait").replace("%n",r.toName||""))} · ${esc(cmoney(r.amt||0,"XAF"))}${(r.amtL||0)?" · "+esc(cmoney(r.amtL,"LYD")):""}</p></div>`});
+  return h}
+function gvCountHTML(r){const id=String(r.id),v=gvVal[id]||{};
+  return `<div class="mGV" data-id="${esc(id)}" id="gvCount_${esc(id)}">
+  <div class="mGVT">🤲 ${esc(t("gvCount"))}</div>
+  <p class="hint">${esc(t("gvFrom").replace("%n",r.fromName||r.from||t("admin")))}</p>
+  <label style="display:block;font-weight:bold">${esc(t("bcCfa"))}<input class="mGVc" data-id="${esc(id)}" type="text" inputmode="decimal" autocomplete="off" value="${esc(v.c||"")}" style="width:100%;box-sizing:border-box;min-height:56px;font-size:1.4em"></label>
+  <label style="display:block;font-weight:bold;margin-top:6px">${esc(t("bcLyd"))}<input class="mGVl" data-id="${esc(id)}" type="text" inputmode="decimal" autocomplete="off" value="${esc(v.l||"")}" style="width:100%;box-sizing:border-box;min-height:56px;font-size:1.4em"></label>
+  <button type="button" class="mGVok" data-id="${esc(id)}" style="width:100%;min-height:60px;font-size:1.3em;margin-top:10px">${esc(t("bcConfirm"))}</button></div>`}
+function gvMMCard(r){const f=(c,l)=>money(c)+(l?" + "+l+" LYD":"");
+  const sc=num(r.amt)||0,sl=num(r.amtL)||0,cc=num(r.cc)||0,cl=num(r.cl)||0;
+  return `<div class="mGMM" data-id="${esc(r.id)}" id="gvMM_${esc(r.id)}"><b style="color:#c00">⚠️ ${esc(t("gvMM"))}</b><br>${esc(t("gvSent"))}: <b>${esc(f(sc,sl))}</b><br>${esc(t("bcCounted"))}: <b>${esc(f(cc,cl))}</b>
+  ${canFix()?`<button type="button" class="red mGRight" data-id="${esc(r.id)}" style="width:100%;min-height:56px;margin-top:8px">${esc(t("gvRight"))}</button>`:""}</div>`}
+function gvBookIn(id,cfa,lyd,mm,by,fromName,up){
+  if(!canKind("b","add"))return null;
+  const c=Math.max(0,Math.round(num(cfa)||0)),l=Math.max(0,Math.round((num(lyd)||0)*1000)/1000);
+  if(!(c>0)&&!(l>0)&&!mm)return [];
+  up=String(up||"");const dt=/^\d{4}-\d{2}-\d{2}/.test(up)?up.slice(0,10):today();
+  const who=fromName||t("admin"),note=mm?t("gvRightN").replace("%s",money(mm.sc)+(mm.sl?" + "+mm.sl+" LYD":"")).replace("%c",money(mm.cc)+(mm.cl?" + "+mm.cl+" LYD":"")):t("gvInN").replace("%n",who);
+  const base={type:"in",how:"cash",who:who,date:dt,give:String(id),by:by||me().name,at:up||new Date().toISOString(),note:note};
+  const rows=[];if(c>0||!(l>0))rows.push(Object.assign({},base,{id:"gi"+id,amt:c,cur:"XAF"}));if(l>0)rows.push(Object.assign({},base,{id:rows.length?"giL"+id:"gi"+id,amt:l,cur:"LYD"}));
+  if(mm)rows.forEach(r=>r.mm=mm);
+  for(const r of rows)if(put("b",r.id,r)===false)return null;
+  fresh();return rows}
+function renderKeepForms(after){
+  const snap={};document.querySelectorAll("#view input,#view select,#view textarea").forEach(el=>{
+    if(el.classList.contains("mGVc")||el.classList.contains("mGVl"))return;
+    const k=el.id||(el.className+"@"+(el.dataset.id||"")+"@"+(el.dataset.f||""));
+    snap[k]={v:el.value,c:el.checked,id:el.id,cls:el.className,did:el.dataset.id,df:el.dataset.f};
+  });
+  const dirty=formDirty,sticky=NAV.sticky,bF=bForm,mF=mForm,sP=salP;
+  after();
+  if(bF!=null)bForm=bF;if(mF!=null)mForm=mF;salP=sP;
+  render();
+  bForm=bF;mForm=mF;salP=sP;
+  formDirty=dirty;NAV.sticky=sticky;NAV.saved=0;
+  document.querySelectorAll("#view input,#view select,#view textarea").forEach(el=>{
+    if(el.classList.contains("mGVc")||el.classList.contains("mGVl"))return;
+    const k=el.id||(el.className+"@"+(el.dataset.id||"")+"@"+(el.dataset.f||""));
+    const hit=snap[k]||(el.id&&Object.keys(snap).map(x=>snap[x]).find(x=>x.id&&x.id===el.id))||null;
+    if(hit){el.value=hit.v;if(el.type==="checkbox")el.checked=hit.c}
+  });
+}
+function gvSetLocal(id,patch){const rec=R["b:"+id];if(!rec||!rec.data)return;rec.data=Object.assign({},rec.data,patch);fresh()}
+function gvConfirm(id){if(gvBusy)return;
+  const box=document.querySelector('.mGV[data-id="'+String(id).replace(/"/g,"")+'"]');
+  const cEl=box&&box.querySelector(".mGVc"),lEl=box&&box.querySelector(".mGVl"),v=gvVal[id]||{};
+  const c=String((cEl&&cEl.value!=null?cEl.value:v.c)||"").trim(),l=String((lEl&&lEl.value!=null?lEl.value:v.l)||"").trim();
+  const nc=c===""?0:num(c),nl=l===""?0:num(l);if(nc==null||nl==null||nc<0||nl<0||(c===""&&l==="")){toast(t("mBad"));return}
+  if(!navigator.onLine||!syncOn()||!sTok()){toast(t("bcNeed"));return}
+  gvBusy=id;api({action:"countGive",token:sTok(),id:id,counted_cfa:nc,counted_lyd:nl}).then(j=>{gvBusy="";
+    if(!j||!j.ok||j.match==null){if(j&&(j.error==="closed"||j.error==="not_pending"||j.error==="not_found"||j.error==="not_yours")){delete gvVal[id];gvSetLocal(id,{status:j.status||"closed"});syncSoon(100);renderKeepForms(()=>{});return}toast(t("bcNeed"));return}
+    delete gvVal[id];
+    if(j.match){gvSetLocal(id,{status:"matched",cc:nc,cl:nl});toast(t("gvOk"));syncSoon(100);renderKeepForms(()=>{});return}
+    gvSetLocal(id,{status:"mismatch",cc:nc,cl:nl});toast("⚠️ "+t("gvMM"));syncSoon(100);renderKeepForms(()=>{});
+  },()=>{gvBusy="";toast(t("bcNeed"))})}
+function gvMakeRight(id){const r=gives().find(x=>String(x.id)===String(id));if(!r||r.status!=="mismatch"||!canFix())return;
+  const mm={sc:num(r.amt)||0,sl:num(r.amtL)||0,cc:num(r.cc)||0,cl:num(r.cl)||0};
+  const f=(c,l)=>money(c)+(l?" + "+l+" LYD":"");
+  if(!confirm(t("gvRightAsk").replace("%c",f(mm.cc,mm.cl)).replace("%s",f(mm.sc,mm.sl))))return;
+  const d=Object.assign({},R["b:"+id]&&R["b:"+id].data||r,{status:"done",mm:mm,amt:r.amt,amtL:r.amtL,cc:r.cc,cl:r.cl,note:t("gvRightN").replace("%s",f(mm.sc,mm.sl)).replace("%c",f(mm.cc,mm.cl))});
+  if(put("b",id,d)===false)return;
+  toast("✅ "+t("gvRightDone"));syncSoon(100);render()}
+function giveHTML(u){fresh();if(!isMain(u))return "";
+  const D=users().filter(isDep);
+  const d0=formDraftGet("giveCash")||{};
+  return `<div class="box" id="giveBox" data-form="giveCash"><h2>🤲 ${esc(t("give"))}</h2>
+  <p class="hint">${esc(t("giveH"))}</p>
+  ${D.length?`<label>${esc(t("giveWho"))}</label><select id="gvWho" data-f="who">${D.map(x=>`<option value="${esc(x.id)}"${String(d0.who||"")===x.id?" selected":""}>${esc(x.name)}</option>`).join("")}</select>
+  <div class="mDual"><div><label>${esc(t("amtCfa"))}</label><input id="gvAmt" data-f="cfa" inputmode="numeric" autocomplete="off" value="${esc(d0.cfa||"")}"></div>
+  <div><label>${esc(t("amtLyd"))}</label><input id="gvAmtL" data-f="lyd" inputmode="numeric" autocomplete="off" value="${esc(d0.lyd||"")}"></div></div>
+  <p class="err" id="gvErr"></p><button type="button" id="gvSave" class="mGiveB">${esc(t("mSave"))}</button>`:`<p class="hint">${esc(t("giveNone"))}</p>`}</div>`}
+function gvBind(u){
+  document.querySelectorAll(".mGVc,.mGVl").forEach(e=>e.oninput=()=>{const id=e.dataset.id,v=gvVal[id]=gvVal[id]||{};v[e.classList.contains("mGVc")?"c":"l"]=e.value});
+  document.querySelectorAll(".mGVok").forEach(b=>b.onclick=()=>gvConfirm(b.dataset.id));
+  document.querySelectorAll(".mGRight").forEach(b=>b.onclick=()=>gvMakeRight(b.dataset.id));
+  if(tab==="give"&&isMain(u)){formDraftBind("giveCash");
+    const sv=$("gvSave");if(sv)sv.onclick=()=>{if(!isMain(u))return;const e=$("gvErr"),who=$("gvWho")&&$("gvWho").value,dep=users().find(x=>x.id===who&&isDep(x));
+      const a=num(($("gvAmt")||{}).value),aL=num(($("gvAmtL")||{}).value);
+      if(!dep){if(e){e.textContent=t("giveNone");e.style.display="block"}return}
+      if(!(a>0)&&!(aL>0)){if(e){e.textContent=t("mBad");e.style.display="block"}return}
+      const id="g"+Date.now()+Math.random().toString(36).slice(2,5);
+      const d={id:id,type:"give",status:"wait",to:dep.id,toName:dep.name,from:u.id,fromName:u.name,amt:a||0,amtL:aL||0,date:today(),by:u.name,at:new Date().toISOString()};
+      if(put("b",id,d)===false)return;formDraftClear("giveCash");toast(t("giveSaved").replace("%n",dep.name));afterSave(true)}}
+}
+window.TMC.money.gives=gives;window.TMC.money.gvBookIn=gvBookIn;window.TMC.money.payAll=payAll;window.TMC.appLabel=appLabel;
+
 function nextTrip(){const n=allM("b").filter(r=>r.type==="trip").map(r=>parseInt(String(r.trip).replace(/\D/g,""),10)||0);return "T-"+String((n.length?Math.max.apply(null,n):0)+1).padStart(3,"0")}
 /* MONTHLY CASH BOOK per currency (never mixed). Month = YYYY-MM of the record date.
    received = cash in (+ loan repaid in cash, CFA);  spent = given to trips − change returned (+ salary and loans paid, CFA).
@@ -1177,7 +1298,7 @@ const FEE_PCT=10,feeOf=a=>Math.round((num(a)||0)*FEE_PCT/100);window.TMC.money.f
 function cashRepHTML(){return usedCC().map(cu=>{const M=Object.values(months(cu)).sort((x,y)=>y.k.localeCompare(x.k));if(!M.length)return "";const c=x=>esc(cmoney(x,cu)),T=M.reduce((a,x)=>({rec:a.rec+x.rec,spent:a.spent+x.spent,adj:a.adj+(x.adj||0)+(x.sf||0)}),{rec:0,spent:0,adj:0});
   return `<div class="repH mCashRepH">📊 ${esc(t("mCB"))} (${esc(cu)})</div><div class="repWrap"><table class="rep mCashRep" data-cur="${esc(cu)}"><thead><tr><th>📅</th><th class="nm">⬇️</th><th class="nm">🛒</th><th class="nm">=</th></tr></thead><tbody>${M.slice(0,24).map(x=>`<tr><td>${esc(x.k)}</td><td class="nm">${c(x.rec)}</td><td class="nm">${c(x.spent)}</td><td class="nm">${c(x.rec-x.spent+(x.adj||0)+(x.sf||0))}</td></tr>`).join("")}</tbody><tfoot><tr><td>${esc(t("rpTot"))}</td><td class="nm">${c(T.rec)}</td><td class="nm">${c(T.spent)}</td><td class="nm">${c(T.rec-T.spent+T.adj)}</td></tr></tfoot></table></div>`}).join("")}
 function bookHTML(u){if(!canKind("b","view")&&!canKind("b","add"))return "";let h=cashBox("mCashBox");
-  if(canKind("b","add")){h+=`<div class="tiles"><button type="button" class="tile" id="bInB"><b>⬇️</b>${esc(t("mCIn").slice(3))}</button><button type="button" class="tile" id="bTripB"><b>🛒</b>${esc(t("mTrip").slice(3))}</button><button type="button" class="tile" id="bRetB"><b>↩️</b>${esc(t("mRet").slice(3))}</button></div>${isMain(u)?`<button type="button" class="sec" id="bAdjB">${esc(t("mAdj"))}</button><button type="button" class="sec" id="bLdB">${esc(t("ldOut"))}</button>`:""}`;
+  if(canKind("b","add")){h+=`<div class="tiles"><button type="button" class="tile" id="bInB"><b>⬇️</b>${esc(t("mCIn").slice(3))}</button><button type="button" class="tile" id="bTripB"><b>🛒</b>${esc(t("mTrip").slice(3))}</button><button type="button" class="tile" id="bRetB"><b>↩️</b>${esc(t("mRet").slice(3))}</button></div>${isMain(u)?`<div class="tiles one"><button type="button" class="tile" id="bGiveB"><b>🤲</b>${esc(t("give"))}</button></div><button type="button" class="sec" id="bAdjB">${esc(t("mAdj"))}</button><button type="button" class="sec" id="bLdB">${esc(t("ldOut"))}</button>`:""}`;
    if(bForm&&bForm!=="v2"&&bForm!=="ld")h+=bFormHTML(u)}
   if(canKind("b","view")){const cr=cashRepHTML();if(cr)h+=`<div class="box" id="bCashRep">${cr}</div>`;h+=`<div class="box" id="bAllTrips">${tripList(false)}</div>`}
   return h}
@@ -1197,7 +1318,7 @@ function bFormHTML(u){const OT=openTrips(),dual=bForm==="trip"||bForm==="ret";
     ${bForm!=="adj"&&bForm!=="trip"?`<label>🧾</label>${photoHTML("bPh")}<img id="bPhImg" class="phPrev" alt="" style="display:none;max-width:100%">`:""}
     <p class="err" id="bErr"></p><button type="button" id="bSave">${esc(t("mSave"))}</button><button type="button" class="sec" id="bX">${esc(t("close"))}</button></div>`}
 function bindBook(u){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
-  on("bInB",()=>{bForm="in";bHow="cash";render()});on("bTripB",()=>{bForm="trip";shopLast="";rateFetch();render()});on("bRetB",()=>{bForm="ret";shopLast="";render()});
+  on("bInB",()=>{bForm="in";bHow="cash";render()});on("bTripB",()=>{bForm="trip";shopLast="";rateFetch();render()});on("bRetB",()=>{bForm="ret";shopLast="";render()});on("bGiveB",()=>{if(!isMain(u))return;tab="give";render();scrollTo(0,0)});
   const feeUp=()=>{const fv=$("bFeeV"),ba=$("bAmt"),bc=$("bCur");if(fv&&ba)fv.textContent=cmoney(feeOf(ba.value),bc?bc.value:"XAF")};{const ba=$("bAmt"),bc=$("bCur");if(ba&&bForm==="in"){ba.addEventListener("input",feeUp);if(bc)bc.addEventListener("change",feeUp)}}
   document.querySelectorAll(".bHow").forEach(b=>b.onclick=()=>{bHow=b.dataset.h==="transfer"?"transfer":"cash";document.querySelectorAll(".bHow").forEach(x=>x.classList.toggle("on",x===b));$("bInCash").style.display=bHow==="cash"?"":"none";$("bInTr").style.display=bHow==="transfer"?"":"none";feeUp()});
   bindFund(u);bindLd(u);on("bAdjB",()=>{if(isMain(u)){bForm="adj";bSign=1;render()}});on("bLdB",()=>{if(isMain(u)){tab="ldout";ldHow="spent";render();scrollTo(0,0)}});
@@ -1221,7 +1342,7 @@ function bindBook(u){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
     if(bForm==="ret"&&tab==="shop")d.close=1;
     if(bForm==="adj"){if(!isMain(u))return;if(!d.note){e.textContent=t("mWhyBad");e.style.display="block";return}d.amt=bSign*a}
     if(put("b",id,d)===false)return;if(fee)put("b",fee.id,fee);if(d.close)shopLast=d.trip;bForm=null;bPhoto="";render()});
-  document.querySelectorAll(".mTClose").forEach(b=>b.onclick=()=>{if(!mmClose(b.dataset.id))fix("b",b.dataset.id,"closed",1);render()});bcBind()}
+  document.querySelectorAll(".mTClose").forEach(b=>b.onclick=()=>{if(!mmClose(b.dataset.id))fix("b",b.dataset.id,"closed",1);render()});bcBind();gvBind(u)}
 /* v11: 🛒 SHOPPING (Home tile). Same Money-only trip records as the Money tab (no link to the Purchases app's data):
    Send to Purchases = b{type:"trip"} cash out, open;  Return = b{type:"ret", close:1} change back → trip closed, spent shown. */
 function shopHTML(u){fresh();const O=openTrips();let h=`<div class="box" id="shopBox"><h2>🛒 ${esc(t("shop"))}</h2><div class="tiles one"><button type="button" class="tile" id="bTripB"><b>🛒</b>${esc(t("shopSend"))}</button><button type="button" class="tile" id="bRetB"><b>↩️</b>${esc(t("shopRet"))}</button></div></div>`;
@@ -1415,7 +1536,7 @@ function bindWork(u){
 }
 /* ==================== APP FEATURES END ==================== */
 function canHTML(u){
-  if(isDep(u))return `<div class="box depBox" id="canBox"><h2>✅ ${esc(t("can"))}</h2><p><b>🎖️ ${esc(t("depT"))}</b></p><p class="hint">${esc(t("depH"))}</p></div>`;
+  if(isDep(u))return `<div class="box depBox" id="canBox"><h2>✅ ${esc(t("can"))}</h2><p><b>🎖️ ${esc(t("depT"))}</b></p><p class="hint">${esc(t("depH"))}</p><p class="hint">${esc(t("depCashH"))}</p></div>`;
   if(u.admin)return `<div class="box"><h2>✅ ${esc(t("can"))}</h2><p><b>${esc(t("canAll"))}</b></p></div>`;
   return `<div class="box" id="canBox"><h2>✅ ${esc(t("can"))}</h2><p class="hint">${esc(t("canH"))}</p>${(C.PERMS||[]).map(p=>`<div class="canR ${can(p.id,u)?"yes":"no"}" data-cp="${esc(p.id)}"><span class="ci">${can(p.id,u)?"✅":"⬜"}</span><span>${esc(p.icon)} ${esc(permLab(p))}</span></div>`).join("")}<p class="hint">${esc(t("canAdm"))}</p></div>`;
 }
@@ -1477,7 +1598,7 @@ function syncHTML(u){
 function settingsHTML(u){
   return `<div class="box"><h3>🌐 ${esc(t("lang"))}</h3>${langBtns()}</div>
   <div class="box" id="syncBox"><button type="button" id="hOpenSync">🔄 ${esc(t("sync"))}</button></div>
-  <div class="box"><h3>ℹ️ ${esc(t("ver"))} ${C.VER}</h3><button type="button" class="sec" id="uChk">${esc(t("updChk"))}</button><p class="hint" id="uMsg"></p></div>
+  <div class="box"><h3>ℹ️ ${esc(t("ver"))} ${esc(appLabel())}</h3><button type="button" class="sec" id="uChk">${esc(t("updChk"))}</button><p class="hint" id="uMsg"></p></div>
   <div class="box" id="shareBox"><button type="button" id="hShare">📤 ${esc(t("share"))}</button></div>
   <div class="box">${insHTML()}<button type="button" class="sec loBand" id="sOut">${esc(t("logout"))}</button><button type="button" class="sec" id="sWipe">${esc(t("wipe"))}</button></div>`;
 }
@@ -1490,7 +1611,7 @@ function bindMain(u){
   on("sSave",()=>{relogNo=0;L.set("syurl",$("sUrl").value.trim());L.set("sycode",$("sCode").value.trim());L.del("since");syncNow().then(render)});
   on("uChk",()=>checkUpdate(true));
   on("sOut",logout);on("hOut",logout);on("sWipe",wipe);
-  if(["home","work","tSal","tLoan","veh2","sfund","ldout","shop"].indexOf(tab)>=0)bindWork(u);if(tab==="reports")bindRep(u);if(tab==="users")bindUsers();
+  if(["home","work","tSal","tLoan","veh2","sfund","ldout","shop","give"].indexOf(tab)>=0)bindWork(u);else gvBind(u);if(tab==="reports")bindRep(u);if(tab==="users")bindUsers();
   draftBind(u);
 }
 async function logout(){
@@ -1512,6 +1633,22 @@ async function wipeThisApp(){
   try{const rg=await navigator.serviceWorker.getRegistration("./");if(rg&&new URL(rg.scope).href===new URL("./",location.href).href)await rg.unregister()}catch(e){}
 }
 window.TMC.wipeThisApp=wipeThisApp;
+
+
+/* VER 16 FORM DRAFTS (TB-17, Money v1.21.0): a half-done form is kept per user and reopens where it was left.
+   Confirming a reading does not close or clear it. A successful Save (afterSave(true)) closes it and clears the draft.
+   Storage key = APP_ID + "form_" + name-key + "_" + formId (L already prefixes APP_ID_). Never mix apps on one phone. */
+let formOpen=null;
+function formDraftKey(formId,u){u=u||me();return u?"form_"+NK(u.name)+"_"+formId:null}
+function formDraftGet(formId,u){const k=formDraftKey(formId,u);return k?L.j(k,null):null}
+function formDraftSet(formId,data,u){const k=formDraftKey(formId,u);if(!k)return false;if(data&&typeof data==="object")L.sj(k,data);else L.del(k);return true}
+function formDraftClear(formId,u){const k=formDraftKey(formId,u);if(k)L.del(k)}
+function formDraftCollect(formId,root){const d=Object.assign({},formDraftGet(formId)||{});(root||document).querySelectorAll("[data-f]").forEach(el=>{if(el.type==="checkbox")d[el.dataset.f]=!!el.checked;else d[el.dataset.f]=el.value});return d}
+function formDraftBind(formId,root){root=root||document.querySelector("[data-form='"+formId+"']")||document;const d=formDraftGet(formId);
+  if(d)root.querySelectorAll("[data-f]").forEach(el=>{if(!(el.dataset.f in d))return;if(el.type==="checkbox")el.checked=!!d[el.dataset.f];else if(!el.value)el.value=d[el.dataset.f]==null?"":String(d[el.dataset.f])});
+  const save=()=>formDraftSet(formId,formDraftCollect(formId,root));root.querySelectorAll("[data-f]").forEach(el=>{el.addEventListener("input",save);el.addEventListener("change",save)});return d}
+function confirmReading(formId,field){const root=document.querySelector("[data-form='"+formId+"']");const d=formDraftCollect(formId,root||document);if(field&&root){const el=root.querySelector("[data-f='"+field+"']");if(el)d[field]=el.type==="checkbox"?!!el.checked:el.value}d.confirmed=1;formDraftSet(formId,d);return d}
+Object.assign(window.TMC,{formDraftKey:formDraftKey,formDraftGet:formDraftGet,formDraftSet:formDraftSet,formDraftClear:formDraftClear,formDraftCollect:formDraftCollect,formDraftBind:formDraftBind,confirmReading:confirmReading,formOpen:()=>formOpen});
 
 /* ---------------- Drafts ---------------- */
 const dKey=(u,k)=>"draft_"+NK(u.name)+"_"+k;
@@ -1681,7 +1818,16 @@ function navAfter(){
   else{V.insertAdjacentHTML("afterbegin",`<button type="button" class="navBack" id="navBack">${esc(t("navBack"))}</button>`);$("navBack").onclick=navGoBack}
 }
 /* typing stays "unsaved" across redraws of the SAME screen (e.g. a pick that redraws the form) until a save or a screen change */
-{const r0=render;render=function(){const was=formDirty,k0=NAV.last;r0.apply(this,arguments);subStrip();if(me()&&navKey()!==NAV.last)scrollTo(0,0);navAfter();if(NAV.last!==k0||NAV.saved)NAV.sticky=0;else if(was)NAV.sticky=1;NAV.saved=0};window.TMC.render=render}
+function gvMount(){const u=me(),V=$("view");if(!u||!V)return;
+  if(V.querySelector(".mGV,.mGMM,[id^='gvWait_']")){gvBind(u);return}
+  const h=gvBannerHTML(u);if(!h)return;
+  const back=V.querySelector(":scope > .navBack");
+  if(back)back.insertAdjacentHTML("afterend",h);else V.insertAdjacentHTML("afterbegin",h);
+  gvBind(u)}
+/* v1.21.0: when a cash form is open, subStrip() leaves only #bForm, which would hide
+   the Deputy count card. Re-insert the banner after that so Confirm can run without
+   closing the open form. */
+{const r0=render;render=function(){const was=formDirty,k0=NAV.last;r0.apply(this,arguments);subStrip();if(me()&&navKey()!==NAV.last)scrollTo(0,0);navAfter();gvMount();if(NAV.last!==k0||NAV.saved)NAV.sticky=0;else if(was)NAV.sticky=1;NAV.saved=0};window.TMC.render=render}
 {const p0=put;put=function(){NAV.sticky=0;NAV.saved=1;return p0.apply(this,arguments)}}
 {const m0=remove;remove=function(){NAV.sticky=0;NAV.saved=1;return m0.apply(this,arguments)}}
 /* VER 12 SAVE-CLOSE (Johan, 5 Nov 2026): after a SUCCESSFUL Save, close the form and
@@ -1689,7 +1835,7 @@ function navAfter(){
    what was typed. Offline saves that are queued on the phone (put wrote + dirty) count as
    success. Apps: after put(...)!==false call TMC.afterSave(true) instead of render(); on
    validation fail just return (stay). Do not auto-go-back from put itself — only form Saves. */
-function afterSave(ok){if(ok===false)return false;navClear();NAV.saved=1;navGoBack();return true}
+function afterSave(ok){if(ok===false)return false;document.querySelectorAll("[data-form]").forEach(el=>{if(el.dataset.form)formDraftClear(el.dataset.form)});navClear();NAV.saved=1;navGoBack();return true}
 window.TMC.nav=NAV;window.TMC.navBack=navGoBack;window.TMC.navDirty=navDirty;window.TMC.afterSave=afterSave;
 /* VER 10 BACK END + VER 12 SAVE-CLOSE */
 render();
