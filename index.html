@@ -23,8 +23,8 @@
  "APP_ID": "tmcmoney",
  "NAME": "TMC Money",
  "SHORT": "TMC Money",
- "VER": 21,
- "VERSION": "1.21.0",
+ "VER": 22,
+ "VERSION": "1.22.0",
  "REPORT_COLOR": "#1B7F3B",
  "COLOR": "#15803d",
  "COLOR_DARK": "#14532d",
@@ -445,7 +445,7 @@ Object.assign(window.TMC,{isDep:isDep,canApproveUsers:canApproveUsers,setDeputy:
 /* VER 9 = base VER 6 ADMIN FIX RULE (phone): role + token decide, never the team code alone. Admin with a token = fix, even if a team code is saved.
    A team-code phone with no token counts as staff (the server refuses its fixes). See tmc-base tests/admin_fix_test_spec.md. */
 function canFix(){const m=me();if(!(m&&m.admin))return false;return !!(sTok()||!sCode())}
-function put(kind,id,data){if(updLock){toast(t("updGo"));return false}const k=kind+":"+id;if(kind==="u"&&R[k]&&!R[k].del&&isMain(R[k].data)&&!mainKept(data)){toast(t("dscMain"));return false}if(kind==="u"&&!depUOk(k,data)){toast(t("depNo"));return false}/* VER 16 */if(kind!=="u"&&R[k]&&!R[k].del&&!canFix()&&!depApOk(kind,R[k].data,data)){alert(t("fixOnly"));return false}if(kind!=="u"&&!R[k]&&!canKind(kind,"add")){alert(t("noAccess"));return false}const u=Math.max(Date.now(),R[k]?R[k].u+1:0);R[k]={kind:kind,id:String(id),u:u,del:0,data:data};dirty[k]=1;saveR();syncSoon();return true}
+function put(kind,id,data){if(updLock){toast(t("updGo"));return false}const k=kind+":"+id;if(kind==="u"&&R[k]&&!R[k].del&&isMain(R[k].data)&&!mainKept(data)){toast(t("dscMain"));return false}if(kind==="u"&&!depUOk(k,data)){toast(t("depNo"));return false}/* VER 16 */if(kind!=="u"&&R[k]&&!R[k].del&&!canFix()&&!depApOk(kind,R[k].data,data)){alert(t("fixOnly"));return false}if(kind!=="u"&&!R[k]&&!canKind(kind,"add")){alert(t("noAccess"));return false}if((kind==="b"||kind==="m")&&data&&typeof data==="object"&&!data.holder&&data.type!=="give"&&(!R[k]||R[k].del)&&me()&&(isMain(me())||isDep(me())))data=Object.assign({},data,{holder:potNK(me())});const u=Math.max(Date.now(),R[k]?R[k].u+1:0);R[k]={kind:kind,id:String(id),u:u,del:0,data:data};dirty[k]=1;saveR();syncSoon();return true}
 function remove(kind,id){if(updLock){toast(t("updGo"));return false}const k=kind+":"+id;if(kind==="u")return false;if(kind!=="u"&&!canFix()){alert(t("fixOnly"));return false}const u=Math.max(Date.now(),R[k]?R[k].u+1:0);R[k]={kind:kind,id:String(id),u:u,del:1,data:null};dirty[k]=1;saveR();syncSoon();return true}
 /* fix(): Admin changes one field; old value, Admin name and time are kept in data._fix (audit column) and the server "Fix log" tab. */
 function fix(kind,id,field,val){if(!canFix())return false;const k=kind+":"+id,r=R[k];if(!r||r.del)return false;const d=Object.assign({},r.data),old=d[field];if(String(old)===String(val))return true;
@@ -689,8 +689,8 @@ function viewHTML(u){
   if(tab==="reports")return _gv+repScreenHTML(u);
   const np=users().filter(x=>x.status==="pending").length;
   return `<div class="box hhero" id="hHero"><img src="icons/icon-192.png" alt="" width="64" height="64"><div><h2>${esc(C.NAME)}</h2><div id="hDate">${esc(new Date().toLocaleDateString(dLoc(),{weekday:"long",day:"numeric",month:"long",year:"numeric"}))}</div><div class="hhi" id="hHello">👋 ${esc(t("hello"))}, ${esc(u.name)}</div></div></div><button type="button" class="sec loBand" id="hOut">${esc(t("logout"))}</button>
-  ${_gv}
-  <div id="hGrid">${(()=>{const tb=tabsOf(u).map(x=>x[0]),tl=([k,ic,n])=>`<button type="button" class="tile" data-tab="${k}"${k==="can"?' id="hCan"':""}><b>${ic}</b>${esc(t(k))}${n?` (${n})`:""}</button>`;return homeTiles(u).map(x=>tb.includes(x[0])?`<div class="tiles">${tl(x)}</div>`:tl(x)).join("")})()}</div>${homeMoney(u)}`;
+  ${homeMoney(u)}${_gv}
+  <div id="hGrid">${(()=>{const tb=tabsOf(u).map(x=>x[0]),tl=([k,ic,n])=>`<button type="button" class="tile" data-tab="${k}"${k==="can"?' id="hCan"':""}><b>${ic}</b>${esc(t(k))}${n?` (${n})`:""}</button>`;return homeTiles(u).map(x=>tb.includes(x[0])?`<div class="tiles">${tl(x)}</div>`:tl(x)).join("")})()}</div>`;
 }
 /* ---- PHOTO: every photo field = 2 big buttons (camera OR phone gallery), same handler ----
    photoHTML(id) -> HTML; bindPhoto(id, cb) -> cb(dataUrl) after resize/compress (max 1280px, JPEG 0.7). */
@@ -792,10 +792,10 @@ const MT2={
 Object.keys(MT2).forEach(l=>Object.assign(T[l],MT2[l]));
 Object.assign(T.en,{v2Day:"Amount paid to the driver today",v2DayL:"Day",v2Saved:"Saved ✅",v2DescL:"Trip description",v2Pull:"🔄 Pull trips",v2None:"No trips yet",v2DoneB:"✅ Done",v2Cancel:"Cancelled",v2CancelB:"⛔ Cancelled",v2CurNeed:"Tap CFA or LYD",v2Past:"Earlier",v2OpenL:"Trips"});Object.assign(T.fr,{v2Day:"Montant payé au chauffeur aujourd'hui",v2DayL:"Jour",v2Saved:"Enregistré ✅",v2DescL:"Description du trajet",v2Pull:"🔄 Importer",v2None:"Aucun trajet",v2DoneB:"✅ Terminé",v2Cancel:"Annulé",v2CancelB:"⛔ Annulé",v2CurNeed:"Touchez CFA ou LYD",v2Past:"Plus tôt",v2OpenL:"Trajets"});Object.assign(T.ar,{v2Day:"المبلغ المدفوع للسائق اليوم",v2DayL:"يوم",v2Saved:"تم الحفظ ✅",v2DescL:"وصف الرحلة",v2Pull:"🔄 جلب الرحلات",v2None:"لا رحلات بعد",v2DoneB:"✅ تم",v2Cancel:"ملغى",v2CancelB:"⛔ ملغى",v2CurNeed:"اضغط CFA أو LYD",v2Past:"سابق",v2OpenL:"الرحلات"});
 
-Object.assign(T.en,{give:"Give cash to Deputy",giveH:"Type the CFA and/or Dinar you handed over. This cash is already in Money. It is not added again. The Deputy must count it first.",giveWho:"Deputy",giveNone:"Make a Deputy Admin first (Users).",giveSaved:"Waiting for %n to count the cash.",gvCount:"Count cash from Admin",gvFrom:"From %n",gvWait:"Waiting for %n to count",gvOk:"Counted and accepted. The cash total stays the same.",gvMM:"The count does not match. The Admin will make it right.",gvSent:"Given",gvRight:"✅ Make right: accept the count",gvRightAsk:"Accept the Deputy's count: %c\n(You gave %s)\nBoth amounts stay written. The cash total stays the same.",gvRightDone:"Count accepted. Both amounts are kept. The cash total stays the same.",gvInN:"Handover from Admin / %n",gvRightN:"Handover from Admin. Given %s, counted %c.",depCashH:"You may record Cash received (including from head office), count cash the Admin gives you, and hand cash out to Purchases, salaries, loans and the 2nd vehicle. Fix balance, Move Dinar, the Specialist Fund, making a Deputy, ticks and the sync link stay with the main Admin."});
-Object.assign(T.fr,{give:"Donner l'argent à l'adjoint",giveH:"Tapez le CFA et/ou le Dinar que vous avez remis. Cet argent est déjà dans Money. Il n'est pas ajouté une seconde fois. L'adjoint doit d'abord le compter.",giveWho:"Adjoint",giveNone:"Nommez d'abord un Admin adjoint (Personnes).",giveSaved:"En attente que %n compte l'argent.",gvCount:"Compter l'argent de l'Admin",gvFrom:"De %n",gvWait:"En attente que %n compte",gvOk:"Compté et accepté. Le total de la caisse ne change pas.",gvMM:"Le compte ne correspond pas. L'Admin va le régler.",gvSent:"Remis",gvRight:"✅ Corriger : accepter le compte",gvRightAsk:"Accepter le compte de l'adjoint : %c\n(Vous avez donné %s)\nLes deux montants restent écrits. Le total de la caisse ne change pas.",gvRightDone:"Compte accepté. Les deux montants sont gardés. Le total de la caisse ne change pas.",gvInN:"Remise de l'Admin / %n",gvRightN:"Remise de l'Admin. Remis %s, compté %c.",depCashH:"Vous pouvez enregistrer un Encaissement (y compris du siège), compter l'argent que l'Admin vous donne, et le remettre aux Achats, salaires, prêts et 2e véhicule. Ajuster le solde, sortir le Dinar, le Fonds spécialiste, nommer un adjoint, les cases et le lien de sync restent à l'Admin principal."});
-Object.assign(T.ar,{give:"إعطاء النقد للنائب",giveH:"اكتب الفرنك و/أو الدينار الذي سلمته. هذا النقد موجود أصلاً في Money. لن يُضاف مرة أخرى. يجب أن يعدّه النائب أولاً.",giveWho:"النائب",giveNone:"عيّن نائب المسؤول أولاً (الأشخاص).",giveSaved:"بانتظار أن يعدّ %n النقد.",gvCount:"عدّ النقد من المسؤول",gvFrom:"من %n",gvWait:"بانتظار أن يعدّ %n",gvOk:"تم العدّ والقَبول. مجموع الصندوق لا يتغير.",gvMM:"العدّ لا يطابق. المسؤول سيصححه.",gvSent:"المُعطى",gvRight:"✅ تصحيح: قبول العدّ",gvRightAsk:"قبول عدّ النائب: %c\n(أنت أعطيت %s)\nيبقى المبلغان مكتوبين. مجموع الصندوق لا يتغير.",gvRightDone:"قُبل العدّ. المبلغان محفوظان. مجموع الصندوق لا يتغير.",gvInN:"تسليم من المسؤول / %n",gvRightN:"تسليم من المسؤول. أُعطي %s، عُدّ %c.",depCashH:"يمكنك تسجيل نقد مستلم (بما فيه من المقر)، وعدّ النقد الذي يعطيك المسؤول، وصرفه للمشتريات والرواتب والقروض والسيارة الثانية. تعديل الرصيد وإخراج الدينار والصندوق الخاص وتعيين نائب والصلاحيات ورابط المزامنة تبقى للمسؤول الرئيسي."});
-Object.assign(T.af,{give:"Gee kontant aan die Adjunk",giveH:"Tik die CFA en/of Dinar wat jy oorhandig het. Hierdie kontant is al in Money. Dit word nie weer bygetel nie. Die Adjunk moet dit eers tel.",giveWho:"Adjunk",giveNone:"Maak eers 'n Adjunk-Admin (Mense).",giveSaved:"Wag dat %n die kontant tel.",gvCount:"Tel kontant van die Admin",gvFrom:"Van %n",gvWait:"Wag dat %n tel",gvOk:"Getel en aanvaar. Die kontant-totaal bly dieselfde.",gvMM:"Die telling pas nie. Die Admin sal dit regmaak.",gvSent:"Gegee",gvRight:"✅ Maak reg: aanvaar die telling",gvRightDone:"Telling aanvaar. Albei bedrae bly staan. Die kontant-totaal bly dieselfde.",gvRightAsk:"Aanvaar die Adjunk se telling: %c\n(Jy het %s gegee)\nAlbei bedrae bly geskryf. Die kontant-totaal bly dieselfde.",gvInN:"Oorhandiging van Admin / %n",gvRightN:"Oorhandiging van Admin. Gegee %s, getel %c.",depCashH:"Jy mag Kontant ontvang (ook van hoofkantoor) aanteken, kontant tel wat die Admin jou gee, en uitdeel aan Aankope, salarisse, lenings en die 2de voertuig. Balans regmaak, Dinar uit, die Spesialisfonds, 'n Adjunk maak, merkies en die sinkskakel bly by die hoof-Admin."});
+Object.assign(T.en,{give:"Give cash to Deputy",giveH:"Type the CFA and/or Dinar you handed over. This cash is already in Money. It is not added again. The Deputy must count it first.",giveWho:"Deputy",giveNone:"Make a Deputy Admin first (Users).",giveSaved:"Waiting for %n to count the cash.",gvCount:"Count cash from Admin",gvFrom:"From %n",gvWait:"Waiting for %n to count",gvOk:"Counted and accepted. The cash total stays the same.",gvMM:"The count does not match. The Admin will make it right.",gvSent:"Given",gvRight:"✅ Make right: accept the count",gvRightAsk:"Accept the Deputy's count: %c\n(You gave %s)\nBoth amounts stay written. The cash total stays the same.",gvRightDone:"Count accepted. Both amounts are kept. The cash total stays the same.",gvInN:"Handover from Admin / %n",gvRightN:"Handover from Admin. Given %s, counted %c.",depCashH:"You may record Cash received (including from head office), count cash the Admin gives you, and hand cash out to Purchases, salaries, loans and the 2nd vehicle. Fix balance, Move Dinar, the Specialist Fund, making a Deputy, ticks and the sync link stay with the main Admin.",potPos:"In your position",potAll:"All of Money",potGot:"Taken over from Admin",potGave:"Handed to Deputy",potOpenN:"SAMPLE: cash already in Money (not a new Cash received)",potGiveN:"SAMPLE: handover counted and accepted. Not added again.",giveNeed:"You do not have that much in your position."});
+Object.assign(T.fr,{give:"Donner l'argent à l'adjoint",giveH:"Tapez le CFA et/ou le Dinar que vous avez remis. Cet argent est déjà dans Money. Il n'est pas ajouté une seconde fois. L'adjoint doit d'abord le compter.",giveWho:"Adjoint",giveNone:"Nommez d'abord un Admin adjoint (Personnes).",giveSaved:"En attente que %n compte l'argent.",gvCount:"Compter l'argent de l'Admin",gvFrom:"De %n",gvWait:"En attente que %n compte",gvOk:"Compté et accepté. Le total de la caisse ne change pas.",gvMM:"Le compte ne correspond pas. L'Admin va le régler.",gvSent:"Remis",gvRight:"✅ Corriger : accepter le compte",gvRightAsk:"Accepter le compte de l'adjoint : %c\n(Vous avez donné %s)\nLes deux montants restent écrits. Le total de la caisse ne change pas.",gvRightDone:"Compte accepté. Les deux montants sont gardés. Le total de la caisse ne change pas.",gvInN:"Remise de l'Admin / %n",gvRightN:"Remise de l'Admin. Remis %s, compté %c.",depCashH:"Vous pouvez enregistrer un Encaissement (y compris du siège), compter l'argent que l'Admin vous donne, et le remettre aux Achats, salaires, prêts et 2e véhicule. Ajuster le solde, sortir le Dinar, le Fonds spécialiste, nommer un adjoint, les cases et le lien de sync restent à l'Admin principal.",potPos:"Dans votre caisse",potAll:"Tout Money",potGot:"Repris de l'Admin",potGave:"Remis à l'adjoint",potOpenN:"ÉCHANTILLON : argent déjà dans Money (pas un nouvel Espèces reçues)",potGiveN:"ÉCHANTILLON : remise comptée et acceptée. Pas ajoutée une seconde fois.",giveNeed:"Vous n'avez pas autant dans votre caisse."});
+Object.assign(T.ar,{give:"إعطاء النقد للنائب",giveH:"اكتب الفرنك و/أو الدينار الذي سلمته. هذا النقد موجود أصلاً في Money. لن يُضاف مرة أخرى. يجب أن يعدّه النائب أولاً.",giveWho:"النائب",giveNone:"عيّن نائب المسؤول أولاً (الأشخاص).",giveSaved:"بانتظار أن يعدّ %n النقد.",gvCount:"عدّ النقد من المسؤول",gvFrom:"من %n",gvWait:"بانتظار أن يعدّ %n",gvOk:"تم العدّ والقَبول. مجموع الصندوق لا يتغير.",gvMM:"العدّ لا يطابق. المسؤول سيصححه.",gvSent:"المُعطى",gvRight:"✅ تصحيح: قبول العدّ",gvRightAsk:"قبول عدّ النائب: %c\n(أنت أعطيت %s)\nيبقى المبلغان مكتوبين. مجموع الصندوق لا يتغير.",gvRightDone:"قُبل العدّ. المبلغان محفوظان. مجموع الصندوق لا يتغير.",gvInN:"تسليم من المسؤول / %n",gvRightN:"تسليم من المسؤول. أُعطي %s، عُدّ %c.",depCashH:"يمكنك تسجيل نقد مستلم (بما فيه من المقر)، وعدّ النقد الذي يعطيك المسؤول، وصرفه للمشتريات والرواتب والقروض والسيارة الثانية. تعديل الرصيد وإخراج الدينار والصندوق الخاص وتعيين نائب والصلاحيات ورابط المزامنة تبقى للمسؤول الرئيسي.",potPos:"في عهدتك",potAll:"كل Money",potGot:"استُلم من المسؤول",potGave:"سُلّم إلى النائب",potOpenN:"عينة: النقد موجود أصلاً في Money (ليس نقداً مستلماً جديداً)",potGiveN:"عينة: التسليم عُدّ وقُبل. لن يُضاف مرة أخرى.",giveNeed:"ليس لديك هذا المبلغ في عهدتك."});
+Object.assign(T.af,{give:"Gee kontant aan die Adjunk",giveH:"Tik die CFA en/of Dinar wat jy oorhandig het. Hierdie kontant is al in Money. Dit word nie weer bygetel nie. Die Adjunk moet dit eers tel.",giveWho:"Adjunk",giveNone:"Maak eers 'n Adjunk-Admin (Mense).",giveSaved:"Wag dat %n die kontant tel.",gvCount:"Tel kontant van die Admin",gvFrom:"Van %n",gvWait:"Wag dat %n tel",gvOk:"Getel en aanvaar. Die kontant-totaal bly dieselfde.",gvMM:"Die telling pas nie. Die Admin sal dit regmaak.",gvSent:"Gegee",gvRight:"✅ Maak reg: aanvaar die telling",gvRightDone:"Telling aanvaar. Albei bedrae bly staan. Die kontant-totaal bly dieselfde.",gvRightAsk:"Aanvaar die Adjunk se telling: %c\n(Jy het %s gegee)\nAlbei bedrae bly geskryf. Die kontant-totaal bly dieselfde.",gvInN:"Oorhandiging van Admin / %n",gvRightN:"Oorhandiging van Admin. Gegee %s, getel %c.",depCashH:"Jy mag Kontant ontvang (ook van hoofkantoor) aanteken, kontant tel wat die Admin jou gee, en uitdeel aan Aankope, salarisse, lenings en die 2de voertuig. Balans regmaak, Dinar uit, die Spesialisfonds, 'n Adjunk maak, merkies en die sinkskakel bly by die hoof-Admin.",potPos:"In jou posisie",potAll:"Alles in Money",potGot:"Oorgeneem van Admin",potGave:"Oorhandig aan die Adjunk",potOpenN:"VOORBEELD: kontant is al in Money (nie nuwe Kontant ontvang nie)",potGiveN:"VOORBEELD: oorhandiging getel en aanvaar. Nie weer bygetel nie.",giveNeed:"Jy het nie soveel in jou posisie nie."});
 Object.assign(T.en,{hoDone:"🤝 %n closed: change back from Purchases"});Object.assign(T.en,{bcTitle:"Change came back – count it",bcConfirm:"✅ Confirm",bcNeed:"📶 Needs signal, try again",bcMM:"Change mismatch",bcSent:"Returned",bcCounted:"Counted",bcCfa:"CFA counted",bcLyd:"Dinar (LYD) counted",bcOk:"✅ Count is right"});Object.assign(T.fr,{bcTitle:"La monnaie est revenue – comptez-la",bcConfirm:"✅ Confirmer",bcNeed:"📶 Pas de réseau, réessayez",bcMM:"Écart sur la monnaie",bcSent:"Rendu",bcCounted:"Compté",bcCfa:"CFA comptés",bcLyd:"Dinar (LYD) comptés",bcOk:"✅ Le compte est bon"});Object.assign(T.ar,{bcTitle:"عاد الباقي – قم بعدّه",bcConfirm:"✅ تأكيد",bcNeed:"📶 يحتاج إلى شبكة، حاول مرة أخرى",bcMM:"اختلاف في الباقي",bcSent:"المرتجع",bcCounted:"المعدود",bcCfa:"CFA المعدود",bcLyd:"الدينار (LYD) المعدود",bcOk:"✅ العد صحيح"});Object.assign(T.fr,{hoDone:"🤝 %n clôturée : monnaie rendue par Achats"});Object.assign(T.ar,{hoDone:"🤝 تم إغلاق %n: الباقي من المشتريات"});
 
 Object.assign(T.en,{mmRight:"✅ Make right: book what was counted",mmRightAsk:"Book what Money counted: %c\n(Purchases said %s)\nThe trip closes and the difference stays written on it.",mmRightDone:"%n closed with the counted cash",mmRightN:"Made right: returned %s, counted %c",mmCloseRec:"✅ Close trip (keep the mismatch)",mmCloseAsk:"Close this trip?\nSent %s, Purchases counted %c.\nThe mismatch stays written on the trip.",hoPoolN:"with %t",hoPoolW:"Closed with %t (one return)"});
@@ -884,8 +884,18 @@ function balBox(p,id){const b=bal(p);return `<div class="box mPBal" id="${id}" d
   <div class="mBal mOweV ${b.owe>0?"neg":""}">🤝 ${esc(t("mOwe"))}: <b>${esc(money(b.owe))}</b></div>
   <div class="mRow"><span>${esc(t("mDue"))}: <b class="mDueV">${b.due==null?"—":esc(money(b.due))}</b></span><span>${esc(t("mDueP"))} (${esc(ppLab(p,b.pp))}): <b class="mDuePV">${b.duePP==null?"—":esc(money(b.duePP))}</b></span></div></div>`}
 /* HOME is light: only the monthly cash book (and open trips). Salary and loans live behind "More" in the Money tab. */
-function homeMoney(u){fresh();const cb=cashBox("hCash");if(cb)return cb;if(!canKind("m","view"))return "";
-  const p=prof(myId());return p?balBox(p,"hBal"):""}
+function homeMoney(u){fresh();if(!canKind("b","view")){if(!canKind("m","view"))return "";const p=prof(myId());return p?balBox(p,"hBal"):""}
+  const c=(v,cu)=>esc(cmoney(v,cu)),x=potMonthNow("XAF",u),l=potMonthNow("LYD",u);
+  const pair=(xv,lv)=>`<bdi class="ltr">${[xv?c(xv,"XAF"):"",lv?c(lv,"LYD"):""].filter(Boolean).join(" · ")}</bdi>`;
+  let hints="";
+  if(x.got||l.got)hints+=`<p class="hint">🤲 ${esc(t("potGot"))}: <b class="mGotV">${pair(x.got,l.got)}</b></p>`;
+  if(x.gave||l.gave)hints+=`<p class="hint">🤲 ${esc(t("potGave"))}: <b class="mGaveV">${pair(x.gave,l.gave)}</b></p>`;
+  const all=isMain(u)?`<p class="hint mAll" id="mAllV">${esc(t("potAll"))}: <bdi class="ltr">${c(companyOn("XAF"),"XAF")} · ${c(companyOn("LYD"),"LYD")}</bdi></p>`:"";
+  return `<div class="box" id="hCash"><h2>${esc(t("potPos"))} · ${esc(ym(today()))}</h2>
+    <div class="mCur" data-cur="XAF"><div class="mBal mHandV${x.hand<0?" neg":""}"><bdi class="ltr">${c(x.hand,"XAF")}</bdi></div></div>
+    <div class="mCur" data-cur="LYD"><div class="mBal mHandV${l.hand<0?" neg":""}"><bdi class="ltr">${c(l.hand,"LYD")}</bdi></div></div>
+    ${all}${hints}${tripList(true)}</div>`}
+
 /* Admin home: who is owed = pay due (earned − paid) per person, and loan balance */
 function oweList(P){const rows=P.map(p=>Object.assign({p:p},bal(p))).filter(b=>(b.due||0)>0||b.owe!==0);
   return `<h3>${esc(t("mWhoOwed"))}</h3><div id="hOweList">${rows.length?rows.map(b=>`<div class="urow hOwe1" data-sid="${esc(b.p.id)}"><span class="n">${esc(b.p.name)}</span><span class="hint">${esc(t("mDue"))}: <b class="hDue">${b.due==null?"—":esc(money(b.due))}</b> · 🤝 ${esc(t("mOwe"))}: <b class="hLoan">${esc(money(b.owe))}</b></span></div>`).join(""):`<p class="hint">${esc(t("mNone"))}</p>`}</div>`}
@@ -1172,17 +1182,7 @@ function gvMMCard(r){const f=(c,l)=>money(c)+(l?" + "+l+" LYD":"");
   const sc=num(r.amt)||0,sl=num(r.amtL)||0,cc=num(r.cc)||0,cl=num(r.cl)||0;
   return `<div class="mGMM" data-id="${esc(r.id)}" id="gvMM_${esc(r.id)}"><b style="color:#c00">⚠️ ${esc(t("gvMM"))}</b><br>${esc(t("gvSent"))}: <b>${esc(f(sc,sl))}</b><br>${esc(t("bcCounted"))}: <b>${esc(f(cc,cl))}</b>
   ${canFix()?`<button type="button" class="red mGRight" data-id="${esc(r.id)}" style="width:100%;min-height:56px;margin-top:8px">${esc(t("gvRight"))}</button>`:""}</div>`}
-function gvBookIn(id,cfa,lyd,mm,by,fromName,up){
-  if(!canKind("b","add"))return null;
-  const c=Math.max(0,Math.round(num(cfa)||0)),l=Math.max(0,Math.round((num(lyd)||0)*1000)/1000);
-  if(!(c>0)&&!(l>0)&&!mm)return [];
-  up=String(up||"");const dt=/^\d{4}-\d{2}-\d{2}/.test(up)?up.slice(0,10):today();
-  const who=fromName||t("admin"),note=mm?t("gvRightN").replace("%s",money(mm.sc)+(mm.sl?" + "+mm.sl+" LYD":"")).replace("%c",money(mm.cc)+(mm.cl?" + "+mm.cl+" LYD":"")):t("gvInN").replace("%n",who);
-  const base={type:"in",how:"cash",who:who,date:dt,give:String(id),by:by||me().name,at:up||new Date().toISOString(),note:note};
-  const rows=[];if(c>0||!(l>0))rows.push(Object.assign({},base,{id:"gi"+id,amt:c,cur:"XAF"}));if(l>0)rows.push(Object.assign({},base,{id:rows.length?"giL"+id:"gi"+id,amt:l,cur:"LYD"}));
-  if(mm)rows.forEach(r=>r.mm=mm);
-  for(const r of rows)if(put("b",r.id,r)===false)return null;
-  fresh();return rows}
+function gvBookIn(id,cfa,lyd,mm,by,fromName,up){/* v1.22.0: a handover never books Cash received or adds to cash. Pots move via the give record only. */return []}
 function renderKeepForms(after){
   const snap={};document.querySelectorAll("#view input,#view select,#view textarea").forEach(el=>{
     if(el.classList.contains("mGVc")||el.classList.contains("mGVl"))return;
@@ -1240,11 +1240,12 @@ function gvBind(u){
       const a=num(($("gvAmt")||{}).value),aL=num(($("gvAmtL")||{}).value);
       if(!dep){if(e){e.textContent=t("giveNone");e.style.display="block"}return}
       if(!(a>0)&&!(aL>0)){if(e){e.textContent=t("mBad");e.style.display="block"}return}
+      if((a||0)>potOn("XAF",u)+0.005||(aL||0)>potOn("LYD",u)+0.0005){if(e){e.textContent=t("giveNeed");e.style.display="block"}return}
       const id="g"+Date.now()+Math.random().toString(36).slice(2,5);
       const d={id:id,type:"give",status:"wait",to:dep.id,toName:dep.name,from:u.id,fromName:u.name,amt:a||0,amtL:aL||0,date:today(),by:u.name,at:new Date().toISOString()};
       if(put("b",id,d)===false)return;formDraftClear("giveCash");toast(t("giveSaved").replace("%n",dep.name));afterSave(true)}}
 }
-window.TMC.money.gives=gives;window.TMC.money.gvBookIn=gvBookIn;window.TMC.money.payAll=payAll;window.TMC.appLabel=appLabel;
+window.TMC.money.gives=gives;window.TMC.money.gvBookIn=gvBookIn;window.TMC.money.payAll=payAll;window.TMC.money.potOn=potOn;window.TMC.money.companyOn=companyOn;window.TMC.money.potMonthNow=potMonthNow;window.TMC.appLabel=appLabel;
 
 function nextTrip(){const n=allM("b").filter(r=>r.type==="trip").map(r=>parseInt(String(r.trip).replace(/\D/g,""),10)||0);return "T-"+String((n.length?Math.max.apply(null,n):0)+1).padStart(3,"0")}
 /* MONTHLY CASH BOOK per currency (never mixed). Month = YYYY-MM of the record date.
@@ -1253,32 +1254,48 @@ function nextTrip(){const n=allM("b").filter(r=>r.type==="trip").map(r=>parseInt
    Month close-out is manual: the main Admin uses the Specialist Fund Move in / Move out.
    v16: ld = Move Dinar out (spent | changed to CFA). Old "mv" records stay in history. */
 const ym=d=>String(d||"").slice(0,7);
-function months(cu){return memo("mon:"+cu,()=>{const o={},g=k=>o[k]=o[k]||{k:k,rec:0,spent:0,mv:0,adj:0,v2:0,fee:0,sf:0,ld:0},aX=r=>xafOf(r),aL=r=>lydOf(r);
-  book().forEach(r=>{const m=g(ym(r.date||r.at));
+function months(cu,rows,pays,memoKey){return memo("mon:"+cu+":"+(memoKey||(rows?"px":"c")),()=>{const o={},g=k=>o[k]=o[k]||{k:k,rec:0,spent:0,mv:0,adj:0,v2:0,fee:0,sf:0,ld:0,open:0},aX=r=>xafOf(r),aL=r=>lydOf(r);
+  const B=rows||book(),P=pays||((cu==="XAF")?recs():[]);
+  B.forEach(r=>{if(r.type==="give")return;const m=g(ym(r.date||r.at));
     if(cu==="LYD"){const a=aL(r);if(r.type==="in"&&(r.cur||"XAF")==="LYD")m.rec+=num(r.amt)||0;
       else if(r.type==="trip")m.spent+=a;else if(r.type==="ret")m.spent-=a;else if(r.type==="adj"&&(r.cur||"XAF")==="LYD")m.adj+=num(r.amt)||0;
+      else if(r.type==="open"&&(r.cur||"XAF")==="LYD")m.open+=num(r.amt)||0;
       else if(r.type==="ld"){m.spent+=a;m.ld+=a}}
     else{const a=aX(r);if(r.type==="in"&&(r.cur||"XAF")!=="LYD")m.rec+=num(r.amt)||0;
       else if(r.type==="trip")m.spent+=a;else if(r.type==="v2"){m.spent+=a;m.v2+=a}else if(r.type==="ret")m.spent-=a;else if(r.type==="mv")m.mv+=a;
       else if(r.type==="adj"&&(r.cur||"XAF")!=="LYD")m.adj+=num(r.amt)||0;else if(r.type==="fee"){m.spent+=a;m.fee+=a}
+      else if(r.type==="open"&&(r.cur||"XAF")!=="LYD")m.open+=num(r.amt)||0;
       else if(r.type==="sf")m.sf+=(r.dir==="out"?1:-1)*(num(r.amt)||0);else if(r.type==="ld"&&r.how==="cfa")m.rec+=a}});
-  if(cu==="XAF")recs().forEach(r=>{const m=g(ym(r.date||r.at));if(r.type==="salary"||r.type==="loan")m.spent+=num(r.amt)||0;else if(r.type==="repay"&&r.rhow==="cash")m.rec+=num(r.amt)||0});
-  Object.keys(o).forEach(k=>o[k].left=o[k].rec+o[k].mv+o[k].adj+o[k].sf-o[k].spent);return o})}
-function monthNow(cu,mon){mon=mon||ym(today());const M=months(cu),cur=M[mon]||{k:mon,rec:0,spent:0,mv:0,adj:0,v2:0,fee:0,sf:0,ld:0,left:0};let hand=0;
-  Object.keys(M).forEach(k=>{if(k<=mon)hand+=M[k].rec-M[k].spent+M[k].adj+(M[k].sf||0)});
-  return {k:mon,rec:cur.rec,spent:cur.spent,mv:cur.mv,adj:cur.adj,v2:cur.v2||0,fee:cur.fee||0,sf:cur.sf||0,ld:cur.ld||0,left:cur.left,hand:hand}}
-function cashOn(cu){return monthNow(cu).hand}
+  if(cu==="XAF")P.forEach(r=>{const m=g(ym(r.date||r.at));if(r.type==="salary"||r.type==="loan")m.spent+=num(r.amt)||0;else if(r.type==="repay"&&r.rhow==="cash")m.rec+=num(r.amt)||0});
+  Object.keys(o).forEach(k=>o[k].left=o[k].rec+o[k].mv+o[k].adj+o[k].sf+(o[k].open||0)-o[k].spent);return o})}
+function monthNow(cu,mon,rows,pays,memoKey){mon=mon||ym(today());const M=months(cu,rows,pays,memoKey),cur=M[mon]||{k:mon,rec:0,spent:0,mv:0,adj:0,v2:0,fee:0,sf:0,ld:0,open:0,left:0};let hand=0;
+  Object.keys(M).forEach(k=>{if(k<=mon)hand+=M[k].rec-M[k].spent+M[k].adj+(M[k].sf||0)+(M[k].open||0)});
+  return {k:mon,rec:cur.rec,spent:cur.spent,mv:cur.mv,adj:cur.adj,v2:cur.v2||0,fee:cur.fee||0,sf:cur.sf||0,ld:cur.ld||0,open:cur.open||0,left:cur.left,hand:hand}}
+function companyOn(cu){return monthNow(cu).hand}
+function potNK(u){u=u||me();return NK((u&&(u.name||u))||"")}
+function recHolder(r){if(r&&r.holder)return NK(r.holder);return ADMIN_KEY}
+function inPot(r,u){if(!r)return false;const k=potNK(u);if(r.holder&&(NK(r.holder)===k||String(r.holder)===String(u&&u.id)))return true;return recHolder(r)===k}
+function giveAccepted(r){return r&&r.type==="give"&&(r.status==="matched"||r.status==="done")}
+function giveToMe(r,u){u=u||me();return r&&r.type==="give"&&(String(r.to)===String(u.id)||NK(r.toName)===potNK(u)||NK(r.to)===potNK(u))}
+function giveFromMe(r,u){u=u||me();return r&&r.type==="give"&&(String(r.from)===String(u.id)||NK(r.fromName)===potNK(u)||NK(r.from)===potNK(u))}
+function potDelta(cu,u){u=u||me();let add=0,sub=0;gives().filter(giveAccepted).forEach(r=>{const a=cu==="LYD"?(num(r.amtL)||0):(num(r.amt)||0);if(giveToMe(r,u))add+=a;if(giveFromMe(r,u))sub+=a});return {add:add,sub:sub}}
+function potMonths(cu,u){u=u||me();const b=book().filter(r=>r.type!=="give"&&inPot(r,u)),p=cu==="XAF"?recs().filter(r=>inPot(r,u)):[];return months(cu,b,p,"pot:"+potNK(u))}
+function potMonthNow(cu,u,mon){u=u||me();const base=monthNow(cu,mon,book().filter(r=>r.type!=="give"&&inPot(r,u)),cu==="XAF"?recs().filter(r=>inPot(r,u)):[],"pot:"+potNK(u));const d=potDelta(cu,u);return Object.assign({},base,{hand:base.hand+d.add-d.sub,got:d.add,gave:d.sub})}
+function potOn(cu,u){return potMonthNow(cu,u||me()).hand}
+function cashOn(cu){return potOn(cu,me())}
 const usedCC=()=>CC().map(c=>c.id);
 function tripAmtHint(x){const p=[];if(x.given||x.ret||!x.givenL)p.push(cmoney(x.given, "XAF"));if(x.givenL||x.retL)p.push(cmoney(x.givenL,"LYD"));return p.join(" · ")}
 function tripRetHint(x){const p=[];if(x.given||x.ret||!x.givenL)p.push(cmoney(x.ret,"XAF"));if(x.givenL||x.retL)p.push(cmoney(x.retL,"LYD"));return p.join(" · ")}
 function tripSpentHint(x){const p=[];if(x.given||x.ret||!x.givenL)p.push(cmoney(x.spent,"XAF"));if((x.givenL||x.retL)&&x.spentL>=0)p.push(cmoney(x.spentL,"LYD"))/* v20: Dinar market change shows under Returned, not as a minus spend */;return p.join(" · ")}
-function cashBox(id){if(!canKind("b","view"))return "";rateFetch();const r=rateGet();
-  return `<div class="box" id="${id}"><h2>${esc(t("mCB"))} · ${esc(ym(today()))}</h2>${usedCC().map(cu=>{const m=monthNow(cu),c=x=>esc(cmoney(x,cu));
-  return `<div class="mCur" data-cur="${esc(cu)}"><h3>${esc(t("mMonth"))} (${esc(cLab(cu))})</h3>
-  <div class="mRow"><span>⬇️ ${esc(t("mRecv"))}: <b class="mRecV">${c(m.rec)}</b></span><span>🛒 ${esc(t("mSpentM"))}: <b class="mSpV">${c(m.spent)}</b></span></div>
+function cashBox(id){if(!canKind("b","view"))return "";rateFetch();const r=rateGet();const u=me();
+  return `<div class="box" id="${id}"><h2>${esc(t("potPos"))} · ${esc(ym(today()))}</h2>${usedCC().map(cu=>{const m=potMonthNow(cu,u),c=x=>esc(cmoney(x,cu));
+  return `<div class="mCur" data-cur="${esc(cu)}"><h3>${esc(cLab(cu))}</h3>
+  ${m.rec||m.spent?`<div class="mRow"><span>⬇️ ${esc(t("mRecv"))}: <b class="mRecV">${c(m.rec)}</b></span><span>🛒 ${esc(t("mSpentM"))}: <b class="mSpV">${c(m.spent)}</b></span></div>`:""}
+  ${m.got?`<p class="hint">🤲 ${esc(t("potGot"))}: <b class="mGotV">${c(m.got)}</b></p>`:""}${m.gave?`<p class="hint">🤲 ${esc(t("potGave"))}: <b class="mGaveV">${c(m.gave)}</b></p>`:""}
   ${m.mv?`<p class="hint">➡️ ${esc(t("mMoved"))}: <b class="mMvV">${c(m.mv)}</b></p>`:""}${m.adj?`<p class="hint">⚖️ ${esc(t("mAdjd"))}: <b class="mAdjV">${c(m.adj)}</b></p>`:""}${m.fee?`<p class="hint mFee">🏦 ${esc(t("feeL"))}: <b class="mFeeV">${c(m.fee)}</b></p>`:""}${m.sf?`<p class="hint mSf">🔒 ${esc(t("sfund"))}: <b class="mSfV">${c(m.sf)}</b></p>`:""}${m.v2?`<p class="hint mV2">🚐 ${esc(t("veh2"))}: <b class="mV2V">${c(m.v2)}</b></p>`:""}${m.ld?`<p class="hint mLd">🪙 ${esc(t("ldOut"))}: <b class="mLdV">${c(m.ld)}</b></p>`:""}
-  <div class="mBal mHandV${m.hand<0?" neg":""}">${esc(t("mCB"))}: ${c(m.hand)}</div>
+  <div class="mBal mHandV${m.hand<0?" neg":""}">${c(m.hand)}</div>
   ${cu==="LYD"?`<p class="hint mRate" id="mRateL">${esc(rateLine())}${r?` · ≈ ${esc(cmoney(cfaOfLyd(m.hand),"XAF"))}`:""}</p>`:""}
+  ${cu==="XAF"&&isMain(u)?`<p class="hint mAll" id="mAllV">${esc(t("potAll"))}: ${esc(cmoney(companyOn("XAF"),"XAF"))} · ${esc(cmoney(companyOn("LYD"),"LYD"))}</p>`:""}
 </div>`}).join("")}${tripList(true)}</div>`}
 /* v9: "Who took it" = Money's own name list (kind "w", seeded once on the server from the Purchases user names; Admin adds/removes). */
 let wOpen=false;
@@ -1395,7 +1412,7 @@ function bindLd(u){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
     if(ldHow==="cfa")d.cfa=cfa;if(put("b",id,d)===false)return;toast(t("ldOk"));ldHow="spent";render()})}
 window.TMC.money.fundBal=fundBal;
 window.TMC.money.rateGet=rateGet;window.TMC.money.rateSet=rateSet;window.TMC.money.xafOf=xafOf;window.TMC.money.lydOf=lydOf;
-window.TMC.money.bc={all:bcAll,val:bcVal,confirm:bcConfirm,pending:bcPending};window.TMC.money.cash={monthNow:monthNow,months:months,cashOn:cashOn,trips:trips,openTrips:openTrips,nextTrip:nextTrip,book:book};
+window.TMC.money.bc={all:bcAll,val:bcVal,confirm:bcConfirm,pending:bcPending};window.TMC.money.cash={monthNow:monthNow,months:months,cashOn:cashOn,companyOn:companyOn,potOn:potOn,trips:trips,openTrips:openTrips,nextTrip:nextTrip,book:book};
 
 /* ==== STANDARD 📊 REPORTS (base TMC.addReport): cash book, Purchases trips, salary and loans ==== */
 const inR=(d,f,to)=>{d=String(d||"").slice(0,10);return d>=f&&d<=to};
