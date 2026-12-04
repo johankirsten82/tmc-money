@@ -24,7 +24,7 @@
  "NAME": "TMC Money",
  "SHORT": "TMC Money",
  "VER": 22,
- "VERSION": "1.24.2",
+ "VERSION": "1.25.0",
  "REPORT_COLOR": "#1B7F3B",
  "COLOR": "#15803d",
  "COLOR_DARK": "#14532d",
@@ -217,7 +217,7 @@ nav.tabs .tlab{display:block;width:100%;font-size:13px;line-height:1.1;font-weig
 .mBal{font-size:40px;font-weight:800;color:#15803d}.mBal.neg{color:#b91c1c}.mRow{display:flex;justify-content:space-around;flex-wrap:wrap;gap:8px}.mPlus{color:#15803d}.mMinus{color:#b91c1c}.mTab{width:100%;border-collapse:collapse;margin-top:8px}.mTab td,.mTab th{border-bottom:1px solid #e2e8f0;padding:8px 4px;text-align:start}.tile.mOutT{border-color:#fecaca}
 #rpOut .rep{table-layout:fixed;font-size:14px}#rpOut .rep th,#rpOut .rep td{padding:10px 6px;overflow-wrap:anywhere}.rep th{text-align:start}.rep .nm,.mCashRep td.nm,.mTab td.nm{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums} .mTab{font-size:13px}.repWrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}.mCashRep{font-size:13px;table-layout:auto}.mCashRep th,.mCashRep td{padding:8px 4px}
 /* held cash book ledger: wide table on tablet/PC/print, phone table puts each description on its own full line */
-#rpOut .rep.cb{table-layout:auto;font-size:18px;margin:6px 0 14px}#rpOut .rep.cb th,#rpOut .rep.cb td{padding:11px 7px;overflow-wrap:normal;vertical-align:top}.rep.cb .nm{white-space:nowrap;font-variant-numeric:tabular-nums}.rep.cb .cbD{white-space:nowrap}.rep.cb .cbDs{min-width:160px}.rep.cb .cbN{display:block;font-size:15px;color:#555;font-weight:400}
+#rpOut .rep.cb{table-layout:auto;font-size:18px;margin:6px 0 14px}#rpOut .rep.cb th,#rpOut .rep.cb td{padding:11px 7px;overflow-wrap:normal;vertical-align:top}.rep.cb .cbWho{font-size:.85em;font-weight:600;color:#334155}.rep.cbP4 .cbWho{text-align:end;white-space:nowrap}.rep.cb .nm{white-space:nowrap;font-variant-numeric:tabular-nums}.rep.cb .cbD{white-space:nowrap}.rep.cb .cbDs{min-width:160px}.rep.cb .cbN{display:block;font-size:15px;color:#555;font-weight:400}
 .rep.cb tr.cbOpen td,.rep.cb tr.cbClose td{background:color-mix(in srgb,var(--rc) 22%,#fff)!important;color:var(--rc);font-weight:800;font-size:19px}.rep.cb tr.cbClose td{border-top:3px solid var(--rc)}.rep.cb tr.cbTot td{font-weight:700;border-top:2px solid var(--rc);background:#fff!important}.rep.cb .cbIn{color:#1B7F3B}.rep.cb .cbOut{color:#B3261E}
 .cbHd{font-size:21px;font-weight:800;color:var(--rc);margin:16px 0 4px}.cbG{display:flex;align-items:center;gap:8px;width:100%;min-height:56px;text-align:start;font-size:18px;font-weight:700;background:#fff;color:var(--rc);border:2px solid var(--rc);border-radius:10px;padding:8px 12px;margin:0}.cbG .cbA{margin-inline-start:auto;font-size:22px}
 .rep.cb tr.cbSub td{background:#f4f8f5!important;font-size:17px;border-bottom:1px dashed #cfe1d5}.rep.cb tr.cbSub td.cbP{padding-inline-start:26px}.rep.cb tr.cbSub[hidden]{display:none}
@@ -547,7 +547,7 @@ function render(){
   const u=me();
   if(!u){A.innerHTML=signinHTML();bindSignin();return}
   flow=null;
-  if(tab==="users"&&!canApproveUsers(u))tab="home";if(tab==="work"&&!workOk(u))tab="home";if((tab==="tSal"||tab==="tLoan")&&!payOk(u))tab="home";if(tab==="veh2"&&!extraTabs(u).length)tab="home";if(tab==="carry")tab="home";if(tab==="give"&&!isMain(u))tab="home";if(tab==="sfund"&&!(isMain(u)&&canKind("b","add")))tab="home";if(tab==="ldout"&&!(isMain(u)&&canKind("b","add")))tab="home";if(tab==="shop"&&!shopOk(u))tab="home";if(tab==="reports"&&!(repOk(u)&&REPORTS.length))tab="home";
+  if(tab==="users"&&!canApproveUsers(u))tab="home";if(tab==="work"&&!workOk(u))tab="home";if((tab==="tSal"||tab==="tLoan")&&!payOk(u))tab="home";if(tab==="veh2"&&!extraTabs(u).length)tab="home";if(tab==="carry")tab="home";if(tab==="give"&&!canGive(u))tab="home";if(tab==="sfund"&&!(isMain(u)&&canKind("b","add")))tab="home";if(tab==="ldout"&&!(isMain(u)&&canKind("b","add")))tab="home";if(tab==="shop"&&!shopOk(u))tab="home";if(tab==="reports"&&!(repOk(u)&&REPORTS.length))tab="home";
   A.innerHTML=`<header id="hBand"><img src="icons/icon-192.png" alt=""><div class="t"><span class="tN">${esc(C.SHORT)}</span><span class="hVer" id="hVer" dir="ltr">${esc(appLabel())}</span></div><span class="hS" id="hS"><span id="sDot" class="dot"></span><span id="sTime" class="sTime"></span></span><select id="hLang" class="hLang" aria-label="Language">${LANGS.map(l=>`<option value="${l}"${l===lang?" selected":""}>${l.toUpperCase()}</option>`).join("")}</select></header>
   <main><div id="ncW" class="bar ncW"></div><div id="updW" class="bar updW"></div><div id="pendW" class="bar pendW"></div><div id="view">${viewHTML(u)}</div></main>
   <nav class="tabs">${tabsOf(u).map(x=>navBtn(...x)).join("")}</nav>`;
@@ -557,7 +557,7 @@ function render(){
 function tabsOf(u){return [["home","🏠"],...(repOk(u)&&REPORTS.length?[["reports","📊"]]:[]),["share","📲"],...(canApproveUsers(u)?[["users","👥",users().filter(x=>x.status==="pending").length]]:[]),["settings","⚙️"]]}
 /* screens opened from a Home tile belong to Home; What I can do / Sync belong to Settings (tab highlight only) */
 const TABOF={work:"home",tSal:"home",tLoan:"home",veh2:"home",sfund:"home",ldout:"home",shop:"home",give:"home",can:"settings"};
-function homeTiles(u){return [...(workOk(u)?[["work","💰"]]:[]),...(shopOk(u)?[["shop","🛒"]]:[]),...(payOk(u)?[["tSal","💵"],["tLoan","🤝"]]:[]),...extraTabs(u),...(isMain(u)&&canKind("b","add")?[["give","🤲"],["sfund","🏦"],["ldout","🪙"]]:[])]}
+function homeTiles(u){return [...(workOk(u)?[["work","💰"]]:[]),...(shopOk(u)?[["shop","🛒"]]:[]),...(payOk(u)?[["tSal","💵"],["tLoan","🤝"]]:[]),...extraTabs(u),...(canGive(u)?[["give","🤲"]]:[]),...(isMain(u)&&canKind("b","add")?[["sfund","🏦"],["ldout","🪙"]]:[])]}
 function shopOk(u){return workOk(u)&&canKind("b","add",u)}
 function repOk(u){u=u||me();return !!u&&(!!u.admin||can("reports",u))}
 function workOk(u){return (C.PERMS||[]).length===0||["view","add","reports","export"].some(p=>can(p,u))}
@@ -798,6 +798,11 @@ Object.assign(T.en,{give:"Give cash to Deputy",giveH:"Type the CFA and/or Dinar 
 Object.assign(T.fr,{give:"Donner l'argent à l'adjoint",giveH:"Tapez le CFA et/ou le Dinar que vous avez remis. Cet argent est déjà dans Money. Il n'est pas ajouté une seconde fois. L'adjoint doit d'abord le compter.",giveWho:"Adjoint",giveNone:"Nommez d'abord un Admin adjoint (Personnes).",giveSaved:"En attente que %n compte l'argent.",gvCount:"Compter l'argent de l'Admin",gvFrom:"De %n",gvWait:"En attente que %n compte",gvOk:"Compté et accepté. Le total de la caisse ne change pas.",gvMM:"Le compte ne correspond pas. L'Admin va le régler.",gvSent:"Remis",gvRight:"✅ Corriger : accepter le compte",gvRightAsk:"Accepter le compte de l'adjoint : %c\n(Vous avez donné %s)\nLes deux montants restent écrits. Le total de la caisse ne change pas.",gvRightDone:"Compte accepté. Les deux montants sont gardés. Le total de la caisse ne change pas.",gvInN:"Remise de l'Admin / %n",gvRightN:"Remise de l'Admin. Remis %s, compté %c.",depCashH:"Vous pouvez enregistrer un Encaissement (y compris du siège), compter l'argent que l'Admin vous donne, et le remettre aux Achats, salaires, prêts et 2e véhicule. Ajuster le solde, sortir le Dinar, le Fonds spécialiste, nommer un adjoint, les cases et le lien de sync restent à l'Admin principal.",potPos:"Dans votre caisse",potAll:"Tout Money",potGot:"Repris de l'Admin",potGave:"Remis à l'adjoint",potOpenN:"ÉCHANTILLON : argent déjà dans Money (pas un nouvel Espèces reçues)",potGiveN:"ÉCHANTILLON : remise comptée et acceptée. Pas ajoutée une seconde fois.",giveNeed:"Vous n'avez pas autant dans votre caisse."});
 Object.assign(T.ar,{give:"إعطاء النقد للنائب",giveH:"اكتب الفرنك و/أو الدينار الذي سلمته. هذا النقد موجود أصلاً في Money. لن يُضاف مرة أخرى. يجب أن يعدّه النائب أولاً.",giveWho:"النائب",giveNone:"عيّن نائب المسؤول أولاً (الأشخاص).",giveSaved:"بانتظار أن يعدّ %n النقد.",gvCount:"عدّ النقد من المسؤول",gvFrom:"من %n",gvWait:"بانتظار أن يعدّ %n",gvOk:"تم العدّ والقَبول. مجموع الصندوق لا يتغير.",gvMM:"العدّ لا يطابق. المسؤول سيصححه.",gvSent:"المُعطى",gvRight:"✅ تصحيح: قبول العدّ",gvRightAsk:"قبول عدّ النائب: %c\n(أنت أعطيت %s)\nيبقى المبلغان مكتوبين. مجموع الصندوق لا يتغير.",gvRightDone:"قُبل العدّ. المبلغان محفوظان. مجموع الصندوق لا يتغير.",gvInN:"تسليم من المسؤول / %n",gvRightN:"تسليم من المسؤول. أُعطي %s، عُدّ %c.",depCashH:"يمكنك تسجيل نقد مستلم (بما فيه من المقر)، وعدّ النقد الذي يعطيك المسؤول، وصرفه للمشتريات والرواتب والقروض والسيارة الثانية. تعديل الرصيد وإخراج الدينار والصندوق الخاص وتعيين نائب والصلاحيات ورابط المزامنة تبقى للمسؤول الرئيسي.",potPos:"في عهدتك",potAll:"كل Money",potGot:"استُلم من المسؤول",potGave:"سُلّم إلى النائب",potOpenN:"عينة: النقد موجود أصلاً في Money (ليس نقداً مستلماً جديداً)",potGiveN:"عينة: التسليم عُدّ وقُبل. لن يُضاف مرة أخرى.",giveNeed:"ليس لديك هذا المبلغ في عهدتك."});
 Object.assign(T.af,{give:"Gee kontant aan die Adjunk",giveH:"Tik die CFA en/of Dinar wat jy oorhandig het. Hierdie kontant is al in Money. Dit word nie weer bygetel nie. Die Adjunk moet dit eers tel.",giveWho:"Adjunk",giveNone:"Maak eers 'n Adjunk-Admin (Mense).",giveSaved:"Wag dat %n die kontant tel.",gvCount:"Tel kontant van die Admin",gvFrom:"Van %n",gvWait:"Wag dat %n tel",gvOk:"Getel en aanvaar. Die kontant-totaal bly dieselfde.",gvMM:"Die telling pas nie. Die Admin sal dit regmaak.",gvSent:"Gegee",gvRight:"✅ Maak reg: aanvaar die telling",gvRightDone:"Telling aanvaar. Albei bedrae bly staan. Die kontant-totaal bly dieselfde.",gvRightAsk:"Aanvaar die Adjunk se telling: %c\n(Jy het %s gegee)\nAlbei bedrae bly geskryf. Die kontant-totaal bly dieselfde.",gvInN:"Oorhandiging van Admin / %n",gvRightN:"Oorhandiging van Admin. Gegee %s, getel %c.",depCashH:"Jy mag Kontant ontvang (ook van hoofkantoor) aanteken, kontant tel wat die Admin jou gee, en uitdeel aan Aankope, salarisse, lenings en die 2de voertuig. Balans regmaak, Dinar uit, die Spesialisfonds, 'n Adjunk maak, merkies en die sinkskakel bly by die hoof-Admin.",potPos:"In jou posisie",potAll:"Alles in Money",potGot:"Oorgeneem van Admin",potGave:"Oorhandig aan die Adjunk",potOpenN:"VOORBEELD: kontant is al in Money (nie nuwe Kontant ontvang nie)",potGiveN:"VOORBEELD: oorhandiging getel en aanvaar. Nie weer bygetel nie.",giveNeed:"Jy het nie soveel in jou posisie nie."});
+/* MULTI-DEPUTY (sample v1.25.0): wording for Give between Admin and any Deputy; receiver counts. */
+Object.assign(T.en,{give:"Give cash",giveH:"Pick who gets the cash. Type the CFA and/or Dinar you handed over. This cash is already in Money. It is not added again. The person who gets it must count it first.",giveWho:"Give to",giveNone:"Nobody to give to yet. Make a Deputy Admin first (Users).",gvCount:"Count the cash you got",gvRightAsk:"Accept the count: %c\n(Given %s)\nBoth amounts stay written. The cash total stays the same.",gvRightN:"Handover. Given %s, counted %c.",potGot:"Cash handed to me",potGave:"Cash handed on",depCashH:"You may record Cash received (including from head office), count cash you are given, hand cash on to the Admin or another Deputy, and hand cash out to Purchases, salaries, loans and the 2nd vehicle. Fix balance, Move Dinar, the Specialist Fund, making a Deputy, ticks and the sync link stay with the main Admin."});
+Object.assign(T.fr,{give:"Donner l'argent",giveH:"Choisissez qui reçoit l'argent. Tapez le CFA et/ou le Dinar remis. Cet argent est déjà dans Money. Il n'est pas ajouté une seconde fois. La personne qui le reçoit doit d'abord le compter.",giveWho:"Donner à",giveNone:"Personne à qui donner pour le moment. Nommez d'abord un Admin adjoint (Personnes).",gvCount:"Comptez l'argent reçu",gvRightAsk:"Accepter le compte : %c\n(Remis %s)\nLes deux montants restent écrits. Le total de la caisse ne change pas.",gvRightN:"Remise. Remis %s, compté %c.",potGot:"Argent remis à moi",potGave:"Argent remis à d'autres",depCashH:"Vous pouvez enregistrer un Encaissement (y compris du siège), compter l'argent qu'on vous donne, remettre de l'argent à l'Admin ou à un autre adjoint, et le remettre aux Achats, salaires, prêts et 2e véhicule. Ajuster le solde, sortir le Dinar, le Fonds spécialiste, nommer un adjoint, les cases et le lien de sync restent à l'Admin principal."});
+Object.assign(T.ar,{give:"إعطاء النقد",giveH:"اختر من يستلم النقد. اكتب الفرنك و/أو الدينار الذي سلمته. هذا النقد موجود أصلاً في Money. لن يُضاف مرة أخرى. يجب أن يعدّه المستلم أولاً.",giveWho:"إعطاء إلى",giveNone:"لا أحد لإعطائه الآن. عيّن نائب المسؤول أولاً (الأشخاص).",gvCount:"عدّ النقد الذي استلمته",gvRightAsk:"قبول العدّ: %c\n(المُعطى %s)\nيبقى المبلغان مكتوبين. مجموع الصندوق لا يتغير.",gvRightN:"تسليم. أُعطي %s، عُدّ %c.",potGot:"نقد سُلّم لي",potGave:"نقد سلّمته لغيري",depCashH:"يمكنك تسجيل نقد مستلم (بما فيه من المقر)، وعدّ النقد الذي يُعطى لك، وتسليم النقد للمسؤول أو لنائب آخر، وصرفه للمشتريات والرواتب والقروض والسيارة الثانية. تعديل الرصيد وإخراج الدينار والصندوق الخاص وتعيين نائب والصلاحيات ورابط المزامنة تبقى للمسؤول الرئيسي."});
+Object.assign(T.af,{give:"Gee kontant",giveH:"Kies wie die kontant kry. Tik die CFA en/of Dinar wat jy oorhandig het. Hierdie kontant is al in Money. Dit word nie weer bygetel nie. Die persoon wat dit kry moet dit eers tel.",giveWho:"Gee aan",giveNone:"Niemand om aan te gee nie. Maak eers 'n Adjunk-Admin (Mense).",gvCount:"Tel die kontant wat jy gekry het",gvRightAsk:"Aanvaar die telling: %c\n(Gegee %s)\nAlbei bedrae bly geskryf. Die kontant-totaal bly dieselfde.",gvRightN:"Oorhandiging. Gegee %s, getel %c.",potGot:"Kontant aan my oorhandig",potGave:"Kontant aan ander oorhandig",depCashH:"Jy mag Kontant ontvang (ook van hoofkantoor) aanteken, kontant tel wat jou gegee word, kontant aan die Admin of 'n ander Adjunk oorhandig, en uitdeel aan Aankope, salarisse, lenings en die 2de voertuig. Balans regmaak, Dinar uit, die Spesialisfonds, 'n Adjunk maak, merkies en die sinkskakel bly by die hoof-Admin."});
 Object.assign(T.en,{hoDone:"🤝 %n closed: change back from Purchases"});Object.assign(T.en,{bcTitle:"Change came back – count it",bcConfirm:"✅ Confirm",bcNeed:"📶 Needs signal, try again",bcMM:"Change mismatch",bcSent:"Returned",bcCounted:"Counted",bcCfa:"CFA counted",bcLyd:"Dinar (LYD) counted",bcOk:"✅ Count is right"});Object.assign(T.fr,{bcTitle:"La monnaie est revenue – comptez-la",bcConfirm:"✅ Confirmer",bcNeed:"📶 Pas de réseau, réessayez",bcMM:"Écart sur la monnaie",bcSent:"Rendu",bcCounted:"Compté",bcCfa:"CFA comptés",bcLyd:"Dinar (LYD) comptés",bcOk:"✅ Le compte est bon"});Object.assign(T.ar,{bcTitle:"عاد الباقي – قم بعدّه",bcConfirm:"✅ تأكيد",bcNeed:"📶 يحتاج إلى شبكة، حاول مرة أخرى",bcMM:"اختلاف في الباقي",bcSent:"المرتجع",bcCounted:"المعدود",bcCfa:"CFA المعدود",bcLyd:"الدينار (LYD) المعدود",bcOk:"✅ العد صحيح"});Object.assign(T.fr,{hoDone:"🤝 %n clôturée : monnaie rendue par Achats"});Object.assign(T.ar,{hoDone:"🤝 تم إغلاق %n: الباقي من المشتريات"});
 
 Object.assign(T.en,{mmRight:"✅ Make right: book what was counted",mmRightAsk:"Book what Money counted: %c\n(Purchases said %s)\nThe trip closes and the difference stays written on it.",mmRightDone:"%n closed with the counted cash",mmRightN:"Made right: returned %s, counted %c",mmCloseRec:"✅ Close trip (keep the mismatch)",mmCloseAsk:"Close this trip?\nSent %s, Purchases counted %c.\nThe mismatch stays written on the trip.",hoPoolN:"with %t",hoPoolW:"Closed with %t (one return)"});
@@ -886,17 +891,19 @@ function balBox(p,id){const b=bal(p);return `<div class="box mPBal" id="${id}" d
   <div class="mBal mOweV ${b.owe>0?"neg":""}">🤝 ${esc(t("mOwe"))}: <b>${esc(money(b.owe))}</b></div>
   <div class="mRow"><span>${esc(t("mDue"))}: <b class="mDueV">${b.due==null?"—":esc(money(b.due))}</b></span><span>${esc(t("mDueP"))} (${esc(ppLab(p,b.pp))}): <b class="mDuePV">${b.duePP==null?"—":esc(money(b.duePP))}</b></span></div></div>`}
 /* HOME is light: only the monthly cash book (and open trips). Salary and loans live behind "More" in the Money tab. */
+/* MULTI-DEPUTY (sample): the main Admin sees each Deputy by name with that Deputy's own cash (replaces the single "Handed to Deputy" line). cu = one currency, or none = CFA and Dinar on one line. */
+function depLines(u,cu){if(!isMain(u))return "";return users().filter(isDep).sort((a,b)=>String(a.name).localeCompare(String(b.name))).map(d=>{const x=potOn("XAF",d),l=potOn("LYD",d);let v;if(cu)v=cmoney(cu==="LYD"?l:x,cu);else v=[cmoney(x,"XAF"),(l||!x)&&l?cmoney(l,"LYD"):""].filter(Boolean).join(" · ");return `<p class="hint mDepL" data-dep="${esc(d.id)}">🎖️ <b class="mDepN">${esc(d.name)}</b>: <b class="mDepV"><bdi class="ltr">${esc(v)}</bdi></b></p>`}).join("")}
 function homeMoney(u){fresh();if(!canKind("b","view")){if(!canKind("m","view"))return "";const p=prof(myId());return p?balBox(p,"hBal"):""}
   const c=(v,cu)=>esc(cmoney(v,cu)),x=potMonthNow("XAF",u),l=potMonthNow("LYD",u);
   const pair=(xv,lv)=>`<bdi class="ltr">${[xv?c(xv,"XAF"):"",lv?c(lv,"LYD"):""].filter(Boolean).join(" · ")}</bdi>`;
   let hints="";
   if(x.got||l.got)hints+=`<p class="hint">🤲 ${esc(t("potGot"))}: <b class="mGotV">${pair(x.got,l.got)}</b></p>`;
-  if(x.gave||l.gave)hints+=`<p class="hint">🤲 ${esc(t("potGave"))}: <b class="mGaveV">${pair(x.gave,l.gave)}</b></p>`;
+  if((x.gave||l.gave)&&!isMain(u))hints+=`<p class="hint">🤲 ${esc(t("potGave"))}: <b class="mGaveV">${pair(x.gave,l.gave)}</b></p>`;
   const all=isMain(u)?`<p class="hint mAll" id="mAllV">${esc(t("potAll"))}: <bdi class="ltr">${c(companyOn("XAF"),"XAF")} · ${c(companyOn("LYD"),"LYD")}</bdi></p>`:"";
   return `<div class="box" id="hCash"><h2>${esc(t("potPos"))} · ${esc(ym(today()))}</h2>
     <div class="mCur" data-cur="XAF"><div class="mBal mHandV${x.hand<0?" neg":""}"><bdi class="ltr">${c(x.hand,"XAF")}</bdi></div></div>
     <div class="mCur" data-cur="LYD"><div class="mBal mHandV${l.hand<0?" neg":""}"><bdi class="ltr">${c(l.hand,"LYD")}</bdi></div></div>
-    ${all}${hints}${tripList(true)}</div>`}
+    ${all}${depLines(u)}${hints}${tripList(true)}</div>`}
 
 /* Admin home: who is owed = pay due (earned − paid) per person, and loan balance */
 function oweList(P){const rows=P.map(p=>Object.assign({p:p},bal(p))).filter(b=>(b.due||0)>0||b.owe!==0);
@@ -1168,9 +1175,9 @@ function gvMismatch(){return gives().filter(r=>r.status==="mismatch")}
 const gvVal={};let gvBusy="";
 function gvBannerHTML(u){u=u||me();if(!u)return "";
   let h="";
-  if(isDep(u)&&canKind("b","add"))gvWaiting(u).forEach(r=>{h+=gvCountHTML(r)});
+  if((isDep(u)||isMain(u))&&canKind("b","add"))gvWaiting(u).forEach(r=>{h+=gvCountHTML(r)});
   if(canFix())gvMismatch().forEach(r=>{h+=gvMMCard(r)});
-  if(isMain(u))gives().filter(r=>r.status==="wait"||!r.status).forEach(r=>{h+=`<div class="box" id="gvWait_${esc(r.id)}"><p class="hint">⏳ ${esc(t("gvWait").replace("%n",r.toName||""))} · ${esc(cmoney(r.amt||0,"XAF"))}${(r.amtL||0)?" · "+esc(cmoney(r.amtL,"LYD")):""}</p></div>`});
+  if(isMain(u)||isDep(u))gives().filter(r=>(r.status==="wait"||!r.status)&&(isMain(u)?!giveToMe(r,u):giveFromMe(r,u))).forEach(r=>{h+=`<div class="box" id="gvWait_${esc(r.id)}"><p class="hint">⏳ ${esc(t("gvWait").replace("%n",r.toName||""))} · ${esc(cmoney(r.amt||0,"XAF"))}${(r.amtL||0)?" · "+esc(cmoney(r.amtL,"LYD")):""}</p></div>`});
   return h}
 function gvCountHTML(r){const id=String(r.id),v=gvVal[id]||{};
   return `<div class="mGV" data-id="${esc(id)}" id="gvCount_${esc(id)}">
@@ -1223,8 +1230,11 @@ function gvMakeRight(id){const r=gives().find(x=>String(x.id)===String(id));if(!
   const d=Object.assign({},R["b:"+id]&&R["b:"+id].data||r,{status:"done",mm:mm,amt:r.amt,amtL:r.amtL,cc:r.cc,cl:r.cl,note:t("gvRightN").replace("%s",f(mm.sc,mm.sl)).replace("%c",f(mm.cc,mm.cl))});
   if(put("b",id,d)===false)return;
   toast("✅ "+t("gvRightDone"));syncSoon(100);render()}
-function giveHTML(u){fresh();if(!isMain(u))return "";
-  const D=users().filter(isDep);
+/* MULTI-DEPUTY (sample): Give cash works Admin -> Deputy, Deputy -> Admin and Deputy -> Deputy. The receiver counts. */
+function canGive(u){u=u||me();return !!u&&(isMain(u)||isDep(u))&&canKind("b","add",u)}
+function giveTargets(u){u=u||me();return users().filter(x=>x&&x.id!==u.id&&x.status==="active"&&(isMain(x)||isDep(x))).sort((a,b)=>(isMain(b)?1:0)-(isMain(a)?1:0)||String(a.name).localeCompare(String(b.name)))}
+function giveHTML(u){fresh();if(!canGive(u))return "";
+  const D=giveTargets(u);
   const d0=formDraftGet("giveCash")||{};
   return `<div class="box" id="giveBox" data-form="giveCash">
   <p class="hint">${esc(t("giveH"))}</p>
@@ -1236,8 +1246,8 @@ function gvBind(u){
   document.querySelectorAll(".mGVc,.mGVl").forEach(e=>e.oninput=()=>{const id=e.dataset.id,v=gvVal[id]=gvVal[id]||{};v[e.classList.contains("mGVc")?"c":"l"]=e.value});
   document.querySelectorAll(".mGVok").forEach(b=>b.onclick=()=>gvConfirm(b.dataset.id));
   document.querySelectorAll(".mGRight").forEach(b=>b.onclick=()=>gvMakeRight(b.dataset.id));
-  if(tab==="give"&&isMain(u)){formDraftBind("giveCash");
-    const sv=$("gvSave");if(sv)sv.onclick=()=>{if(!isMain(u))return;const e=$("gvErr"),who=$("gvWho")&&$("gvWho").value,dep=users().find(x=>x.id===who&&isDep(x));
+  if(tab==="give"&&canGive(u)){formDraftBind("giveCash");
+    const sv=$("gvSave");if(sv)sv.onclick=()=>{if(!canGive(u))return;const e=$("gvErr"),who=$("gvWho")&&$("gvWho").value,dep=giveTargets(u).find(x=>x.id===who);
       const a=num(($("gvAmt")||{}).value),aL=num(($("gvAmtL")||{}).value);
       if(!dep){if(e){e.textContent=t("giveNone");e.style.display="block"}return}
       if(!(a>0)&&!(aL>0)){if(e){e.textContent=t("mBad");e.style.display="block"}return}
@@ -1274,6 +1284,8 @@ function monthNow(cu,mon,rows,pays,memoKey){mon=mon||ym(today());const M=months(
   return {k:mon,rec:cur.rec,spent:cur.spent,mv:cur.mv,adj:cur.adj,v2:cur.v2||0,fee:cur.fee||0,sf:cur.sf||0,ld:cur.ld||0,open:cur.open||0,left:cur.left,hand:hand}}
 function companyOn(cu){return monthNow(cu).hand}
 function potNK(u){u=u||me();return NK((u&&(u.name||u))||"")}
+function dispName(k){const x=users().find(z=>z&&NK(z.name)===k);return x?x.name:(k===ADMIN_KEY?C.ADMIN_NAME:String(k||""))}
+function whoOf(r){const b=String(r&&r.by||"").trim();return b||dispName(recHolder(r))}
 function recHolder(r){if(r&&r.holder)return NK(r.holder);return ADMIN_KEY}
 function inPot(r,u){if(!r)return false;const k=potNK(u);if(r.holder&&(NK(r.holder)===k||String(r.holder)===String(u&&u.id)))return true;return recHolder(r)===k}
 function giveAccepted(r){return r&&r.type==="give"&&(r.status==="matched"||r.status==="done")}
@@ -1292,7 +1304,7 @@ function cashBox(id){if(!canKind("b","view"))return "";rateFetch();const r=rateG
   return `<div class="box" id="${id}"><h2>${esc(t("potPos"))} · ${esc(ym(today()))}</h2>${usedCC().map(cu=>{const m=potMonthNow(cu,u),c=x=>esc(cmoney(x,cu));
   return `<div class="mCur" data-cur="${esc(cu)}"><h3>${esc(cLab(cu))}</h3>
   ${m.rec||m.spent?`<div class="mRow"><span>⬇️ ${esc(t("mRecv"))}: <b class="mRecV">${c(m.rec)}</b></span><span>🛒 ${esc(t("mSpentM"))}: <b class="mSpV">${c(m.spent)}</b></span></div>`:""}
-  ${m.got?`<p class="hint">🤲 ${esc(t("potGot"))}: <b class="mGotV">${c(m.got)}</b></p>`:""}${m.gave?`<p class="hint">🤲 ${esc(t("potGave"))}: <b class="mGaveV">${c(m.gave)}</b></p>`:""}
+  ${m.got?`<p class="hint">🤲 ${esc(t("potGot"))}: <b class="mGotV">${c(m.got)}</b></p>`:""}${m.gave&&!isMain(u)?`<p class="hint">🤲 ${esc(t("potGave"))}: <b class="mGaveV">${c(m.gave)}</b></p>`:""}${depLines(u,cu)}
   ${m.mv?`<p class="hint">➡️ ${esc(t("mMoved"))}: <b class="mMvV">${c(m.mv)}</b></p>`:""}${m.adj?`<p class="hint">⚖️ ${esc(t("mAdjd"))}: <b class="mAdjV">${c(m.adj)}</b></p>`:""}${m.fee?`<p class="hint mFee">🏦 ${esc(t("feeL"))}: <b class="mFeeV">${c(m.fee)}</b></p>`:""}${m.sf?`<p class="hint mSf">🔒 ${esc(t("sfund"))}: <b class="mSfV">${c(m.sf)}</b></p>`:""}${m.v2?`<p class="hint mV2">🚐 ${esc(t("veh2"))}: <b class="mV2V">${c(m.v2)}</b></p>`:""}${m.ld?`<p class="hint mLd">🪙 ${esc(t("ldOut"))}: <b class="mLdV">${c(m.ld)}</b></p>`:""}
   <div class="mBal mHandV${m.hand<0?" neg":""}">${c(m.hand)}</div>
   ${cu==="LYD"?`<p class="hint mRate" id="mRateL">${esc(rateLine())}${r?` · ≈ ${esc(cmoney(cfaOfLyd(m.hand),"XAF"))}`:""}</p>`:""}
@@ -1434,9 +1446,12 @@ let cbOpen={};
 const cbN=v=>grpN(v);
 const cbS=v=>(v<0?"-":"")+cbN(v);
 const cbDm=d=>{d=String(d||"").slice(0,10);return d.slice(8,10)+"/"+d.slice(5,7)};
+CBL.who={en:"Who",fr:"Qui",ar:"من",af:"Wie"};CBL.give={en:"Cash handed over",fr:"Argent remis",ar:"نقد مُسلَّم",af:"Kontant oorhandig"};
+/* who did it = the person who saved the record (by); a handover shows From → To. */
 function cbMoves(cu){const L=[],P={};profiles().forEach(p=>P[p.id]=p);const dash=(a,b)=>tx(a)+(b?" – "+b:"");
-  const push=(r,v,desc,note,x)=>{v=+v||0;if(!v)return;L.push(Object.assign({d:String(r.date||r.at||"").slice(0,10),at:String(r.at||""),v:v,desc:desc,note:note&&note!==desc?note:""},x||{}))};
+  const push=(r,v,desc,note,x)=>{v=+v||0;if(!v)return;L.push(Object.assign({d:String(r.date||r.at||"").slice(0,10),at:String(r.at||""),v:v,desc:desc,note:note&&note!==desc?note:"",who:whoOf(r)},x||{}))};
   book().forEach(r=>{const tp=r.type,note=String(r.note||"").trim();
+    if(tp==="give"){if(!giveAccepted(r))return;const ga=cu==="LYD"?(num(r.amtL)||0):(num(r.amt)||0);if(ga>0)L.push({d:String(r.date||r.at||"").slice(0,10),at:String(r.at||""),v:0,give:1,desc:tx(CBL.give)+" – "+(r.fromName||dispName(NK(r.from)))+" → "+(r.toName||dispName(NK(r.to)))+": "+cbN(ga),note:"",who:r.fromName||r.by||""});return}
     if(cu==="LYD"){const a=lydOf(r);
       if(tp==="in"&&(r.cur||"XAF")==="LYD"){const w=r.who||note;push(r,num(r.amt)||0,dash(r.how==="transfer"?CBL.trf:CBL.rec,w),note===w?"":note)}
       else if(tp==="trip")push(r,-a,tx(CBL.trip)+(r.trip?" "+r.trip:"")+(r.who?" – "+r.who:""),r.ref||note);
@@ -1453,10 +1468,10 @@ function cbMoves(cu){const L=[],P={};profiles().forEach(p=>P[p.id]=p);const dash
       else if(tp==="sf")push(r,(r.dir==="out"?1:-1)*(num(r.amt)||0),tx(r.dir==="out"?CBL.sfI:CBL.sfO),note);
       else if(tp==="ld"&&r.how==="cfa")push(r,a,tx(CBL.ldC),note)}});
   if(cu==="XAF"){const W={};recs().forEach(r=>{const a=num(r.amt)||0,nm=(P[r.sid]||{}).name||r.sname||r.sid||"",d=String(r.date||r.at||"").slice(0,10);if(!a)return;
-    if(r.type==="salary"){const g=W[d]||(W[d]={d:d,at:"",v:0,grp:[]});g.v-=a;g.grp.push({name:nm,v:a,at:String(r.at||"")});if(String(r.at||"")>g.at)g.at=String(r.at||"")}
+    if(r.type==="salary"){const g=W[d]||(W[d]={d:d,at:"",v:0,grp:[]});g.v-=a;g.grp.push({name:nm,v:a,at:String(r.at||""),by:String(r.by||"")});if(String(r.at||"")>g.at)g.at=String(r.at||"")}
     else if(r.type==="loan")push(r,-a,dash(CBL.loan,nm),r.note||"");
     else if(r.type==="repay"&&r.rhow==="cash")push(r,a,dash(CBL.rep,nm),r.note||"")});
-    Object.keys(W).forEach(d=>{const g=W[d];g.grp.sort((x,y)=>x.at.localeCompare(y.at));const n=g.grp.length;L.push({d:d,at:g.at,v:g.v,grp:g.grp,gid:cu+d,desc:tx(CBL.wag)+", "+n+" "+tx(n===1?CBL.one:CBL.ppl),note:""})})}
+    Object.keys(W).forEach(d=>{const g=W[d];g.grp.sort((x,y)=>x.at.localeCompare(y.at));const n=g.grp.length;L.push({d:d,at:g.at,v:g.v,grp:g.grp,gid:cu+d,who:[...new Set(g.grp.map(q=>q.by).filter(Boolean))].join(", "),desc:tx(CBL.wag)+", "+n+" "+tx(n===1?CBL.one:CBL.ppl),note:""})})}
   return L.sort((x,y)=>(x.d+x.at).localeCompare(y.d+y.at))}
 function cbLedger(cu,f,to){let o=0,b,ti=0,tu=0;const M=cbMoves(cu),lines=[];M.forEach(m=>{if(m.d<f)o+=m.v});b=o;
   M.forEach(m=>{if(m.d<f||m.d>to)return;b+=m.v;if(m.v>0)ti+=m.v;else tu-=m.v;lines.push(Object.assign({},m,{bal:b}))});
@@ -1465,39 +1480,39 @@ function cbBooks(f,to){return canKind("b","view")?usedCC().map(cu=>cbLedger(cu,f
 function cbHTML(D){const B=cbBooks(D.f,D.to),per=D.f===D.to?D.f:D.f+" → "+D.to;
   let h=`<div class="repH">📊 ${esc(tx({en:"Cash book",fr:"Livre de caisse",ar:"دفتر النقد",af:"Kontantboek"}))}</div><p class="hint" id="rpPer">${esc(t("rpPeriod"))}: ${esc(per)}</p>`;
   if(!B.length)return h+`<p>${esc(t("rpNone"))}</p>`;
-  const io=m=>m.v>0?`<td class="nm cbIn">${esc(cbN(m.v))}</td><td></td>`:`<td></td><td class="nm cbOut">${esc(cbN(m.v))}</td>`,
+  const io=m=>m.give?`<td></td><td></td>`:m.v>0?`<td class="nm cbIn">${esc(cbN(m.v))}</td><td></td>`:`<td></td><td class="nm cbOut">${esc(cbN(m.v))}</td>`,wh=m=>`<td class="cbWho">${esc(m.who||"")}</td>`,
     gb=m=>{const op=!!cbOpen[m.gid];return `<button type="button" class="cbG" data-cbg="${esc(m.gid)}" aria-expanded="${op}">👥 ${esc(m.desc)}<span class="cbA">${op?"▲":"▼"}</span></button>`},
     hid=m=>cbOpen[m.gid]?"":" hidden",ds=m=>`${esc(m.desc)}${m.note?`<span class="cbN">${esc(m.note)}</span>`:""}`;
   B.forEach(L=>{const cu=L.cu,O=esc(tx(CBL.open)),Cl=esc(tx(CBL.close)),Tt=esc(tx(CBL.tot)),hI=esc(tx(CBL.in_)),hO=esc(tx(CBL.out)),hB=esc(tx(CBL.bal)),hD=esc(t("rpDate"));
     /* wide: Date | Description | In | Out | Balance (tablet, PC, print) */
-    let w=`<tr class="cbOpen"><td class="cbD">${esc(cbDm(D.f))}</td><td>${O}</td><td></td><td></td><td class="nm">${esc(cbS(L.open))}</td></tr>`;
+    let w=`<tr class="cbOpen"><td class="cbD">${esc(cbDm(D.f))}</td><td>${O}</td><td></td><td></td><td></td><td class="nm">${esc(cbS(L.open))}</td></tr>`;
     /* phone: description on its own full-width line, then Date | In | Out | Balance under it */
     let n=`<tr class="cbOpen"><td class="cbD">${esc(cbDm(D.f))}</td><td colspan="2">${O}</td><td class="nm">${esc(cbS(L.open))}</td></tr>`;
-    if(!L.lines.length){w+=`<tr><td></td><td colspan="4">${esc(t("rpNone"))}</td></tr>`;n+=`<tr><td colspan="4">${esc(t("rpNone"))}</td></tr>`}
-    L.lines.forEach(m=>{if(m.grp){w+=`<tr class="cbGrpR"><td class="cbD">${esc(cbDm(m.d))}</td><td>${gb(m)}</td>${io(m)}<td class="nm">${esc(cbS(m.bal))}</td></tr>`;
-        n+=`<tr class="cbDr"><td colspan="4">${gb(m)}</td></tr><tr class="cbGrpR"><td class="cbD">${esc(cbDm(m.d))}</td>${io(m)}<td class="nm">${esc(cbS(m.bal))}</td></tr>`;
-        m.grp.forEach(p=>{w+=`<tr class="cbSub" data-cbs="${esc(m.gid)}"${hid(m)}><td></td><td class="cbP">• ${esc(p.name)}</td><td></td><td class="nm">${esc(cbN(p.v))}</td><td></td></tr>`;
+    if(!L.lines.length){w+=`<tr><td></td><td colspan="5">${esc(t("rpNone"))}</td></tr>`;n+=`<tr><td colspan="4">${esc(t("rpNone"))}</td></tr>`}
+    L.lines.forEach(m=>{if(m.grp){w+=`<tr class="cbGrpR"><td class="cbD">${esc(cbDm(m.d))}</td><td>${gb(m)}</td>${wh(m)}${io(m)}<td class="nm">${esc(cbS(m.bal))}</td></tr>`;
+        n+=`<tr class="cbDr"><td colspan="3">${gb(m)}</td>${wh(m)}</tr><tr class="cbGrpR"><td class="cbD">${esc(cbDm(m.d))}</td>${io(m)}<td class="nm">${esc(cbS(m.bal))}</td></tr>`;
+        m.grp.forEach(p=>{w+=`<tr class="cbSub" data-cbs="${esc(m.gid)}"${hid(m)}><td></td><td class="cbP">• ${esc(p.name)}</td><td></td><td></td><td class="nm">${esc(cbN(p.v))}</td><td></td></tr>`;
           n+=`<tr class="cbSub" data-cbs="${esc(m.gid)}"${hid(m)}><td class="cbP" colspan="2">• ${esc(p.name)}</td><td class="nm">${esc(cbN(p.v))}</td><td></td></tr>`})}
-      else{w+=`<tr><td class="cbD">${esc(cbDm(m.d))}</td><td>${ds(m)}</td>${io(m)}<td class="nm">${esc(cbS(m.bal))}</td></tr>`;
-        n+=`<tr class="cbDr"><td colspan="4">${ds(m)}</td></tr><tr><td class="cbD">${esc(cbDm(m.d))}</td>${io(m)}<td class="nm">${esc(cbS(m.bal))}</td></tr>`}});
-    w+=`<tr class="cbTot"><td></td><td>${Tt}</td><td class="nm cbIn">${esc(cbN(L.tin))}</td><td class="nm cbOut">${esc(cbN(L.tout))}</td><td></td></tr><tr class="cbClose"><td class="cbD">${esc(cbDm(D.to))}</td><td>${Cl}</td><td></td><td></td><td class="nm">${esc(cbS(L.close))}</td></tr>`;
+      else{w+=`<tr><td class="cbD">${esc(cbDm(m.d))}</td><td>${ds(m)}</td>${wh(m)}${io(m)}<td class="nm">${esc(cbS(m.bal))}</td></tr>`;
+        n+=`<tr class="cbDr"><td colspan="3">${ds(m)}</td>${wh(m)}</tr><tr><td class="cbD">${esc(cbDm(m.d))}</td>${io(m)}<td class="nm">${esc(cbS(m.bal))}</td></tr>`}});
+    w+=`<tr class="cbTot"><td></td><td>${Tt}</td><td></td><td class="nm cbIn">${esc(cbN(L.tin))}</td><td class="nm cbOut">${esc(cbN(L.tout))}</td><td></td></tr><tr class="cbClose"><td class="cbD">${esc(cbDm(D.to))}</td><td>${Cl}</td><td></td><td></td><td></td><td class="nm">${esc(cbS(L.close))}</td></tr>`;
     n+=`<tr class="cbTot"><td>${Tt}</td><td class="nm cbIn">${esc(cbN(L.tin))}</td><td class="nm cbOut">${esc(cbN(L.tout))}</td><td></td></tr><tr class="cbClose"><td class="cbD">${esc(cbDm(D.to))}</td><td colspan="2">${Cl}</td><td class="nm">${esc(cbS(L.close))}</td></tr>`;
     h+=`<div class="cbHd" data-cur="${esc(cu)}">${cu==="LYD"?"🪙 "+esc(tx(CBL.lyd))+" (LYD)":"💵 CFA (XAF)"}</div>
-    <table class="rep cb cbW" data-cur="${esc(cu)}"><thead><tr><th>${hD}</th><th class="cbDs">${esc(tx(CBL.desc))}</th><th class="nm">${hI}</th><th class="nm">${hO}</th><th class="nm">${hB}</th></tr></thead><tbody>${w}</tbody></table>
-    <table class="rep cb cbP4" data-cur="${esc(cu)}"><thead><tr><th colspan="4" class="cbDh">${esc(tx(CBL.desc))}</th></tr><tr><th>${hD}</th><th class="nm">${hI}</th><th class="nm">${hO}</th><th class="nm">${hB}</th></tr></thead><tbody>${n}</tbody></table>`});
+    <table class="rep cb cbW" data-cur="${esc(cu)}"><thead><tr><th>${hD}</th><th class="cbDs">${esc(tx(CBL.desc))}</th><th>${esc(tx(CBL.who))}</th><th class="nm">${hI}</th><th class="nm">${hO}</th><th class="nm">${hB}</th></tr></thead><tbody>${w}</tbody></table>
+    <table class="rep cb cbP4" data-cur="${esc(cu)}"><thead><tr><th colspan="3" class="cbDh">${esc(tx(CBL.desc))}</th><th class="cbDh">${esc(tx(CBL.who))}</th></tr><tr><th>${hD}</th><th class="nm">${hI}</th><th class="nm">${hO}</th><th class="nm">${hB}</th></tr></thead><tbody>${n}</tbody></table>`});
   return h}
 function cbXlsx(D){const B=cbBooks(D.f,D.to),R=[[{v:tx({en:"Cash book",fr:"Livre de caisse",ar:"دفتر النقد",af:"Kontantboek"}),s:"title"}],[t("rpPeriod"),{v:D.f===D.to?D.f:D.f+" → "+D.to,s:"bold"}]];
-  B.forEach(L=>{R.push([],[{v:L.cu==="LYD"?tx(CBL.lyd)+" (LYD)":"CFA (XAF)",s:"title"}],[t("rpDate"),tx(CBL.desc),tx(CBL.in_),tx(CBL.out),tx(CBL.bal)].map(v=>({v:v,s:"h"})));
-    R.push([{v:D.f,s:"t"},{v:tx(CBL.open),s:"t"},{v:"",s:"t"},{v:"",s:"t"},{v:L.open,d:0,s:"t"}]);
-    L.lines.forEach((m,i)=>{const s=i%2?"a":"b";R.push([{v:m.d,s:s},{v:m.desc+(m.note?" ("+m.note+")":""),s:s},m.v>0?{v:m.v,d:0,s:s}:{v:"",s:s},m.v<0?{v:-m.v,d:0,s:s}:{v:"",s:s},{v:m.bal,d:0,s:s}]);
-      (m.grp||[]).forEach(p=>R.push([{v:"",s:s},{v:"   • "+p.name+" — "+grpN(p.v," "),s:s},{v:"",s:s},{v:"",s:s},{v:"",s:s}]))});
-    R.push([{v:"",s:"t"},{v:tx(CBL.tot),s:"t"},{v:L.tin,d:0,s:"t"},{v:L.tout,d:0,s:"t"},{v:"",s:"t"}],[{v:D.to,s:"t"},{v:tx(CBL.close),s:"t"},{v:"",s:"t"},{v:"",s:"t"},{v:L.close,d:0,s:"t"}])});
+  B.forEach(L=>{R.push([],[{v:L.cu==="LYD"?tx(CBL.lyd)+" (LYD)":"CFA (XAF)",s:"title"}],[t("rpDate"),tx(CBL.desc),tx(CBL.who),tx(CBL.in_),tx(CBL.out),tx(CBL.bal)].map(v=>({v:v,s:"h"})));
+    R.push([{v:D.f,s:"t"},{v:tx(CBL.open),s:"t"},{v:"",s:"t"},{v:"",s:"t"},{v:"",s:"t"},{v:L.open,d:0,s:"t"}]);
+    L.lines.forEach((m,i)=>{const s=i%2?"a":"b";R.push([{v:m.d,s:s},{v:m.desc+(m.note?" ("+m.note+")":""),s:s},{v:m.who||"",s:s},m.v>0?{v:m.v,d:0,s:s}:{v:"",s:s},m.v<0?{v:-m.v,d:0,s:s}:{v:"",s:s},{v:m.bal,d:0,s:s}]);
+      (m.grp||[]).forEach(p=>R.push([{v:"",s:s},{v:"   • "+p.name+" — "+grpN(p.v," "),s:s},{v:"",s:s},{v:"",s:s},{v:"",s:s},{v:"",s:s}]))});
+    R.push([{v:"",s:"t"},{v:tx(CBL.tot),s:"t"},{v:"",s:"t"},{v:L.tin,d:0,s:"t"},{v:L.tout,d:0,s:"t"},{v:"",s:"t"}],[{v:D.to,s:"t"},{v:tx(CBL.close),s:"t"},{v:"",s:"t"},{v:"",s:"t"},{v:"",s:"t"},{v:L.close,d:0,s:"t"}])});
   const nm=(C.SHORT+" "+tx({en:"Cash book",fr:"Livre de caisse",ar:"دفتر النقد",af:"Kontantboek"})+" "+(D.f===D.to?D.f:D.f+" to "+D.to)).replace(/[\\\/:*?"<>|]/g," ");
-  return {name:nm+".xlsx",blob:XL.book(tx({en:"Cash book",fr:"Livre de caisse",ar:"دفتر النقد",af:"Kontantboek"}),R,[12,46,14,14,16],C.REPORT_COLOR)}}
+  return {name:nm+".xlsx",blob:XL.book(tx({en:"Cash book",fr:"Livre de caisse",ar:"دفتر النقد",af:"Kontantboek"}),R,[12,46,18,14,14,16],C.REPORT_COLOR)}}
 function cbBind(){document.querySelectorAll("[data-cbg]").forEach(b=>b.onclick=()=>{const g=b.dataset.cbg,op=!cbOpen[g];cbOpen[g]=op;b.setAttribute("aria-expanded",String(op));const a=b.querySelector(".cbA");if(a)a.textContent=op?"▲":"▼";document.querySelectorAll('tr[data-cbs="'+g+'"]').forEach(r=>{r.hidden=!op})})}
 addReport({id:"cash",title:{en:"Cash book",fr:"Livre de caisse",ar:"دفتر النقد",af:"Kontantboek"},
-  cols:[{key:"date",label:"rpDate"},{key:"desc",label:CBL.desc},{key:"in",label:CBL.in_,num:true},{key:"out",label:CBL.out,num:true},{key:"bal",label:CBL.bal,num:true}],
-  rows:(f,to)=>cbBooks(f,to).reduce((a,L)=>a.concat(L.lines.map(m=>({date:m.d,desc:m.desc,in:m.v>0?m.v:"",out:m.v<0?-m.v:"",bal:m.bal}))),[]),
+  cols:[{key:"date",label:"rpDate"},{key:"desc",label:CBL.desc},{key:"who",label:CBL.who},{key:"in",label:CBL.in_,num:true},{key:"out",label:CBL.out,num:true},{key:"bal",label:CBL.bal,num:true}],
+  rows:(f,to)=>cbBooks(f,to).reduce((a,L)=>a.concat(L.lines.map(m=>({date:m.d,desc:m.desc,who:m.who||"",in:m.v>0?m.v:"",out:m.v<0?-m.v:"",bal:m.bal}))),[]),
   html:cbHTML,xlsx:cbXlsx,bind:cbBind});
 window.TMC.money.cash.ledger=cbLedger;
 addReport({id:"trips",title:{en:"Purchases trips",fr:"Courses Achats",ar:"رحلات المشتريات",af:"Aankope-ritte"},
