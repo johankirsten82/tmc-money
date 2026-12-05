@@ -24,7 +24,7 @@
  "NAME": "TMC Money",
  "SHORT": "TMC Money",
  "VER": 22,
- "VERSION": "1.25.1",
+ "VERSION": "1.26.0",
  "REPORT_COLOR": "#1B7F3B",
  "COLOR": "#15803d",
  "COLOR_DARK": "#14532d",
@@ -435,7 +435,7 @@ function depCtl(u,m){return isMain(m)&&u&&u.status==="active"&&!u.admin&&!isMain
 function setDeputy(uid,on){const m=me();if(!isMain(m)){toast(t("depNo"));return false}const u=Object.assign({},users().find(x=>x.id===uid));
   if(!u.id||u.admin||isMain(u)||u.status!=="active")return false;if(on)u.deputy=1;else delete u.deputy;
   const ok=put("u",u.id,u)!==false;if(ok)toast(t(on?"depOn":"depOff").replace("%n",u.name));return ok}
-{const st=document.createElement("style");st.textContent='.sm.dep{background:#7c3aed;color:#fff}.sm.dep.on{background:#fff;color:#7c3aed;border:2px solid #7c3aed}.depBox{border:2px solid #7c3aed;background:#f5f3ff}header .t{display:flex;flex-direction:column;justify-content:center;line-height:1.15;overflow:hidden}header .tN{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}header .hVer{display:block;font-size:10px;line-height:1.2;font-weight:600;color:#333333;white-space:nowrap}.mGiveB{width:100%;min-height:64px;font-size:20px}.mGV{background:#fff7ed;border:3px solid #ea580c;border-radius:12px;padding:12px;margin:8px 0}.mGVT{font-size:1.25em;font-weight:bold;margin-bottom:8px}.mGMM{background:#fde2e2;border:3px solid #c00;border-radius:10px;padding:10px;margin:6px 0;font-size:1.1em}';document.head.appendChild(st)}
+{const st=document.createElement("style");st.textContent='.sm.dep{background:#7c3aed;color:#fff}.sm.dep.on{background:#fff;color:#7c3aed;border:2px solid #7c3aed}.depBox{border:2px solid #7c3aed;background:#f5f3ff}header .t{display:flex;flex-direction:column;justify-content:center;line-height:1.15;overflow:hidden}header .tN{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}header .hVer{display:block;font-size:10px;line-height:1.2;font-weight:600;color:#333333;white-space:nowrap}.v2VehL{display:block;font-size:16px;line-height:1.35;margin-top:2px}.v2NoPay{display:block;font-weight:800;font-size:20px;color:#15803d;margin-top:6px}.mGiveB{width:100%;min-height:64px;font-size:20px}.mGV{background:#fff7ed;border:3px solid #ea580c;border-radius:12px;padding:12px;margin:8px 0}.mGVT{font-size:1.25em;font-weight:bold;margin-bottom:8px}.mGMM{background:#fde2e2;border:3px solid #c00;border-radius:10px;padding:10px;margin:6px 0;font-size:1.1em}';document.head.appendChild(st)}
 Object.assign(T.en,{depT:"Deputy Admin",depH:"You can approve, reject and cancel waiting people and records, open photos, see all reports and do all daily work. Updates, publishing, Admins, ticks and fixing stay with the main Admin.",depMake:"Deputy Admin",depRem:"Remove Deputy",depOn:"%n is now Deputy Admin.",depOff:"%n is no longer Deputy Admin.",depNo:"Only the main Admin can do this.",depSrv:"Not saved yet: Deputy approvals work after the next server update. Ask the main Admin."});
 Object.assign(T.fr,{depT:"Admin adjoint",depH:"Vous pouvez approuver, refuser et annuler les personnes et enregistrements en attente, ouvrir les photos, voir tous les rapports et faire tout le travail du jour. Les mises à jour, la publication, les Admins, les cases et les corrections restent à l'Admin principal.",depMake:"Admin adjoint",depRem:"Retirer adjoint",depOn:"%n est maintenant Admin adjoint.",depOff:"%n n'est plus Admin adjoint.",depNo:"Seul l'Admin principal peut faire ceci.",depSrv:"Pas encore enregistré : les approbations de l'Admin adjoint marchent après la prochaine mise à jour du serveur. Demandez à l'Admin principal."});
 Object.assign(T.ar,{depT:"نائب المسؤول",depH:"يمكنك الموافقة على الأشخاص والسجلات المنتظرة ورفضها وإلغاءها، وفتح الصور، ورؤية كل التقارير والقيام بكل العمل اليومي. التحديثات والنشر والمسؤولون والصلاحيات والتصحيح تبقى للمسؤول الرئيسي.",depMake:"نائب المسؤول",depRem:"إزالة النائب",depOn:"%n الآن نائب المسؤول.",depOff:"%n لم يعد نائب المسؤول.",depNo:"فقط المسؤول الرئيسي يمكنه القيام بذلك.",depSrv:"لم يُحفظ بعد: موافقات نائب المسؤول تعمل بعد تحديث الخادم القادم. اسأل المسؤول الرئيسي."});
@@ -971,6 +971,11 @@ const v2Set=id=>{const r=allM("r").find(x=>x&&x.id===id);return r?num(r.amt)||0:
 const regDrv=()=>{const r=allM("r").find(x=>x&&x.id==="driver");return r&&r.name?String(r.name):""};window.TMC.money.regDrv=regDrv;
 const v2RL=r=>t(r==="long"?"v2Long":"v2Short");
 const v2Recs=()=>book().filter(r=>r.type==="v2").slice().sort((x,y)=>String(y.date||y.at).localeCompare(String(x.date||x.at))||String(y.at).localeCompare(String(x.at)));
+/* v1.26.0 TWO VEHICLES (Johan 5 Dec 2026): a trip shows Vehicle 1 and Vehicle 2; only a Rented vehicle is paid. */
+Object.assign(T.en,{v2NoPay:"Nothing to pay",v2Own:"🚙 Our own",v2Rent:"🔑 Rented",v2V1:"Vehicle 1",v2V2:"Vehicle 2"});
+Object.assign(T.fr,{v2NoPay:"Rien à payer",v2Own:"🚙 Le nôtre",v2Rent:"🔑 Loué",v2V1:"Véhicule 1",v2V2:"Véhicule 2"});
+Object.assign(T.ar,{v2NoPay:"لا شيء للدفع",v2Own:"🚙 ملكنا",v2Rent:"🔑 مستأجرة",v2V1:"المركبة 1",v2V2:"المركبة 2"});
+Object.assign(T.af,{v2NoPay:"Niks om te betaal nie",v2Own:"🚙 Ons eie",v2Rent:"🔑 Gehuur",v2V1:"Voertuig 1",v2V2:"Voertuig 2"});
 function v2Trips(){return memo("v2t",()=>{const P={},F={};book().forEach(r=>{if(r.type==="v2"&&r.vt){P[r.vt]=(P[r.vt]||0)+(num(r.amt)||0);if(r.part==="first")F[r.vt]=1}});
   return book().filter(r=>r.type==="v2t").map(r=>{const price=num(r.price)||0,paid=P[r.id]||0;return Object.assign({},r,{price:price,paid:paid,bal:Math.max(0,price-paid),first:!!F[r.id]})})
     .sort((x,y)=>String(y.date||y.at).localeCompare(String(x.date||x.at))||String(y.vno||y.tid||"").localeCompare(String(x.vno||x.tid||"")))})}
@@ -978,28 +983,34 @@ const v2Owing=()=>v2Trips().filter(x=>x.bal>0);
 function nextV2(){const n=allM("b").filter(r=>r.type==="v2t").map(r=>parseInt(String(r.vno).replace(/\D/g,""),10)||0);return "V-"+String((n.length?Math.max.apply(null,n):0)+1).padStart(3,"0")}
 const v2FirstAmt=x=>Math.min(v2Set("first"),x.bal);
 const v2Imported=()=>book().filter(r=>r.type==="v2t"&&r.src==="rotation"&&r.tid).slice().sort((x,y)=>String(y.date||y.at).localeCompare(String(x.date||x.at))||String(y.tid).localeCompare(String(x.tid)));
-const v2PayOf=id=>book().filter(r=>r.type==="v2"&&r.vt===id);
+const v2PayOf=id=>{const x=book().find(r=>r.type==="v2t"&&r.id===id),tid=x&&x.tid;return book().filter(r=>r.type==="v2"&&(r.vt===id||(!r.vt&&!!tid&&r.tid===tid)))};  /* v1.26.0: a payment without vt still belongs to its trip by tid */
+const v2HasRent=x=>!(x&&x.nopay);
+const v2Slots=x=>!!(x&&((x.veh1&&x.veh1.kind)||(x.veh2&&x.veh2.kind)));
 const v2IsDone=x=>v2PayOf(x.id).length>0;
-const v2OpenList=()=>v2Imported().filter(x=>!x.cancelled&&!v2IsDone(x));
+const v2OpenList=()=>v2Imported().filter(x=>!x.cancelled&&!v2IsDone(x)&&v2HasRent(x));
+const v2NoPayList=()=>v2Imported().filter(x=>!x.cancelled&&!v2IsDone(x)&&!v2HasRent(x));
 const v2CancelList=()=>v2Imported().filter(x=>x.cancelled&&!v2IsDone(x));
 const v2DoneList=()=>v2Imported().filter(x=>v2IsDone(x));
-const v2Manual=()=>v2Recs().filter(r=>!r.vt||!v2Imported().some(x=>x.id===r.vt));
+const v2Manual=()=>v2Recs().filter(r=>r.vt?!v2Imported().some(x=>x.id===r.vt):!(r.tid&&v2Imported().some(x=>x.tid===r.tid)));
 function v2RouteLab(x){return (x.from||"")+" → "+(x.to||"")}
+function v2VehLines(x){if(!v2Slots(x))return [(x.veh||"—")+(x.who?" · "+x.who:"")];return [1,2].map(n=>{const v=x["veh"+n];if(!v||!v.kind)return "";return [t(n===1?"v2V1":"v2V2"),v.kind==="own"?t("v2Own"):t("v2Rent"),v.name,v.driver].filter(Boolean).join(" · ")}).filter(Boolean)}
+function v2VehHTML(x){return v2VehLines(x).map(s=>`<span class="v2VehL">${esc(s)}</span>`).join("")}
 function v2Row(x,cls){const c=v=>esc(cmoney(v,x.cur||"XAF"));return `<button type="button" class="sec v2TRow ${cls}" data-id="${esc(x.id)}"><b>🚐 ${esc(x.vno||x.tid||"")}</b> · ${esc(v2RL(x.route))} · ${esc(String(x.date||"").slice(0,10))} · ${esc(x.who||"")}<br><span class="hint">${esc(t("v2Paid"))}: ${c(x.paid)} · ${esc(t("v2Bal"))}: <b class="v2B">${c(x.bal)}</b></span></button>`}
 function v2ImpRow(x,can){const k=can?"button":"div",typ=can?' type="button" class="sec v2TRow" data-id="'+esc(x.id)+'"':' class="urow v2TRow"';
-  return `<${k}${typ}><b>${esc(String(x.date||"").slice(0,10))}</b> · ${esc(v2RouteLab(x))}<br><span class="hint">${esc(x.veh||"—")}${x.who?" · "+esc(x.who):""}</span></${k}>`}
-function v2FormHTML(u,x){const add=canKind("b","add");
+  return `<${k}${typ}><b>${esc(String(x.date||"").slice(0,10))}</b> · ${esc(v2RouteLab(x))}<br>${v2Slots(x)?v2VehHTML(x):`<span class="hint">${esc(x.veh||"—")}${x.who?" · "+esc(x.who):""}</span>`}${v2HasRent(x)?"":`<span class="v2NoPay">${esc(t("v2NoPay"))}</span>`}</${k}>`}
+function v2FormHTML(u,x){const add=canKind("b","add")&&v2HasRent(x);
   return `<div class="box" id="v2Form" data-id="${esc(x.id)}"><p class="hint mBalL"><b>🚐 ${esc(v2RouteLab(x))}</b></p>
-    <p class="hint">${esc(String(x.date||"").slice(0,10))}${x.veh?" · "+esc(x.veh):""}${x.who?" · "+esc(x.who):""}</p>
+    <p class="hint">${esc(String(x.date||"").slice(0,10))}${!v2Slots(x)&&x.veh?" · "+esc(x.veh):""}${!v2Slots(x)&&x.who?" · "+esc(x.who):""}</p>${v2Slots(x)?v2VehHTML(x):""}${v2HasRent(x)?"":`<p class="v2NoPay">${esc(t("v2NoPay"))}</p>`}
     ${add?`<label>${esc(t("mAmt").replace(" (CFA)",""))}</label><input id="v2Amt" inputmode="numeric" autocomplete="off">
     <label>${esc(t("mCurr"))}</label><div class="bSigns" id="v2CurB">${CC().map(c=>`<button type="button" class="sec v2Cur${v2Cur===c.id?" on":""}" data-c="${esc(c.id)}" style="min-height:56px">${esc(c.label)}</button>`).join("")}</div>
     <p class="err" id="v2Err"></p><div class="bSigns" id="v2Act" style="margin-top:18px"><button type="button" id="v2Done" style="min-height:64px;font-size:20px">${esc(t("v2DoneB"))}</button><button type="button" class="red" id="v2CancelB" style="min-height:64px;font-size:20px">${esc(t("v2CancelB"))}</button></div>`:""}</div>`}
-function v2HTML(u){fresh();const add=canKind("b","add"),adm=!!u.admin,open=v2OpenList(),canL=v2CancelList(),done=v2DoneList(),past=v2Manual();
+function v2HTML(u){fresh();const add=canKind("b","add"),adm=!!u.admin,open=v2OpenList(),nopay=v2NoPayList(),canL=v2CancelList(),done=v2DoneList(),past=v2Manual();
   const x=v2Open&&v2Imported().find(z=>z.id===v2Open);
   let h=`<div class="box" id="v2Box">`;
   if(adm||isDep(u))h+=`<button type="button" id="v2Pull" style="min-height:64px;font-size:20px">${esc(t("v2Pull"))}</button><p class="hint" id="v2PullOut">${esc(v2PullMsg)}</p>`;
   h+=`<h3>${esc(t("v2OpenL"))} (${open.length})</h3><div id="v2OpenList">${open.length?open.map(z=>v2ImpRow(z,add)).join(""):`<p class="hint">${esc(t("v2None"))}</p>`}</div>`;
-  if(done.length)h+=`<h3>✅ ${esc(t("v2Paid"))} (${done.length})</h3><div id="v2DoneList">${done.map(z=>{const p=v2PayOf(z.id)[0];return `<div class="urow"><span class="n">${esc(String(z.date||"").slice(0,10))} · ${esc(v2RouteLab(z))}</span><b>${p?esc(cmoney(p.amt,p.cur||"XAF")):""}</b></div>`}).join("")}</div>`;
+  if(nopay.length)h+=`<h3>${esc(t("v2NoPay"))} (${nopay.length})</h3><div id="v2NoPayList">${nopay.map(z=>v2ImpRow(z,true)).join("")}</div>`;
+  if(done.length)h+=`<h3>✅ ${esc(t("v2Paid"))} (${done.length})</h3><div id="v2DoneList">${done.map(z=>{const p=v2PayOf(z.id)[0];return `<div class="urow"><span class="n">${esc(String(z.date||"").slice(0,10))} · ${esc(p&&p.note?p.note:v2RouteLab(z))}${v2Slots(z)?v2VehHTML(z):""}</span><b>${p?esc(cmoney(p.amt,p.cur||"XAF")):""}</b></div>`}).join("")}</div>`;
   if(past.length||canL.length){const pr=past.map(r=>({d:String(r.date||"").slice(0,10),h:`<div class="urow"><span class="n">${esc(String(r.date||"").slice(0,10))} · ${esc(r.note||r.det||t("v2DayL"))}</span><b>${esc(cmoney(r.amt,r.cur||"XAF"))}</b></div>`})).concat(canL.map(z=>({d:String(z.date||"").slice(0,10),h:`<div class="urow v2CanRow"><span class="n">${esc(String(z.date||"").slice(0,10))} · ${esc(v2RouteLab(z))}</span><b>${esc(t("v2Cancel"))}</b></div>`})));pr.sort((a,b)=>b.d.localeCompare(a.d));
     h+=`<h3>${esc(t("v2Past"))} (${pr.length})</h3><div id="v2PastList">${pr.map(x=>x.h).join("")}</div>`}
   h+=`</div>`;
@@ -1008,18 +1019,18 @@ function v2HTML(u){fresh();const add=canKind("b","add"),adm=!!u.admin,open=v2Ope
 function bindV2(u){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};const ai=$("v2Amt"),ve=$("v2Err");if(ai&&ve)ai.oninput=()=>{ve.style.display="none"};
   on("v2Pull",()=>{if(!(u.admin||isDep(u)))return;const o=$("v2PullOut");if(!sUrl()){v2PullMsg=t("ncT");if(o)o.textContent=v2PullMsg;return}v2PullMsg="…";if(o)o.textContent=v2PullMsg;
     api({action:"vehiclePull",token:sTok()||undefined,since:0,changes:[]}).then(j=>{const r=j&&j.v2||{};v2PullMsg=j&&j.ok?"✅ "+(r.added||0)+" / "+(r.cancelled||0):(j&&j.error==="rotation_read"?"⚠️ Rotation: "+(j.msg||""):t("noAccess"));syncNow().then(()=>render())}).catch(()=>{v2PullMsg=t("ncT");render()})});
-  document.querySelectorAll("#v2OpenList .v2TRow[data-id]").forEach(b=>b.onclick=()=>{v2Open=b.dataset.id;v2Cur="";render()});
+  document.querySelectorAll("#v2OpenList .v2TRow[data-id],#v2NoPayList .v2TRow[data-id]").forEach(b=>b.onclick=()=>{v2Open=b.dataset.id;v2Cur="";render()});
   document.querySelectorAll(".v2Cur").forEach(b=>b.onclick=()=>{v2Cur=b.dataset.c||"";document.querySelectorAll(".v2Cur").forEach(x=>x.classList.toggle("on",x===b));const e=$("v2Err");if(e)e.style.display="none"});
   on("v2Done",()=>{if(!canKind("b","add")||!v2Open)return;const e=$("v2Err"),a=num(($("v2Amt")||{}).value);if(!(a>0)){if(e){e.textContent=t("mBad");e.style.display="block"}return}
     if(v2Cur!=="XAF"&&v2Cur!=="LYD"){if(e){e.textContent=t("v2CurNeed");e.style.display="block"}return}
-    const x=v2Imported().find(z=>z.id===v2Open);if(!x||x.cancelled||v2IsDone(x))return;
+    const x=v2Imported().find(z=>z.id===v2Open);if(!x||x.cancelled||v2IsDone(x)||!v2HasRent(x))return;
     const id="b"+Date.now()+Math.random().toString(36).slice(2,5),note=v2RouteLab(x)+(x.veh?" · "+x.veh:"");
     if(put("b",id,{id:id,type:"v2",vt:x.id,tid:x.tid,part:"day",amt:a,cur:v2Cur,date:today(),who:x.who||u.name,note:note,det:x.det||"",by:u.name,at:new Date().toISOString()})===false)return;
     v2Open="";v2Cur="";toast(t("v2Saved"));render()});
   on("v2CancelB",()=>{if(!canKind("b","add")||!v2Open)return;const x=v2Imported().find(z=>z.id===v2Open);if(!x||x.cancelled||v2IsDone(x))return;
     const d={id:x.id,type:"v2t",tid:x.tid,src:"rotation",date:x.date,from:x.from,to:x.to,veh:x.veh,who:x.who,det:x.det,cancelled:1,by:u.name,at:new Date().toISOString()};
     if(put("b",x.id,d)===false)return;v2Open="";v2Cur="";toast(t("v2Cancel"));render()})}
-window.TMC.money.v2Imported=v2Imported;window.TMC.money.v2Manual=v2Manual;window.TMC.money.v2OpenList=v2OpenList;
+window.TMC.money.v2Imported=v2Imported;window.TMC.money.v2Manual=v2Manual;window.TMC.money.v2OpenList=v2OpenList;window.TMC.money.v2NoPayList=v2NoPayList;window.TMC.money.v2DoneList=v2DoneList;
 function recBox(u,types){if(!canKind("m","view"))return "";const L_=visRecs().filter(r=>types.indexOf(r.type)>=0),S=mAllRec?L_:L_.slice(0,30);
   return `<div class="box" id="mListBox"><h3>${esc(t(payAll(u)?"mList":"mMine"))} (${L_.length})</h3>${S.length?S.map(recRow).join(""):`<p class="hint">${esc(t("mNone"))}</p>`}${S.length<L_.length?`<button type="button" class="sec sm" id="mAllRec">${esc(t("mShowAll"))}</button>`:""}</div>`}
 /* v11: the month's pay list. Fixed monthly salaries (Excavator driver, Chefs, Military, … = whoever has a fixed amount) and Hausa wages
