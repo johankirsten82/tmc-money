@@ -24,7 +24,7 @@
  "NAME": "TMC Money",
  "SHORT": "TMC Money",
  "VER": 22,
- "VERSION": "1.26.0",
+ "VERSION": "1.27.0",
  "REPORT_COLOR": "#1B7F3B",
  "COLOR": "#15803d",
  "COLOR_DARK": "#14532d",
@@ -246,6 +246,7 @@ nav.tabs .tlab{display:block;width:100%;font-size:13px;line-height:1.1;font-weig
 #updGo{position:fixed;inset:0;z-index:99999;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:18px}#updGo img{width:96px;height:96px;border-radius:20px}#updGo b{font-size:30px;line-height:1.25;color:#0f172a}#updGo span{font-size:20px;color:#475569}#updGo i{width:64px;height:64px;border:7px solid #e2e8f0;border-top-color:#0f766e;border-radius:50%;animation:updSp 1s linear infinite}@keyframes updSp{to{transform:rotate(360deg)}}
 .modal{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
 .ncW{background:#fee2e2;border:1px solid #dc2626;color:#7f1d1d}
+/* v1.27.0 */.lowW{background:#fee2e2;border:2px solid #dc2626;color:#7f1d1d}.lowW .lowH{font-size:20px;display:block;margin-bottom:4px}.lowW p{margin:6px 0;font-size:17px}.monNav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0}.monNav button{width:auto;min-width:72px;min-height:56px;margin:0;font-size:24px}.monNav button:disabled{opacity:.35}.monNav .monL{font-size:20px;text-align:center;flex:1}.wgRow .mStep input{width:84px;min-height:56px;font-size:28px;text-align:center;font-weight:800;margin:0}.wgPay{min-height:56px;font-size:19px;margin-top:6px}.cbpT{width:100%}.cbpT td,.cbpT th{white-space:nowrap}.cbpT .cbpDs td{white-space:normal;border-bottom:0;padding-bottom:0;font-weight:600}.lowW .lowL{font-size:15px}
 .qr{width:240px;height:240px;max-width:80vw;max-height:80vw;background:#fff}.qrCv{display:block;width:min(280px,86vw);height:auto;aspect-ratio:1;margin:10px auto;background:#fff;padding:10px;border-radius:12px;direction:ltr}#shareQrCv,#shareQrUrl{direction:ltr}
 
 /*TMC-SIGNIN v2 (VER 17: Name + Surname) — shared sign-in block. Copy as-is. Only --tmcS-c/--tmcS-cd (colour), the logo and the app name may differ.*/
@@ -397,6 +398,11 @@ let R=L.j("recs",{}),dirty=L.j("dirty",{});
 let dev=L.get("dev");if(!dev){dev="d"+Math.random().toString(36).slice(2,10);L.set("dev",dev)}
 const saveR=()=>{L.sj("recs",R);L.sj("dirty",dirty)};
 const all=kind=>Object.keys(R).map(k=>R[k]).filter(r=>r.kind===kind&&!r.del).map(r=>r.data);
+/* TMC STAFF LINK (9 Dec 2026): people from TMC Staff reach this phone as read-only "sf" records from this app's OWN server (kept in this app's own store, so they work offline).
+   Pick lists add them; nothing is ever written back to Staff; old records keep the names they were saved with. People marked Left are not offered. */
+function staffPeople(){return all("sf").filter(p=>p&&p.name&&p.status!=="left").sort((a,b)=>String(a.name).localeCompare(String(b.name)))}
+function staffNames(extra){const S={};(extra||[]).forEach(n=>{n=String(n==null?"":n).trim();if(n)S[n.toLowerCase().replace(/\s+/g," ")]=n});staffPeople().forEach(p=>{const k=String(p.name).toLowerCase().replace(/\s+/g," ");if(!S[k])S[k]=p.name});return Object.values(S).sort((a,b)=>a.localeCompare(b))}
+window.TMC=Object.assign(window.TMC||{},{staffPeople:staffPeople,staffNames:staffNames});
 /* ADMIN FIX RULE: staff may only ADD. Changing/deleting an existing record (not "u") is Admin-only; the server enforces it too. */
 /* PERMISSIONS: the Admin ticks what each person may do (CONFIG.PERMS). Admin = everything. The server checks too. */
 function permsOf(u){return u&&Array.isArray(u.perms)?u.perms:(C.PERM_DEFAULT||[])}
@@ -445,7 +451,7 @@ Object.assign(window.TMC,{isDep:isDep,canApproveUsers:canApproveUsers,setDeputy:
 /* VER 9 = base VER 6 ADMIN FIX RULE (phone): role + token decide, never the team code alone. Admin with a token = fix, even if a team code is saved.
    A team-code phone with no token counts as staff (the server refuses its fixes). See tmc-base tests/admin_fix_test_spec.md. */
 function canFix(){const m=me();if(!(m&&m.admin))return false;return !!(sTok()||!sCode())}
-function put(kind,id,data){if(updLock){toast(t("updGo"));return false}const k=kind+":"+id;if(kind==="u"&&R[k]&&!R[k].del&&isMain(R[k].data)&&!mainKept(data)){toast(t("dscMain"));return false}if(kind==="u"&&!depUOk(k,data)){toast(t("depNo"));return false}/* VER 16 */if(kind!=="u"&&R[k]&&!R[k].del&&!canFix()&&!depApOk(kind,R[k].data,data)){alert(t("fixOnly"));return false}if(kind!=="u"&&!R[k]&&!canKind(kind,"add")){alert(t("noAccess"));return false}if((kind==="b"||kind==="m")&&data&&typeof data==="object"&&!data.holder&&data.type!=="give"&&(!R[k]||R[k].del)&&me()&&(isMain(me())||isDep(me())))data=Object.assign({},data,{holder:potNK(me())});const u=Math.max(Date.now(),R[k]?R[k].u+1:0);R[k]={kind:kind,id:String(id),u:u,del:0,data:data};dirty[k]=1;saveR();syncSoon();return true}
+function put(kind,id,data){if(kind==="sf")return false;/* Staff people are read-only */if(updLock){toast(t("updGo"));return false}const k=kind+":"+id;if(kind==="u"&&R[k]&&!R[k].del&&isMain(R[k].data)&&!mainKept(data)){toast(t("dscMain"));return false}if(kind==="u"&&!depUOk(k,data)){toast(t("depNo"));return false}/* VER 16 */if(kind!=="u"&&R[k]&&!R[k].del&&!canFix()&&!depApOk(kind,R[k].data,data)){alert(t("fixOnly"));return false}if(kind!=="u"&&!R[k]&&!canKind(kind,"add")){alert(t("noAccess"));return false}if((kind==="b"||kind==="m")&&data&&typeof data==="object"&&!data.holder&&data.type!=="give"&&(!R[k]||R[k].del)&&me()&&(isMain(me())||isDep(me())))data=Object.assign({},data,{holder:potNK(me())});const u=Math.max(Date.now(),R[k]?R[k].u+1:0);R[k]={kind:kind,id:String(id),u:u,del:0,data:data};dirty[k]=1;saveR();syncSoon();return true}
 function remove(kind,id){if(updLock){toast(t("updGo"));return false}const k=kind+":"+id;if(kind==="u")return false;if(kind!=="u"&&!canFix()){alert(t("fixOnly"));return false}const u=Math.max(Date.now(),R[k]?R[k].u+1:0);R[k]={kind:kind,id:String(id),u:u,del:1,data:null};dirty[k]=1;saveR();syncSoon();return true}
 /* fix(): Admin changes one field; old value, Admin name and time are kept in data._fix (audit column) and the server "Fix log" tab. */
 function fix(kind,id,field,val){if(!canFix())return false;const k=kind+":"+id,r=R[k];if(!r||r.del)return false;const d=Object.assign({},r.data),old=d[field];if(String(old)===String(val))return true;
@@ -547,7 +553,7 @@ function render(){
   const u=me();
   if(!u){A.innerHTML=signinHTML();bindSignin();return}
   flow=null;
-  if(tab==="users"&&!canApproveUsers(u))tab="home";if(tab==="work"&&!workOk(u))tab="home";if((tab==="tSal"||tab==="tLoan")&&!payOk(u))tab="home";if(tab==="veh2"&&!extraTabs(u).length)tab="home";if(tab==="carry")tab="home";if(tab==="give"&&!canGive(u))tab="home";if(tab==="sfund"&&!(isMain(u)&&canKind("b","add")))tab="home";if(tab==="ldout"&&!(isMain(u)&&canKind("b","add")))tab="home";if(tab==="shop"&&!shopOk(u))tab="home";if(tab==="reports"&&!(repOk(u)&&REPORTS.length))tab="home";
+  if(tab==="users"&&!canApproveUsers(u))tab="home";if(tab==="work"&&!workOk(u))tab="home";if((tab==="tSal"||tab==="tLoan")&&!payOk(u))tab="home";if(tab==="veh2"&&!extraTabs(u).length)tab="home";if(tab==="carry")tab="home";if(tab==="give"&&!canGive(u))tab="home";if(tab==="sfund"&&!(isMain(u)&&canKind("b","add")))tab="home";if(tab==="ldout"&&!(isMain(u)&&canKind("b","add")))tab="home";if(tab==="shop"&&!shopOk(u))tab="home";if(tab==="reports"&&!(repOk(u)&&REPORTS.length))tab="home";if(tab==="wages"&&!wgOk(u))tab="home";if(tab==="cbook"&&!cbpOk(u))tab="home";if(tab!=="tSal")wgPay=null;
   A.innerHTML=`<header id="hBand"><img src="icons/icon-192.png" alt=""><div class="t"><span class="tN">${esc(C.SHORT)}</span><span class="hVer" id="hVer" dir="ltr">${esc(appLabel())}</span></div><span class="hS" id="hS"><span id="sDot" class="dot"></span><span id="sTime" class="sTime"></span></span><select id="hLang" class="hLang" aria-label="Language">${LANGS.map(l=>`<option value="${l}"${l===lang?" selected":""}>${l.toUpperCase()}</option>`).join("")}</select></header>
   <main><div id="ncW" class="bar ncW"></div><div id="updW" class="bar updW"></div><div id="pendW" class="bar pendW"></div><div id="view">${viewHTML(u)}</div></main>
   <nav class="tabs">${tabsOf(u).map(x=>navBtn(...x)).join("")}</nav>`;
@@ -556,8 +562,8 @@ function render(){
 /* v9: bottom bar = at most 5 tabs (Home, Money, Reports, Users, Settings). Home tiles = every screen; where a tile is also a tab it has the same screen, icon, name and order. */
 function tabsOf(u){return [["home","🏠"],...(repOk(u)&&REPORTS.length?[["reports","📊"]]:[]),["share","📲"],...(canApproveUsers(u)?[["users","👥",users().filter(x=>x.status==="pending").length]]:[]),["settings","⚙️"]]}
 /* screens opened from a Home tile belong to Home; What I can do / Sync belong to Settings (tab highlight only) */
-const TABOF={work:"home",tSal:"home",tLoan:"home",veh2:"home",sfund:"home",ldout:"home",shop:"home",give:"home",can:"settings"};
-function homeTiles(u){return [...(workOk(u)?[["work","💰"]]:[]),...(shopOk(u)?[["shop","🛒"]]:[]),...(payOk(u)?[["tSal","💵"],["tLoan","🤝"]]:[]),...extraTabs(u),...(canGive(u)?[["give","🤲"]]:[]),...(isMain(u)&&canKind("b","add")?[["sfund","🏦"],["ldout","🪙"]]:[])]}
+const TABOF={work:"home",tSal:"home",tLoan:"home",veh2:"home",sfund:"home",ldout:"home",shop:"home",give:"home",wages:"home",cbook:"home",can:"settings"};
+function homeTiles(u){return [...(workOk(u)?[["work","💰"]]:[]),...(shopOk(u)?[["shop","🛒"]]:[]),...(payOk(u)?[["tSal","💵"],["tLoan","🤝"]]:[]),...extraTabs(u),...(canGive(u)?[["give","🤲"]]:[]),...(isMain(u)&&canKind("b","add")?[["sfund","🏦"],["ldout","🪙"]]:[]),...(wgOk(u)?[["wages","👷"]]:[]),...(cbpOk(u)?[["cbook","📒"]]:[])]}
 function shopOk(u){return workOk(u)&&canKind("b","add",u)}
 function repOk(u){u=u||me();return !!u&&(!!u.admin||can("reports",u))}
 function workOk(u){return (C.PERMS||[]).length===0||["view","add","reports","export"].some(p=>can(p,u))}
@@ -677,6 +683,8 @@ function viewHTML(u){
   const _gv=gvBannerHTML(u);
   if(tab==="work")return _gv+workHTML(u);
   if(tab==="tSal")return _gv+salHTML(u);
+  if(tab==="wages")return _gv+wagesHTML(u);
+  if(tab==="cbook")return _gv+cbookHTML(u);
   if(tab==="tLoan")return _gv+loanHTML(u);
   if(tab==="veh2")return _gv+v2HTML(u);
   if(tab==="sfund")return _gv+sfHTML(u);
@@ -691,7 +699,7 @@ function viewHTML(u){
   if(tab==="reports")return _gv+repScreenHTML(u);
   const np=users().filter(x=>x.status==="pending").length;
   return `<div class="box hhero" id="hHero"><img src="icons/icon-192.png" alt="" width="64" height="64"><div><h2>${esc(C.NAME)}</h2><div id="hDate">${esc(new Date().toLocaleDateString(dLoc(),{weekday:"long",day:"numeric",month:"long",year:"numeric"}))}</div><div class="hhi" id="hHello">👋 ${esc(t("hello"))}, ${esc(u.name)}</div></div></div><button type="button" class="sec loBand" id="hOut">${esc(t("logout"))}</button>
-  ${homeMoney(u)}${_gv}
+  ${lowHTML(u)}${homeMoney(u)}${_gv}
   <div id="hGrid">${(()=>{const tb=tabsOf(u).map(x=>x[0]),tl=([k,ic,n])=>`<button type="button" class="tile" data-tab="${k}"${k==="can"?' id="hCan"':""}><b>${ic}</b>${esc(t(k))}${n?` (${n})`:""}</button>`;return homeTiles(u).map(x=>tb.includes(x[0])?`<div class="tiles">${tl(x)}</div>`:tl(x)).join("")})()}</div>`;
 }
 /* ---- PHOTO: every photo field = 2 big buttons (camera OR phone gallery), same handler ----
@@ -916,11 +924,11 @@ function repHTML(per){const L_=recs(),now=perKey(today(),per),cur=tot(L_.filter(
 function recRow(r){const p=prof(r.sid)||{name:r.sname||r.sid},ic={salary:"💵",loan:"🤝",repay:"↩️"}[r.type]||"•";
   return `<div class="urow mRec" data-id="${esc(r.id)}" data-type="${esc(r.type)}"><span class="n">${ic} <b class="mA">${esc(money(r.amt))}</b> · ${esc(p.name)}</span><span class="hint">${esc(r.date)} · ${esc(ppLab(p,r.pp))}${r.type==="repay"?" · "+esc(t(r.rhow==="deduct"?"mDed":"mCashR")):""}${r.type==="loan"?` · <span class="mDue">⏳ ${esc(t("loanDue"))} ${esc(r.due||addMonth(String(r.date||"").slice(0,10)))}</span>`:""}${r.note?" · "+esc(r.note):""} · ${esc(r.by)}</span>${fixBtn("m",r.id,"amt")}${fixBtn("m",r.id,"date")}${fixBtn("m",r.id,"note")}${fixedNote(r)}</div>`}
 function formHTML(u){const P=profiles().filter(p=>p.status!=="Inactive"),sel=mSel||(payAll(u)?"":myId()),p=prof(sel)||P[0];if(!p)return "";const b=bal(p);
-  const pre=mForm==="salary"&&b.duePP>0?b.duePP:"";
+  const wg=mForm==="salary"&&wgPay&&wgPay.sid===p.id?wgPay:null,pre=wg?wg.amt:(mForm==="salary"&&b.duePP>0?b.duePP:"");
   return `<div class="box" id="mForm" data-type="${esc(mForm)}">
    <label>${esc(t("mWho"))}</label><select id="mWhoS">${P.map(x=>`<option value="${esc(x.id)}"${x.id===p.id?" selected":""}>${esc(x.name)}</option>`).join("")}</select>
    ${mForm==="repay"?`<p class="hint mNoteBig" id="mRepH">💵 ${esc(t("repCash"))}</p>`:""}${mForm==="loan"?`<p class="hint mNoteBig" id="mDueL">⏳ ${esc(t("loanDueH").replace("%d",addMonth(today())))}</p>`:""}
-   ${mForm==="salary"?`<p class="hint" id="mDueHint">${esc(t("mDueP"))} (${esc(ppLab(p,b.pp))}): <b>${b.duePP==null?"—":esc(money(b.duePP))}</b>${isDay(p)?` = ${b.days} × ${esc(money(p.rate))}`:""}</p>`:""}
+   ${wg?`<p class="hint mNoteBig" id="mWgHint">👷 ${esc(t("wgFor"))} ${esc(monLab(wg.pp))}: <b>${esc(money(wg.amt))}</b></p>`:""}${mForm==="salary"&&!wg?`<p class="hint" id="mDueHint">${esc(t("mDueP"))} (${esc(ppLab(p,b.pp))}): <b>${b.duePP==null?"—":esc(money(b.duePP))}</b>${isDay(p)?` = ${b.days} × ${esc(money(p.rate))}`:""}</p>`:""}
    <label>${esc(t("mAmt"))}</label><input id="mAmt" inputmode="numeric" autocomplete="off" value="${esc(pre)}">
    <label>${esc(t("mDate"))}</label><input id="mDate" type="date" value="${today()}">
    <label>${esc(t("mHow"))}</label><select id="mHowS">${["Cash","Bank transfer","Mobile money"].map(x=>`<option${(p.how||"Cash")===x?" selected":""}>${esc(x)}</option>`).join("")}</select>
@@ -934,7 +942,7 @@ function daysHTML(u){const P=profiles().filter(p=>isDay(p)&&p.status!=="Inactive
    <div class="mStep"><button type="button" class="sec mDM" data-sid="${esc(p.id)}">−</button><b class="mDV">${v}</b><button type="button" class="sec mDP" data-sid="${esc(p.id)}">+</button></div>
    <div class="hint mDPay">${v} × ${r==null?"—":esc(money(r))} = <b>${r==null?"—":esc(money(v*r))}</b></div></div>`}).join("")}
    <button type="button" id="mDaySave">${esc(t("mDaySave"))}</button></div>`}
-function addPHTML(){const G=groups();return `<button type="button" class="sec" id="mAddPB">${esc(t("mAddP"))}</button>`+(mAddP?`<div id="mNewP"><label>${esc(t("mName"))}</label><input id="mNPName" autocomplete="off"><select id="mNPGroup"><option value=""></option>${Object.keys(G).map(g=>`<option value="${esc(g)}">${esc(grpLab(g))}</option>`).join("")}</select><p class="err" id="mNPErr"></p><button type="button" id="mNPSave">${esc(t("mSave"))}</button></div>`:"")}
+function addPHTML(){const G=groups();return `<button type="button" class="sec" id="mAddPB">${esc(t("mAddP"))}</button>`+(mAddP?`<div id="mNewP"><label>${esc(t("mName"))}</label><input id="mNPName" list="sfDL" autocomplete="off" spellcheck="false">${sfNameDL()}<select id="mNPGroup"><option value=""></option>${Object.keys(G).map(g=>`<option value="${esc(g)}">${esc(grpLab(g))}</option>`).join("")}</select><p class="err" id="mNPErr"></p><button type="button" id="mNPSave">${esc(t("mSave"))}</button></div>`:"")}
 const addMonth=d=>{const x=new Date(String(d||today()).slice(0,10)+"T12:00:00"),m=x.getMonth();x.setMonth(m+1);if(x.getMonth()!==(m+1)%12)x.setDate(0);return ymd(x)};
 window.TMC.money.addMonth=addMonth;
 function staffHTML(u){if(!u.admin)return "";const P=profiles(),G=groups();
@@ -1048,7 +1056,7 @@ function salPersonHTML(u,p){const b=bal(p),sa=salAt(p,today()),r=num(p.rate);
   ${canKind("m","add")?`<div class="tiles one"><button type="button" class="tile" id="salPay"><b>💵</b>${esc(t("salPay"))}</button></div>`:""}
   ${u.admin?`<button type="button" class="sec" id="salPEd">${esc(t("salEd"))}</button>
   ${salRem?`<div class="box" id="salRemBox"><p><b>${esc(t("salRemQ").replace("{n}",p.name))}</b></p><button type="button" class="red" id="salRemY">${esc(t("salRemY"))}</button></div>`:`<button type="button" class="red" id="salRemB">${esc(t("salRem"))}</button>`}`:""}</div>`}
-function addStHTML(){const G=groups();return `<div class="box" id="mNewP"><label>${esc(t("mName"))}</label><input id="mNPName" autocomplete="off" spellcheck="false">
+function addStHTML(){const G=groups();return `<div class="box" id="mNewP"><label>${esc(t("mName"))}</label><input id="mNPName" list="sfDL" autocomplete="off" spellcheck="false">${sfNameDL()}
   <label>${esc(t("mGroup"))}</label><select id="mNPGroup"><option value=""></option>${Object.keys(G).map(g=>`<option value="${esc(g)}">${esc(grpLab(g))}</option>`).join("")}</select>
   <label>${esc(t("mPType"))}</label><select id="mNPType"><option value="fixed">${esc(t("salMon"))}</option><option value="day">${esc(t("mDayR"))}</option></select>
   <label>${esc(t("salAmt"))}</label><input id="mNPAmt" inputmode="numeric" autocomplete="off" placeholder="CFA"><p class="err" id="mNPErr"></p><button type="button" id="mNPSave">${esc(t("mSave"))}</button></div>`}
@@ -1323,10 +1331,10 @@ function cashBox(id){if(!canKind("b","view"))return "";rateFetch();const r=rateG
 </div>`}).join("")}${tripList(true)}</div>`}
 /* v9: "Who took it" = Money's own name list (kind "w", seeded once on the server from the Purchases user names; Admin adds/removes). */
 let wOpen=false;
-function takers(){return memo("takers",()=>allM("w").filter(w=>w&&w.name).slice().sort((a,b)=>String(a.name).localeCompare(String(b.name))))}
+function takers(){return memo("takers",()=>{const o={};allM("w").filter(w=>w&&w.name).forEach(w=>{o[NK(w.name)]=w});staffPeople().forEach(p=>{const k=NK(p.name);if(!o[k])o[k]={id:"sf:"+p.id,name:p.name,src:"staff"}});return Object.values(o).sort((a,b)=>String(a.name).localeCompare(String(b.name)))})}  /* v1.27.0: + TMC Staff names */
 function whoSel(u){const L_=takers().map(w=>w.name);if(!L_.some(n=>NK(n)===NK(u.name)))L_.unshift(u.name);
   return `<select id="bWho">${L_.map(n=>`<option value="${esc(n)}"${NK(n)===NK(u.name)?" selected":""}>${esc(n)}</option>`).join("")}</select>`}
-function namesHTML(){if(!canKind("w","add"))return "";const W=takers();let h=`<button type="button" class="sec" id="wEdB" aria-expanded="${wOpen}">${esc(t("wNames"))} (${W.length}) ${wOpen?"▾":"▸"}</button>`;
+function namesHTML(){if(!canKind("w","add"))return "";const W=ownTakers();let h=`<button type="button" class="sec" id="wEdB" aria-expanded="${wOpen}">${esc(t("wNames"))} (${W.length}) ${wOpen?"▾":"▸"}</button>`;
   if(!wOpen)return h;
   return h+`<div class="box" id="wBox">${W.map(w=>`<div class="urow wRow" data-id="${esc(w.id)}"><span class="n">${esc(w.name)}</span><button type="button" class="red sm wDel" data-id="${esc(w.id)}" aria-label="❌">❌</button></div>`).join("")}
     <label>${esc(t("wNew"))}</label><input id="wName" autocomplete="off" spellcheck="false"><p class="err" id="wErr"></p><button type="button" id="wAdd">${esc(t("wAdd"))}</button></div>`}
@@ -1368,7 +1376,7 @@ function bindBook(u){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
   on("wAdd",()=>{const n=$("wName").value.trim().replace(/\s+/g," "),e=$("wErr");if(!n||!canKind("w","add"))return;const id=NK(n);
     if(takers().some(w=>w.id===id||NK(w.name)===id)){e.textContent=t("wDupe");e.style.display="block";return}
     if(put("w",id,{id:id,name:n,src:"manual",by:u.name,at:new Date().toISOString()})===false)return;render()});
-  document.querySelectorAll(".wDel").forEach(b=>b.onclick=()=>{const w=takers().find(x=>x.id===b.dataset.id);if(!w||!confirm(t("wDelQ").replace("%n",w.name)))return;remove("w",w.id);render()});on("bX",()=>{bForm=null;bPhoto="";v2Route="";render()});bindV2(u);
+  document.querySelectorAll(".wDel").forEach(b=>b.onclick=()=>{const w=ownTakers().find(x=>x.id===b.dataset.id);if(!w||!confirm(t("wDelQ").replace("%n",w.name)))return;remove("w",w.id);render()});on("bX",()=>{bForm=null;bPhoto="";v2Route="";render()});bindV2(u);
   document.querySelectorAll('input[data-ph="bPh"]').forEach(i=>i.onchange=()=>{const f=i.files&&i.files[0];if(!f)return;window.TMC.lastPhotoFrom=i.hasAttribute("capture")?"camera":"phone";shrinkPhoto(f,800,0.6).then(d=>{bPhoto=d;window.TMC.lastPhoto=d;const im=$("bPhImg");if(im){im.src=d;im.style.display="block"}}).catch(()=>{});i.value=""});
   {const bn=$("bNote"),be=$("bErr");if(bn&&be)bn.oninput=()=>{be.style.display="none"}}
   on("bSave",()=>{const e=$("bErr"),dual=bForm==="trip"||bForm==="ret";const a=num($("bAmt")&&$("bAmt").value),aL=dual?num(($("bAmtL")||{}).value):0;
@@ -1549,10 +1557,10 @@ function bindWork(u){
   document.querySelectorAll(".mRH").forEach(b=>b.onclick=()=>{mDays.rh=b.dataset.rh;render()});
   on("mSave",()=>{const a=num($("mAmt").value);if(!(a>0)){const e=$("mErr");e.textContent=t("mBad");e.style.display="block";return}
     const sid=$("mWhoS").value,p=prof(sid),date=$("mDate").value||today(),id="m"+Date.now()+Math.random().toString(36).slice(2,5);
-    const d={id:id,sid:sid,sname:p.name,type:mForm,amt:a,date:date,pp:ppOf(p,date),how:$("mHowS").value,ref:$("mRef").value.trim(),note:$("mNote").value.trim(),by:u.name,at:new Date().toISOString()};
+    const wg=mForm==="salary"&&wgPay&&wgPay.sid===sid?wgPay:null;const d={id:id,sid:sid,sname:p.name,type:mForm,amt:a,date:date,pp:wg?wg.pp:ppOf(p,date),how:$("mHowS").value,ref:$("mRef").value.trim(),note:$("mNote").value.trim(),by:u.name,at:new Date().toISOString()};
     if(mForm==="repay"){if(!u.admin)return;d.rhow="cash"}if(mForm==="loan")d.due=addMonth(date);
     if(mForm==="salary"&&isDay(p)){d.days=daysOf(sid,d.pp);d.rate=num(p.rate)}
-    if(put("m",id,d)===false)return;draftClear("mNote");mForm=null;mSel=null;render()});
+    if(put("m",id,d)===false)return;draftClear("mNote");mForm=null;mSel=null;if(wg){wgPay=null;tab="wages"}render()});
   document.querySelectorAll(".mDM,.mDP").forEach(b=>b.onclick=()=>{const s=b.dataset.sid,p=prof(s),have=daysOf(s,ppOf(p)),v=mDays[s]!=null?mDays[s]:have;mDays[s]=Math.max(0,Math.min(perOf(p)==="m"?31:14,v+(b.classList.contains("mDP")?1:-1)));render()});
   on("mDaySave",()=>{Object.keys(mDays).forEach(s=>{const p=prof(s);if(!p||!isDay(p))return;const pp=ppOf(p),diff=mDays[s]-daysOf(s,pp);if(!diff)return;
     const id="d"+Date.now()+Math.random().toString(36).slice(2,5);put("d",id,{id:id,sid:s,pp:pp,days:diff,by:u.name,at:new Date().toISOString()})});const rh=mDays.rh;mDays={rh:rh};render()});
@@ -1642,6 +1650,7 @@ function syncHTML(u){
 function settingsHTML(u){
   return `<div class="box"><h3>🌐 ${esc(t("lang"))}</h3>${langBtns()}</div>
   <div class="box"><button type="button" class="sec" id="hCan" data-tab="can">✅ ${esc(t("can"))}</button><button type="button" id="hOpenSync">🔄 ${esc(t("sync"))}</button></div>
+  ${lowSetHTML(u)}
   <div class="box"><h3>ℹ️ ${esc(t("ver"))} ${esc(appLabel())}</h3><button type="button" class="sec" id="uChk">${esc(t("updChk"))}</button><p class="hint" id="uMsg"></p></div>
 `;
 }
@@ -1655,7 +1664,7 @@ function bindMain(u){
   on("uChk",()=>checkUpdate(true));
   document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;L.set("lang",lang);render()});
   on("hOut",logout);on("sWipe",wipe);
-  if(["home","work","tSal","tLoan","veh2","sfund","ldout","shop","give"].indexOf(tab)>=0)bindWork(u);else gvBind(u);if(tab==="reports")bindRep(u);if(tab==="users")bindUsers();
+  if(["home","work","tSal","tLoan","veh2","sfund","ldout","shop","give"].indexOf(tab)>=0)bindWork(u);else gvBind(u);bindV127(u);if(tab==="reports")bindRep(u);if(tab==="users")bindUsers();
   draftBind(u);
 }
 async function logout(){
@@ -1884,6 +1893,150 @@ function gvMount(){const u=me(),V=$("view");if(!u||!V)return;
    validation fail just return (stay). Do not auto-go-back from put itself — only form Saves. */
 function afterSave(ok){if(ok===false)return false;document.querySelectorAll("[data-form]").forEach(el=>{if(el.dataset.form)formDraftClear(el.dataset.form)});navClear();NAV.saved=1;navGoBack();return true}
 window.TMC.nav=NAV;window.TMC.navBack=navGoBack;window.TMC.navDirty=navDirty;window.TMC.afterSave=afterSave;
+/* ===== MONEY v1.27.0 (10 Dec 2026, Johan: "Do all 4 now please"): 👷 Wages, 📒 Cash book PDF, ⚠️ low-cash warning on Home, names from TMC Staff.
+   Big Home tiles only; the bottom bar stays the 5 standard tabs. Nothing here moves cash or changes who holds it; nothing pays by itself. ===== */
+Object.assign(T.en,{wages:"Wages",cbook:"Cash book PDF",wgT:"Hausa wages",wgH:"Days worked × day rate. Check the list, then tap Pay for each person.",wgTot:"Total wages",wgPaid:"Paid",wgLeft:"Still to pay",wgSave:"💾 Save days",wgSaved:"Days saved",wgPay:"💵 Pay",wgNone:"No day-rate workers yet. Add them in Salaries.",wgDay:"a day",wgDone:"✅ Paid",wgFor:"Wages for",
+ lowT:"Low cash",lowLim:"limit",lowSet:"🔔 Low-cash warning",lowH:"A red warning shows on Home when the Admin's or a Deputy's cash is below this. 0 = off.",lowCfa:"CFA limit",lowLyd:"Dinar (LYD) limit",lowSaved:"Saved",
+ cbpH:"One line per day. Opening balance at the top, closing balance at the bottom. CFA and Dinar apart.",cbpShare:"📤 Share PDF",cbpSave:"📥 Save PDF",cbpMaking:"Making the PDF…",cbpOpen:"Opening balance",cbpClose:"Closing balance",cbpTot:"Totals",cbpIn:"Money in",cbpOut:"Money out",cbpBal:"Balance",cbpDesc:"Description",cbpDate:"Date",cbpPage:"Page",cbpMade:"Made",cbpNo:"No cash moved this month.",cbpTitle:"Cash book"});
+Object.assign(T.fr,{wages:"Salaires journaliers",cbook:"Livre de caisse PDF",wgT:"Salaires Haoussa",wgH:"Jours travaillés × tarif journalier. Vérifiez la liste, puis touchez Payer pour chaque personne.",wgTot:"Total des salaires",wgPaid:"Payé",wgLeft:"Reste à payer",wgSave:"💾 Enregistrer les jours",wgSaved:"Jours enregistrés",wgPay:"💵 Payer",wgNone:"Pas encore de travailleurs au tarif journalier. Ajoutez-les dans Salaires.",wgDay:"par jour",wgDone:"✅ Payé",wgFor:"Salaires de",
+ lowT:"Peu d'argent",lowLim:"limite",lowSet:"🔔 Alerte peu d'argent",lowH:"Une alerte rouge s'affiche sur l'Accueil quand l'argent de l'Admin ou d'un adjoint est sous ce montant. 0 = arrêt.",lowCfa:"Limite CFA",lowLyd:"Limite Dinar (LYD)",lowSaved:"Enregistré",
+ cbpH:"Une ligne par jour. Solde d'ouverture en haut, solde de clôture en bas. CFA et Dinar séparés.",cbpShare:"📤 Partager le PDF",cbpSave:"📥 Enregistrer le PDF",cbpMaking:"Création du PDF…",cbpOpen:"Solde d'ouverture",cbpClose:"Solde de clôture",cbpTot:"Totaux",cbpIn:"Entrées",cbpOut:"Sorties",cbpBal:"Solde",cbpDesc:"Description",cbpDate:"Date",cbpPage:"Page",cbpMade:"Fait le",cbpNo:"Aucun mouvement ce mois-ci.",cbpTitle:"Livre de caisse"});
+Object.assign(T.ar,{wages:"الأجور",cbook:"دفتر النقد PDF",wgT:"أجور الهوسا",wgH:"أيام العمل × الأجر اليومي. راجع القائمة ثم اضغط دفع لكل شخص.",wgTot:"مجموع الأجور",wgPaid:"مدفوع",wgLeft:"المتبقي للدفع",wgSave:"💾 حفظ الأيام",wgSaved:"تم حفظ الأيام",wgPay:"💵 دفع",wgNone:"لا يوجد عمال بأجر يومي بعد. أضفهم في الرواتب.",wgDay:"في اليوم",wgDone:"✅ مدفوع",wgFor:"أجور",
+ lowT:"النقد منخفض",lowLim:"الحد",lowSet:"🔔 تنبيه النقد المنخفض",lowH:"يظهر تنبيه أحمر في الرئيسية عندما يكون نقد المسؤول أو النائب أقل من هذا. 0 = إيقاف.",lowCfa:"حد الفرنك CFA",lowLyd:"حد الدينار (LYD)",lowSaved:"تم الحفظ",
+ cbpH:"سطر واحد لكل يوم. الرصيد الافتتاحي في الأعلى والرصيد الختامي في الأسفل. الفرنك والدينار منفصلان.",cbpShare:"📤 مشاركة PDF",cbpSave:"📥 حفظ PDF",cbpMaking:"جارٍ إنشاء PDF…",cbpOpen:"الرصيد الافتتاحي",cbpClose:"الرصيد الختامي",cbpTot:"المجاميع",cbpIn:"الداخل",cbpOut:"الخارج",cbpBal:"الرصيد",cbpDesc:"البيان",cbpDate:"التاريخ",cbpPage:"صفحة",cbpMade:"أُنشئ",cbpNo:"لا حركة نقد هذا الشهر.",cbpTitle:"دفتر النقد"});
+Object.assign(T.af,{wages:"Lone",cbook:"Kontantboek PDF",wgT:"Hausa-lone",wgH:"Dae gewerk × dagtarief. Kyk die lys na, en tik dan Betaal vir elke persoon.",wgTot:"Totale lone",wgPaid:"Betaal",wgLeft:"Nog te betaal",wgSave:"💾 Stoor dae",wgSaved:"Dae gestoor",wgPay:"💵 Betaal",wgNone:"Nog geen dagtarief-werkers nie. Voeg hulle by in Salarisse.",wgDay:"per dag",wgDone:"✅ Betaal",wgFor:"Lone vir",
+ lowT:"Min kontant",lowLim:"limiet",lowSet:"🔔 Min-kontant waarskuwing",lowH:"'n Rooi waarskuwing wys op Tuis as die Admin of 'n Adjunk se kontant onder hierdie bedrag is. 0 = af.",lowCfa:"CFA-limiet",lowLyd:"Dinar (LYD) limiet",lowSaved:"Gestoor",
+ cbpH:"Een reël per dag. Beginsaldo bo, eindsaldo onder. CFA en Dinar apart.",cbpShare:"📤 Deel PDF",cbpSave:"📥 Stoor PDF",cbpMaking:"Maak die PDF…",cbpOpen:"Beginsaldo",cbpClose:"Eindsaldo",cbpTot:"Totale",cbpIn:"Geld in",cbpOut:"Geld uit",cbpBal:"Saldo",cbpDesc:"Beskrywing",cbpDate:"Datum",cbpPage:"Bladsy",cbpMade:"Gemaak",cbpNo:"Geen kontant het hierdie maand beweeg nie.",cbpTitle:"Kontantboek"});
+
+/* ---- month helpers ---- */
+const monShift=(m,n)=>{let y=+m.slice(0,4),k=+m.slice(5,7)-1+n;y+=Math.floor(k/12);k=((k%12)+12)%12;return y+"-"+String(k+1).padStart(2,"0")};
+const monLab=m=>{try{return new Date(Date.UTC(+m.slice(0,4),+m.slice(5,7)-1,15)).toLocaleDateString(dLoc(),{month:"long",year:"numeric",timeZone:"UTC"})}catch(e){return m}};
+const monDays=m=>new Date(Date.UTC(+m.slice(0,4),+m.slice(5,7),0)).getUTCDate();
+function monNav(id,m){const cur=ym(today());return `<div class="monNav" id="${id}"><button type="button" class="sec monP" aria-label="◀">◀</button><b class="monL">${esc(monLab(m))}</b><button type="button" class="sec monN" aria-label="▶"${m>=cur?" disabled":""}>▶</button></div>`}
+
+/* ---- 1. TMC Staff names in Money's name pick lists (read-only "sf" records from Money's own server; A to Z; people removed from Staff drop out) ---- */
+function ownTakers(){return memo("ownTakers",()=>allM("w").filter(w=>w&&w.name).slice().sort((a,b)=>String(a.name).localeCompare(String(b.name))))}
+function sfNameDL(){const have={};profiles().forEach(p=>have[NK(p.name)]=1);return `<datalist id="sfDL">${staffNames().filter(n=>!have[NK(n)]).map(n=>`<option value="${esc(n)}"></option>`).join("")}</datalist>`}
+
+/* ---- 2. 👷 WAGES: Hausa (day-rate) wage sheet per month. Days come from Money's own "days worked" records (kind d, pay period = the month).
+   Admin or Deputy enters the days; the sheet shows each person A to Z and the total; Pay opens Money's normal salary form (nothing pays by itself). ---- */
+let wgMon="",wgDays={},wgPay=null;
+function wgOk(u){u=u||me();return !!u&&payAll(u)&&(canKind("m","view",u)||canKind("d","add",u))}
+function wgPeople(){return profiles().filter(p=>isDay(p)&&p.status!=="Inactive").slice().sort((a,b)=>String(a.name).localeCompare(String(b.name)))}
+function wgPaidOf(sid,mon){return recsOf(sid).filter(r=>(r.pp||"")===mon&&(r.type==="salary"||(r.type==="repay"&&r.rhow==="deduct"))).reduce((t,r)=>t+(num(r.amt)||0),0)}
+function wgDaysOf(sid,mon){return wgDays[sid]!=null?wgDays[sid]:daysOf(sid,mon)}
+function wgCalc(mon){let tot=0,paid=0,left=0;const rows=wgPeople().map(p=>{const r=num(p.rate)||0,v=wgDaysOf(p.id,mon),w=v*r,pd=wgPaidOf(p.id,mon),l=Math.max(0,w-pd);tot+=w;paid+=pd;left+=l;return {p:p,rate:r,days:v,wage:w,paid:pd,left:l}});return {rows:rows,tot:tot,paid:paid,left:left}}
+function wagesHTML(u){fresh();const mon=wgMon||ym(today()),W=wgCalc(mon),can=canKind("d","add"),pay=canKind("m","add");
+  const row=x=>{const s=esc(x.p.id);return `<div class="mDayRow wgRow" data-sid="${s}"><div class="n"><b class="wgN">${esc(x.p.name)}</b> <span class="hint">${esc(money(x.rate))} ${esc(t("wgDay"))}</span></div>
+   <div class="mStep">${can?`<button type="button" class="sec wgM" data-sid="${s}" aria-label="−">−</button><input class="wgD" data-sid="${s}" data-nodirty="1" inputmode="numeric" autocomplete="off" spellcheck="false" value="${x.days}"><button type="button" class="sec wgP" data-sid="${s}" aria-label="+">+</button>`:`<b class="wgDV">${x.days}</b>`}</div>
+   <div class="hint wgW"><bdi class="ltr">${x.days} × ${esc(money(x.rate))} = <b class="wgWV">${esc(money(x.wage))}</b></bdi>${x.paid?` · ${esc(t("wgDone"))} <b class="wgPdV">${esc(money(x.paid))}</b>`:""}</div>
+   ${x.left>0&&pay?`<button type="button" class="wgPay" data-sid="${s}">${esc(t("wgPay"))} <bdi class="ltr">${esc(money(x.left))}</bdi></button>`:""}</div>`};
+  return `<div class="box" id="wgBox"><h3>👷 ${esc(t("wgT"))}</h3>${monNav("wgMonB",mon)}<p class="hint">${esc(t("wgH"))}</p>
+   <p class="hint">${esc(t("wgTot"))}</p><div class="mBal" id="wgTot"><bdi class="ltr">${esc(money(W.tot))}</bdi></div>
+   <div class="mRow"><span>✅ ${esc(t("wgPaid"))}: <b id="wgPaidV"><bdi class="ltr">${esc(money(W.paid))}</bdi></b></span><span>⏳ ${esc(t("wgLeft"))}: <b id="wgLeftV"><bdi class="ltr">${esc(money(W.left))}</bdi></b></span></div></div>
+  <div class="box" id="wgList">${W.rows.length?W.rows.map(row).join(""):`<p class="hint">${esc(t("wgNone"))}</p>`}${can&&W.rows.length?`<button type="button" id="wgSave">${esc(t("wgSave"))}</button>`:""}</div>`}
+function wgDirty(){const mon=wgMon||ym(today());return Object.keys(wgDays).some(s=>wgDays[s]!==daysOf(s,mon))}
+function wgSaveDays(u){const mon=wgMon||ym(today());let n=0;Object.keys(wgDays).forEach(s=>{const p=prof(s);if(!p||!isDay(p))return;const diff=wgDays[s]-daysOf(s,mon);if(!diff)return;
+  const id="d"+Date.now()+Math.random().toString(36).slice(2,5);if(put("d",id,{id:id,sid:s,pp:mon,days:diff,by:u.name,at:new Date().toISOString(),src:"wages"})!==false)n++});wgDays={};fresh();return n}
+function bindWages(u){const mon=wgMon||ym(today()),mx=monDays(mon),clamp=v=>Math.max(0,Math.min(mx,Math.round(+v||0)));
+  const nav=$("wgMonB");if(nav){nav.querySelector(".monP").onclick=()=>{if(wgDirty()&&!confirm(t("navLeave")))return;wgDays={};wgMon=monShift(mon,-1);render()};nav.querySelector(".monN").onclick=()=>{if(wgDirty()&&!confirm(t("navLeave")))return;wgDays={};wgMon=monShift(mon,1);render()}}
+  document.querySelectorAll(".wgM,.wgP").forEach(b=>b.onclick=()=>{const s=b.dataset.sid;wgDays[s]=clamp(wgDaysOf(s,mon)+(b.classList.contains("wgP")?1:-1));render()});
+  document.querySelectorAll(".wgD").forEach(i=>{i.oninput=()=>{const v=String(i.value).replace(/\D/g,"");if(v==="")return;wgDays[i.dataset.sid]=clamp(v)};i.onchange=()=>{wgDays[i.dataset.sid]=clamp(String(i.value).replace(/\D/g,""));render()}});
+  const sv=$("wgSave");if(sv)sv.onclick=()=>{wgSaveDays(u);toast(t("wgSaved"));render()};
+  document.querySelectorAll(".wgPay").forEach(b=>b.onclick=()=>{if(wgDirty())wgSaveDays(u);const s=b.dataset.sid,x=wgCalc(mon).rows.find(r=>r.p.id===s);if(!x||!(x.left>0))return;
+    wgPay={sid:s,pp:mon,amt:x.left};salP="";salSet=false;salRem=false;mSel=s;mForm="salary";tab="tSal";render();scrollTo(0,0)});
+}
+NAV.dirty.push(()=>tab==="wages"&&wgDirty());NAV.clear.push(()=>{wgDays={}});
+NAV.ups.unshift(()=>{if(wgPay&&tab==="tSal"){wgPay=null;mForm=null;mSel=null;tab="wages";return true}return false});
+NAV.keys.push(o=>{if(tab==="wages"&&wgMon)o.wm=wgMon;if(tab==="cbook"&&cbpMon)o.cm=cbpMon;return o});
+
+/* ---- 3. ⚠️ LOW CASH on Home: the main Admin's and each Deputy's own cash (as on Home) below the limit the main Admin sets in Settings.
+   CFA and Dinar each have their own limit (defaults in LOW_DEF; Dinar 0 = off). Kept in Money's own record r:lowcash. Nothing is moved. ---- */
+const LOW_DEF={xaf:400000,lyd:0};
+function lowLim(){const r=allM("r").find(x=>x&&x.id==="lowcash"),g=k=>{const v=r?num(r[k]):null;return v==null?LOW_DEF[k]:Math.max(0,v)};return {xaf:g("xaf"),lyd:g("lyd")}}
+function lowList(u){u=u||me();if(!u||!(isMain(u)||isDep(u))||!canKind("b","view",u))return [];const L_=lowLim(),o=[];
+  const H=isMain(u)?[u].concat(users().filter(isDep).sort((a,b)=>String(a.name).localeCompare(String(b.name)))):[u];
+  H.forEach(h=>{const x=potOn("XAF",h),l=potOn("LYD",h);if(L_.xaf>0&&x<L_.xaf)o.push({h:h,cu:"XAF",v:x,lim:L_.xaf});if(L_.lyd>0&&l<L_.lyd)o.push({h:h,cu:"LYD",v:l,lim:L_.lyd})});return o}
+function lowHTML(u){fresh();const o=lowList(u);if(!o.length)return "";
+  return `<div class="box lowW" id="lowW" role="alert"><b class="lowH">⚠️ ${esc(t("lowT"))}</b>${o.map(x=>`<p class="lowR" data-who="${esc(x.h.id)}" data-cur="${x.cu}">${isMain(x.h)?"🛡️":"🎖️"} <b>${esc(x.h.name)}</b>: <bdi class="ltr"><b class="lowV">${esc(cmoney(x.v,x.cu))}</b></bdi><br><span class="lowL">${esc(t("lowLim"))}: <bdi class="ltr">${esc(cmoney(x.lim,x.cu))}</bdi></span></p>`).join("")}</div>`}
+function lowSetHTML(u){if(!isMain(u)||!canKind("r","add",u))return "";const L_=lowLim();
+  return `<div class="box" id="lowSetBox"><h3>${esc(t("lowSet"))}</h3><p class="hint">${esc(t("lowH"))}</p>
+   <label for="lowX">${esc(t("lowCfa"))}</label><input id="lowX" inputmode="numeric" autocomplete="off" spellcheck="false" value="${L_.xaf}">
+   <label for="lowL">${esc(t("lowLyd"))}</label><input id="lowL" inputmode="numeric" autocomplete="off" spellcheck="false" value="${L_.lyd}">
+   <button type="button" id="lowSave">💾 ${esc(t("save"))}</button></div>`}
+function bindLowSet(u){const b=$("lowSave");if(!b)return;b.onclick=()=>{if(!isMain(u))return;const x=Math.max(0,Math.round(num($("lowX").value)||0)),l=Math.max(0,Math.round(num($("lowL").value)||0)),k="r:lowcash";
+  let ok;if(R[k]&&!R[k].del)ok=fix("r","lowcash","xaf",x)!==false&&fix("r","lowcash","lyd",l)!==false;else ok=put("r","lowcash",{id:"lowcash",xaf:x,lyd:l,by:u.name,at:new Date().toISOString()})!==false;
+  if(ok){toast(t("lowSaved"));render()}}}
+
+/* ---- 4. 📒 CASH BOOK PDF: a real monthly cash book, one line per day (Date, Description, Money in, Money out, Balance),
+   opening balance at the top, closing at the bottom, CFA and Dinar apart. Drawn on the phone (canvas → JPEG pages → PDF), free, no server.
+   Same figures as the Cash book report (cbLedger); a Deputy gets only his own cash, as everywhere in Money. ---- */
+let cbpMon="";
+function cbpOk(u){u=u||me();return !!u&&canKind("b","view",u)&&(!!u.admin||isDep(u)||repOk(u))}
+function cbpBooks(mon){const f=mon+"-01",to=mon+"-"+String(monDays(mon)).padStart(2,"0");
+  return cbBooks(f,to).map(Lg=>{const D={};Lg.lines.forEach(m=>{if(!(+m.v))return;const g=D[m.d]||(D[m.d]={d:m.d,inn:0,out:0,bal:0,ds:[]});if(m.v>0)g.inn+=m.v;else g.out-=m.v;g.bal=m.bal;const s=String(m.desc||"").trim();if(s&&g.ds.indexOf(s)<0)g.ds.push(s)});
+    return {cu:Lg.cu,open:Lg.open,close:Lg.close,tin:Lg.tin,tout:Lg.tout,f:f,to:to,days:Object.keys(D).sort().map(k=>Object.assign(D[k],{desc:D[k].ds.join("; ")}))}})}
+const cbpN=v=>(v<0?"-":"")+grpN(v," ");
+const cbpCur=cu=>cu==="LYD"?"Dinar (LYD)":"CFA (XAF)";
+function cbookHTML(u){fresh();const mon=cbpMon||ym(today()),B=cbpBooks(mon);
+  let h=`<div class="box" id="cbpBox"><h3>📒 ${esc(t("cbook"))}</h3>${monNav("cbpMonB",mon)}<p class="hint">${esc(t("cbpH"))}</p>
+   <button type="button" id="cbpShare">${esc(t("cbpShare"))}</button><button type="button" class="sec" id="cbpSave">${esc(t("cbpSave"))}</button></div>`;
+  const dm=d=>d.slice(8)+"/"+d.slice(5,7);
+  B.forEach(b=>{h+=`<div class="box cbpCu" data-cur="${b.cu}"><h3>${b.cu==="LYD"?"🪙":"💵"} ${esc(cbpCur(b.cu))}</h3><table class="rep cbpT"><thead><tr><th>${esc(t("cbpDate"))}</th><th class="nm">${esc(t("cbpIn"))}</th><th class="nm">${esc(t("cbpOut"))}</th><th class="nm">${esc(t("cbpBal"))}</th></tr></thead><tbody>
+    <tr class="cbOpen"><td>${esc(dm(b.f))}</td><td colspan="2"><b>${esc(t("cbpOpen"))}</b></td><td class="nm cbpOpenV"><b>${esc(cbpN(b.open))}</b></td></tr>
+    ${b.days.length?b.days.map(d=>`<tr class="cbpDs"><td colspan="4">${esc(d.desc)}</td></tr><tr class="cbpDay" data-d="${d.d}"><td>${esc(dm(d.d))}</td><td class="nm cbpI">${d.inn?esc(cbpN(d.inn)):""}</td><td class="nm cbpO">${d.out?esc(cbpN(d.out)):""}</td><td class="nm">${esc(cbpN(d.bal))}</td></tr>`).join(""):`<tr><td colspan="4">${esc(t("cbpNo"))}</td></tr>`}
+    <tr class="cbTot"><td>${esc(t("cbpTot"))}</td><td class="nm">${esc(cbpN(b.tin))}</td><td class="nm">${esc(cbpN(b.tout))}</td><td></td></tr>
+    <tr class="cbClose"><td>${esc(dm(b.to))}</td><td colspan="2"><b>${esc(t("cbpClose"))}</b></td><td class="nm cbpCloseV"><b>${esc(cbpN(b.close))}</b></td></tr></tbody></table></div>`});
+  return h}
+/* canvas pages (A4 at 150 dpi) */
+function cbpPages(mon){const dm=d=>d.slice(8)+"/"+d.slice(5,7),B=cbpBooks(mon),W=1240,H=1754,M=64,RH=46,col=C.REPORT_COLOR||C.COLOR||"#1B7F3B",pages=[];let cv,x,y;
+  const cols=[[M,130,"l"],[M+130,520,"l"],[M+650,170,"r"],[M+820,170,"r"],[M+990,W-2*M-990,"r"]];
+  const F=(px,b)=>(b?"bold ":"")+px+"px system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans','Noto Sans Arabic',Arial,sans-serif";
+  const fit=(s,w)=>{s=String(s==null?"":s);if(x.measureText(s).width<=w)return s;while(s.length>1&&x.measureText(s+"…").width>w)s=s.slice(0,-1);return s+"…"};
+  const wrap=(s,w,n)=>{x.font=F(22);const W_=String(s==null?"":s).split(/\s+/),L_=[];let c="";W_.forEach(wd=>{const tr=c?c+" "+wd:wd;if(x.measureText(tr).width<=w||!c)c=tr;else{L_.push(c);c=wd}});if(c)L_.push(c);if(L_.length>n){const k=L_.slice(0,n);k[n-1]=fit(L_.slice(n-1).join(" "),w);return k}return L_};
+  const cell=(i,s,bold,color)=>{const c=cols[i];x.font=F(22,bold);x.fillStyle=color||"#0f172a";const ar=/[\u0600-\u06FF]/.test(String(s));x.direction=ar?"rtl":"ltr";const tx_=fit(s,c[1]-16);
+    if(c[2]==="r"||ar){x.textAlign=ar&&c[2]!=="r"?"right":"right";x.fillText(tx_,c[0]+c[1]-8,y+RH/2)}else{x.textAlign="left";x.fillText(tx_,c[0]+8,y+RH/2)}x.direction="ltr"};
+  const band=(fill)=>{x.fillStyle=fill;x.fillRect(M,y,W-2*M,RH)};
+  const line=()=>{x.strokeStyle="#cbd5e1";x.lineWidth=1;x.beginPath();x.moveTo(M,y+RH);x.lineTo(W-M,y+RH);x.stroke()};
+  const head=()=>{band(col);[t("cbpDate"),t("cbpDesc"),t("cbpIn"),t("cbpOut"),t("cbpBal")].forEach((s,i)=>cell(i,s,true,"#fff"));y+=RH};
+  const page=()=>{cv=document.createElement("canvas");cv.width=W;cv.height=H;x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.textBaseline="middle";pages.push(cv);y=M;
+    x.fillStyle=col;x.fillRect(M,y,W-2*M,8);y+=30;x.fillStyle="#0f172a";x.font=F(36,true);x.textAlign=lang==="ar"?"right":"left";x.direction=lang==="ar"?"rtl":"ltr";
+    const ttl=C.NAME+" · "+t("cbpTitle")+" · "+monLab(mon);x.fillText(ttl,lang==="ar"?W-M:M,y+18);x.direction="ltr";y+=56};
+  const room=n=>{if(y+RH*n>H-M-40){page();return true}return false};
+  page();
+  B.forEach((b,bi)=>{if(bi){y+=RH/2}room(5);
+    x.font=F(28,true);x.fillStyle=col;x.textAlign="left";x.fillText(cbpCur(b.cu),M,y+RH/2);y+=RH;head();
+    band("#CDE3D4");cell(0,dm(b.f));cell(1,t("cbpOpen"),true);cell(4,cbpN(b.open),true);line();y+=RH;
+    if(!b.days.length){cell(1,t("cbpNo"));line();y+=RH}
+    b.days.forEach((d,i)=>{const dl=wrap(d.desc,cols[1][1]-16,3),hh=Math.max(RH,dl.length*28+18);if(y+hh>H-M-40){page();head()}
+      if(i%2){x.fillStyle="#E8F3EC";x.fillRect(M,y,W-2*M,hh)}const y0=y;y=y0+(hh-RH)/2;cell(0,dm(d.d));cell(2,d.inn?cbpN(d.inn):"",false,"#15803d");cell(3,d.out?cbpN(d.out):"",false,"#b91c1c");cell(4,cbpN(d.bal));
+      dl.forEach((ln,k)=>{y=y0+9+k*28+28/2-RH/2;cell(1,ln)});y=y0+hh-RH;line();y=y0+hh});
+    if(room(2))head();band("#CDE3D4");cell(1,t("cbpTot"),true);cell(2,cbpN(b.tin),true,"#15803d");cell(3,cbpN(b.tout),true,"#b91c1c");line();y+=RH;
+    band("#CDE3D4");cell(0,dm(b.to),true);cell(1,t("cbpClose"),true);cell(4,cbpN(b.close),true);line();y+=RH});
+  const made=t("cbpMade")+" "+new Date().toLocaleString(dLoc(),{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false})+" · "+((me()||{}).name||"");
+  pages.forEach((p,i)=>{const c=p.getContext("2d");c.font=F(20);c.fillStyle="#475569";c.textBaseline="middle";c.direction="ltr";c.textAlign="left";c.fillText(made,M,H-M/2-6);c.textAlign="right";c.fillText(t("cbpPage")+" "+(i+1)+" / "+pages.length,W-M,H-M/2-6)});
+  return pages}
+function pdfOfJpegs(imgs){const parts=[],offs=[];let len=0;const enc=new TextEncoder(),add=v=>{const b=typeof v==="string"?enc.encode(v):v;parts.push(b);len+=b.length};
+  add("%PDF-1.4\n");add(new Uint8Array([37,226,227,207,211,10]));const n=imgs.length,obj=(id,f)=>{offs[id]=len;add(id+" 0 obj\n");f();add("\nendobj\n")};
+  obj(1,()=>add("<< /Type /Catalog /Pages 2 0 R >>"));obj(2,()=>add("<< /Type /Pages /Kids ["+imgs.map((_,i)=>(3+3*i)+" 0 R").join(" ")+"] /Count "+n+" >>"));
+  imgs.forEach((im,i)=>{const p=3+3*i,cs="q 595.28 0 0 841.89 0 0 cm /Im0 Do Q";
+    obj(p,()=>add("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 "+(p+2)+" 0 R >> >> /Contents "+(p+1)+" 0 R >>"));
+    obj(p+1,()=>{add("<< /Length "+cs.length+" >>\nstream\n");add(cs);add("\nendstream")});
+    obj(p+2,()=>{add("<< /Type /XObject /Subtype /Image /Width "+im.w+" /Height "+im.h+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+im.bytes.length+" >>\nstream\n");add(im.bytes);add("\nendstream")})});
+  const xr=len,tot=3+3*n;add("xref\n0 "+tot+"\n0000000000 65535 f \n");for(let i=1;i<tot;i++)add(String(offs[i]).padStart(10,"0")+" 00000 n \n");
+  add("trailer\n<< /Size "+tot+" /Root 1 0 R >>\nstartxref\n"+xr+"\n%%EOF\n");return new Blob(parts,{type:"application/pdf"})}
+function cbpPdf(mon){const imgs=cbpPages(mon).map(c=>{const s=atob(c.toDataURL("image/jpeg",0.85).split(",")[1]),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return {w:c.width,h:c.height,bytes:b}});return pdfOfJpegs(imgs)}
+const cbpName=mon=>(C.SHORT+" "+t("cbpTitle")+" "+mon+".pdf").replace(/[\\\/:*?"<>|]/g," ");
+async function cbpOut(share){const mon=cbpMon||ym(today());toast(t("cbpMaking"));await new Promise(r=>setTimeout(r,30));const blob=cbpPdf(mon),name=cbpName(mon);window.TMC.money.lastPdf={name:name,size:blob.size};
+  if(share&&navigator.share&&window.File){try{const f=new File([blob],name,{type:"application/pdf"});if(!navigator.canShare||navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return "shared"}}catch(e){if(e&&e.name==="AbortError")return "cancel"}}
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);return "saved"}
+function bindCbook(u){const mon=cbpMon||ym(today()),nav=$("cbpMonB");
+  if(nav){nav.querySelector(".monP").onclick=()=>{cbpMon=monShift(mon,-1);render()};nav.querySelector(".monN").onclick=()=>{cbpMon=monShift(mon,1);render()}}
+  const s=$("cbpShare");if(s)s.onclick=()=>cbpOut(true);const d=$("cbpSave");if(d)d.onclick=()=>cbpOut(false)}
+NAV.sets.push(o=>{if(o.wm)wgMon=o.wm;if(o.cm)cbpMon=o.cm});
+function bindV127(u){if(tab==="wages")bindWages(u);if(tab==="cbook")bindCbook(u);if(tab==="settings")bindLowSet(u)}
+Object.assign(window.TMC.money,{takers:takers,ownTakers:ownTakers,users:users,setDeputy:setDeputy,wgCalc:wgCalc,wgPeople:wgPeople,lowLim:lowLim,lowList:lowList,cbpBooks:cbpBooks,cbpPdf:cbpPdf,cbpName:cbpName,monShift:monShift,pdfOfJpegs:pdfOfJpegs});
+/* ===== END MONEY v1.27.0 ===== */
 /* VER 10 BACK END + VER 12 SAVE-CLOSE */
 render();
 if(syncOn())syncNow();else if(sUrl())api({action:"status",name:"-"}).catch(()=>{});  // probe so "Not connected" shows on a fresh phone too
